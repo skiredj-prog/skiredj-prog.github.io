@@ -128,6 +128,10 @@
   let index=0;
   let answers=Array(questions.length).fill(null);
   let report=null;
+  let isSample=false;
+  // Fictional, fixed example answers — same questionnaire and report generation as the real path.
+  // These values never leave the browser, are never persisted, and are not user inputs.
+  const exampleAnswers=['finance','financial','partial','strong','partial','partial','na','weak','partial','partial'];
   const $=(id)=>document.getElementById(id);
   const show=(name)=>{
     ['pa-intro','pa-question','pa-report'].forEach(id=>{const el=$(id);el.hidden=(id!=='pa-'+name && !(name==='intro'&&id==='pa-steps'));});
@@ -250,7 +254,8 @@
     if(!report)return'';
     const rows=[
       'TENIR LABS — '+L('Auto-évaluation déclarative','Self-reported assessment'),
-      L('Résultat indicatif, issu de vos réponses','Indicative result based on your answers')+' · '+new Date().toLocaleDateString(fr?'fr-FR':'en-GB'),
+      ...(isSample?[L('EXEMPLE FICTIF — DONNÉES INVENTÉES — AUCUN SYSTÈME VÉRIFIÉ','FICTIONAL SAMPLE — INVENTED INPUTS — NO SYSTEM VERIFIED')]:[]),
+      (isSample?L('Résultat illustratif, non issu de vos réponses','Illustrative result, not based on your answers'):L('Résultat indicatif, issu de vos réponses','Indicative result based on your answers'))+' · '+new Date().toLocaleDateString(fr?'fr-FR':'en-GB'),
       '',
       L('SYNTHÈSE','SUMMARY')+': '+report.summary,
       '',
@@ -277,6 +282,11 @@
   }
   function renderReport(){
     report=evaluate();
+    $('pa-example-banner').hidden=!isSample;
+    $('pa-offer-actions').hidden=isSample;
+    $('pa-restart').textContent=isSample?L('Commencer mon auto-évaluation','Start my assessment'):L('Recommencer','Start again');
+    // Sample readers can inspect all detail; actual results retain the regular collapsed view.
+    document.querySelector('.pa-report-details').open=isSample;
     $('pa-report-summary').textContent=report.summary;
     const mStages=report.maturity.stages,mCur=report.maturity.current,mNext=report.maturity.next;
     const cur=mStages[mCur],nxt=mStages[mNext];
@@ -358,7 +368,12 @@
     $('pa-offer-description').textContent=report.offer.desc;
     $('pa-learn').href=report.offer.link;
     $('pa-learn').textContent=L('Découvrir cette approche →','Explore this approach →');
-    $('pa-talk').href='mailto:skiredj@gmail.com?subject='+encodeURIComponent(L('Parlons de mon rapport IA personnalisé','Discuss my personalized AI report'))+'&body='+encodeURIComponent(L('Bonjour,\n\nJe souhaite discuter des prochaines étapes suggérées par mon rapport TENIR Labs.\n\n','Hello,\n\nI would like to discuss the next steps suggested by my TENIR Labs report.\n\n')+reportText()+'\n\n'+L('Cordialement,','Best regards,'));
+    if(isSample){
+      // Never prepare an email presenting invented answers as a genuine visitor's report.
+      $('pa-talk').removeAttribute('href');
+    }else{
+      $('pa-talk').href='mailto:skiredj@gmail.com?subject='+encodeURIComponent(L('Parlons de mon rapport IA personnalisé','Discuss my personalized AI report'))+'&body='+encodeURIComponent(L('Bonjour,\n\nJe souhaite discuter des prochaines étapes suggérées par mon rapport TENIR Labs.\n\n','Hello,\n\nI would like to discuss the next steps suggested by my TENIR Labs report.\n\n')+reportText()+'\n\n'+L('Cordialement,','Best regards,'));
+    }
     $('pa-feedback').textContent='';
     show('report');
     $('pa-report-title').focus({preventScroll:true});
@@ -376,25 +391,41 @@
   }
   function downloadReport(){
     const text=reportText();
-    const name='TENIR-'+(fr?'rapport-ia':'ai-report')+'-'+new Date().toISOString().slice(0,10)+'.txt';
+    const name='TENIR-'+(fr?'rapport-ia':'ai-report')+(isSample?'-EXEMPLE':'')+'-'+new Date().toISOString().slice(0,10)+'.txt';
     // ASCII file name: an accented name came back as a bare "download" in headless Chromium.
     const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
     const a=document.createElement('a');a.href=url;a.download=name;
     document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   const beginAssessment=(focus)=>{
-    index=0;answers=Array(questions.length).fill(null);renderQuestion();show('question');
+    isSample=false;report=null;index=0;answers=Array(questions.length).fill(null);
+    const location=new URL(window.location.href);
+    if(location.searchParams.has('example')){
+      location.searchParams.delete('example');
+      window.history.replaceState(null,'',location.pathname+location.search+location.hash);
+    }
+    renderQuestion();show('question');
     if(focus!==false)$('pa-question-title').focus({preventScroll:true});
   };
+  const showExample=()=>{
+    isSample=true;
+    answers=exampleAnswers.slice();
+    renderReport();
+  };
   $('pa-start').addEventListener('click',()=>beginAssessment());
-  if(new URLSearchParams(window.location.search).get('start')==='1')beginAssessment();
+  $('pa-example-begin').addEventListener('click',()=>beginAssessment());
+  if(new URLSearchParams(window.location.search).get('example')==='1')showExample();
+  else if(new URLSearchParams(window.location.search).get('start')==='1')beginAssessment();
   $('pa-back').addEventListener('click',()=>{if(index>0){index--;renderQuestion();$('pa-question-title').focus({preventScroll:true});}});
   $('pa-next').addEventListener('click',()=>{
     if(answers[index]===null)return;
     if(index<questions.length-1){index++;renderQuestion();$('pa-question-title').focus({preventScroll:true});}
     else renderReport();
   });
-  $('pa-restart').addEventListener('click',()=>{index=0;answers=Array(questions.length).fill(null);report=null;show('intro');$('pa-start').focus({preventScroll:true});});
+  $('pa-restart').addEventListener('click',()=>{
+    if(isSample){beginAssessment();return;}
+    index=0;answers=Array(questions.length).fill(null);report=null;show('intro');$('pa-start').focus({preventScroll:true});
+  });
   $('pa-copy').addEventListener('click',copyReport);
   $('pa-download').addEventListener('click',downloadReport);
   $('pa-print').addEventListener('click',()=>window.print());
