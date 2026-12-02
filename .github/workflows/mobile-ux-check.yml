@@ -19,6 +19,7 @@ on:
       - 'src/content/fr/offre.md'
       - 'src/content/en/offer.md'
       - 'scripts/check-commercial-browser.mjs'
+      - 'scripts/check-pathway-sample-browser.mjs'
       - 'src/components/WorkbenchPage.astro'
       - 'src/pages/portfolio/workbench.astro'
       - 'src/pages/en/portfolio/workbench.astro'
@@ -52,4 +53,5 @@ jobs:
           trap 'kill $SERVER_PID' EXIT
           node scripts/check-ux-mobile-header.mjs
           node scripts/check-commercial-browser.mjs
+          node scripts/check-pathway-sample-browser.mjs
           node scripts/check-workbench-browser.mjs
