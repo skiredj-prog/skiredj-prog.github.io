@@ -208,7 +208,7 @@
     const input=document.createElement('input');input.type='radio';input.name='pathway-choice';input.value=o.v;input.checked=selected===o.v;
     const body=document.createElement('div');const head=document.createElement('span');head.textContent=o.label;body.appendChild(head);
     if(o.sub){const sub=document.createElement('small');sub.textContent=o.sub;body.appendChild(sub);}
-    input.addEventListener('change',()=>{answers[index]=o.v;$('pa-next').disabled=false;renderStepper();});
+    input.addEventListener('change',()=>{answers[index]=o.v;$('pa-next').disabled=false;renderStepper();$('pa-question-example').hidden=true;});
     label.append(input,body);return label;
   }
   // One question per screen. The stepper names every step; answered steps can be revisited.
@@ -233,6 +233,7 @@
   }
   function renderQuestion(){
     const q=questions[index];
+    $('pa-question-example').hidden=index!==0 || answers.some(a=>a!==null);
     $('pa-count').textContent=L('Question ','Question ')+String(index+1)+L(' sur ',' of ')+String(questions.length);
     $('pa-qsection').textContent=stepName(q);
     $('pa-question-title').textContent=q.title;
