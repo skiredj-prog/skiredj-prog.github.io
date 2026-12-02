@@ -94,7 +94,11 @@ const contact=url(fr?'/contact/':'/en/contact/');
           <li><strong>{t.s2}</strong><span>{t.s2d}</span></li>
           <li><strong>{t.s3}</strong><span>{t.s3d}</span></li>
         </ul>
-        <div class="pa-buttons"><button class="pa-button pa-primary" id="pa-start" type="button">{t.start} <span aria-hidden="true">→</span></button></div>
+        <div class="pa-buttons">
+          <button class="pa-button pa-primary" id="pa-start" type="button">{t.start} <span aria-hidden="true">→</span></button>
+          <a class="pa-button pa-outline" id="pa-sample-link" href={url(fr?'/parcours-ia/?example=1':'/en/ai-readiness/?example=1')}>{fr?'Voir un exemple de rapport':'View a sample report'} <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="pa-sample-disclaimer">{fr?'Exemple fictif utilisant le même générateur que votre futur rapport, sans données client.':'Fictional example using the same report generator as your own result, with no client data.'}</p>
         <div class="pa-facts"><span>{t.b1}</span><span>{t.b2}</span><span>{t.b3}</span><span>{t.b4}</span></div>
         <p class="pa-privacy">{t.privacy}</p>
       </div>
@@ -103,6 +107,7 @@ const contact=url(fr?'/contact/':'/en/contact/');
       <div class="pa-question-inner">
         <div class="pa-qhead"><span class="pa-qbrand">{fr?'Rapport IA personnalisé':'Personalized AI report'}</span><span class="pa-qcount" id="pa-count" aria-live="polite"></span></div>
         <ol class="pa-stepper" id="pa-stepper" aria-label={fr?'Progression du questionnaire':'Questionnaire progress'}></ol>
+        <p class="pa-question-example" id="pa-question-example"><a href={url(fr?'/parcours-ia/?example=1':'/en/ai-readiness/?example=1')}>{fr?'Voir un exemple de rapport avant de répondre':'See a sample report before answering'} ↗</a> <span>{fr?'(données fictives)':'(fictional data)'}</span></p>
         <p class="pa-qsection" id="pa-qsection"></p>
         <h2 id="pa-question-title" tabindex="-1"></h2>
         <div class="pa-options" id="pa-options" role="radiogroup" aria-labelledby="pa-question-title"></div>
@@ -111,7 +116,13 @@ const contact=url(fr?'/contact/':'/en/contact/');
       </div>
     </section>
     <section class="pa-report" id="pa-report" aria-labelledby="pa-report-title" hidden>
-      <div class="pa-report-hero"><div class="pa-wrap"><span class="pa-eyebrow">{t.reportKicker}</span><h2 id="pa-report-title" tabindex="-1">{t.reportHeading}</h2><p>{t.reportIntro}</p><div class="pa-report-summary" id="pa-report-summary" aria-live="polite"></div></div></div>
+      <div class="pa-report-hero"><div class="pa-wrap">
+        <div class="pa-sample-banner" id="pa-example-banner" role="note" hidden>
+          <strong>{fr?'EXEMPLE FICTIF — PAS UN RAPPORT CLIENT':'FICTIONAL SAMPLE — NOT A CLIENT REPORT'}</strong>
+          <p>{fr?'Ces dix réponses illustratives sont inventées. Aucun système, résultat opérationnel ou niveau de conformité n’a été vérifié.':'All ten example answers are invented. No system, operational outcome, or compliance level has been verified.'}</p>
+          <button class="pa-button pa-primary" type="button" id="pa-example-begin">{fr?'Répondre à mes 10 questions':'Answer my 10 questions'} <span aria-hidden="true">→</span></button>
+        </div>
+        <span class="pa-eyebrow">{t.reportKicker}</span><h2 id="pa-report-title" tabindex="-1">{t.reportHeading}</h2><p>{t.reportIntro}</p><div class="pa-report-summary" id="pa-report-summary" aria-live="polite"></div></div></div>
       <div class="pa-wrap pa-report-content">
         <section class="pa-exec" aria-labelledby="pa-exec-title">
           <h2 id="pa-exec-title">{fr?'Votre résultat en bref':'Your result at a glance'}</h2>
@@ -121,7 +132,7 @@ const contact=url(fr?'/contact/':'/en/contact/');
           <h2 id="pa-priorities-title">{t.priorities}</h2>
           <ol id="pa-priorities"></ol>
         </section>
-        <section class="pa-offer" aria-labelledby="pa-offer-title"><span class="pa-eyebrow">{t.recommend}</span><h2 id="pa-offer-title"></h2><p id="pa-offer-description"></p><div class="pa-report-actions"><a class="pa-button pa-primary" id="pa-talk" href={contact}>{fr?'Discuter d’un cas précis':'Discuss one specific case'} ↗</a><a class="pa-button pa-outline" id="pa-learn" href={demo}>{fr?'Voir la prochaine étape':'See the next step'} →</a></div><p class="pa-footnote">{t.recommendBody}</p></section>
+        <section class="pa-offer" aria-labelledby="pa-offer-title"><span class="pa-eyebrow">{t.recommend}</span><h2 id="pa-offer-title"></h2><p id="pa-offer-description"></p><div class="pa-report-actions" id="pa-offer-actions"><a class="pa-button pa-primary" id="pa-talk" href={contact}>{fr?'Discuter d’un cas précis':'Discuss one specific case'} ↗</a><a class="pa-button pa-outline" id="pa-learn" href={demo}>{fr?'Voir la prochaine étape':'See the next step'} →</a></div><p class="pa-footnote">{t.recommendBody}</p></section>
         <div class="pa-report-toolbar"><button class="pa-button pa-muted" type="button" id="pa-download">{t.download} ↓</button><button class="pa-button pa-muted" type="button" id="pa-copy">{t.copy}</button><button class="pa-button pa-muted" type="button" id="pa-print">{t.print}</button><button class="pa-restart" type="button" id="pa-restart">{t.startOver}</button><span id="pa-feedback" role="status"></span></div>
         <details class="pa-report-details">
           <summary>{fr?'Voir le contexte, les étapes et les limites':'See the context, stages and limits'}</summary>
