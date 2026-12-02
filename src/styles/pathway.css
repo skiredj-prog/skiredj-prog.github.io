@@ -29,6 +29,18 @@ body{margin:0;line-height:1.6;background:#ffffff;font-size:17px}
 .pa-muted{background:#e7eef2;color:#2c4150;border-color:#dbe3e9}
 .pa-muted:hover{background:#e7eef2}
 .pa-privacy{font-size:.75rem;color:#92aabc;max-width:68ch;margin:1.7rem 0 0;line-height:1.65}
+/* The sample is visibly fictional; it shares the real report renderer without persisting answers. */
+.pa-sample-disclaimer{font-size:.78rem;color:#b5c8d0;max-width:72ch;margin:.85rem 0 0}
+.pa-question-example{margin:.7rem 0 1.2rem;font-size:.82rem;line-height:1.5}
+.pa-question-example a{color:var(--pa-blue);font-weight:700;text-underline-offset:3px}
+.pa-question-example span{color:var(--pa-muted)}
+.pa-sample-banner{background:#183d39;color:#f4fbf8;border:1px solid #649f93;border-left:5px solid #e5b46b;border-radius:9px;padding:1.2rem 1.4rem;margin:0 0 2rem;max-width:860px}
+.pa-sample-banner strong{display:block;font:.78rem var(--mono);letter-spacing:.065em;color:#ffdb9e}
+.pa-sample-banner p{margin:.6rem 0 1.1rem;color:#e5f0ed;max-width:70ch;line-height:1.55}
+.pa-sample-banner .pa-button{color:white}
+:root[data-theme="dark"] .pa-question-example a{color:#63ddba}
+@media print{.pa-sample-banner{background:white!important;color:#19252e!important;border-color:#7e7e7e!important;break-inside:avoid}.pa-sample-banner strong,.pa-sample-banner p{color:#19252e!important}.pa-sample-banner button{display:none!important}}
+
 .pa-steps{padding:clamp(3.3rem,7vw,5.8rem) 0;background:#f7f9fa}
 .pa-heading{max-width:670px;margin-bottom:2rem}
 .pa-heading .pa-eyebrow{color:#586d7c;margin-bottom:.5rem}
