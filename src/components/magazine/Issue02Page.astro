@@ -1,7 +1,6 @@
 ---
 // Page complète du n° 02 : gabarit magazine + couverture + édition web.
 // La révision web de décembre vient des fichiers n02.*.v2.html.
-// Le PDF A5 français conserve la première édition de novembre et est signalé comme archive.
 import Magazine from '../../layouts/Magazine.astro';
 import '../../styles/magazine-n02.css';
 import bodyFr from '../../data/magazine/n02.fr.v2.html?raw';
@@ -12,13 +11,13 @@ interface Props { lang?: 'fr' | 'en' | 'ar'; }
 const { lang = 'fr' } = Astro.props;
 const paths = { fr: '/magazine/n02/', en: '/magazine/n02/en/', ar: '/magazine/n02/ar/' };
 const alternates = (['fr', 'en', 'ar'] as const).map((l) => ({ lang: l, href: paths[l] }));
-const pdfHref = '/magazine/n02/TENIR-N02-FR.pdf';
+const pdfHref = '/magazine/n02/TENIR-N02-FR-decembre.pdf';
 const t = {
   fr: {
     body: bodyFr,
     title: 'TENIR N° 02 — L’IA peut agir. Qui garde la main ?',
     description: 'Des gains mesurés, des limites documentées et des questions concrètes pour décider quoi confier aux agents IA. Édition web revue le 4 décembre 2026.',
-    pdfLabel: 'PDF · 1re édition',
+    pdfLabel: 'PDF · décembre',
     alt: 'Dans un lieu de service marocain imaginaire, une employée et un visiteur examinent un document ; un ordinateur montre une étape de vérification',
     caption: 'Illustration générée par IA · scène imaginaire',
     kicker: 'N° 02 · Édition web revue le 4 décembre 2026',
@@ -26,14 +25,14 @@ const t = {
     sub: 'Une classe au Nigeria, un passeport au Maroc et dix personnes que la moyenne oublie.',
     read: 'Lire le numéro', first: '#edito',
     sources: 'Voir les sources',
-    foot1: 'TENIR N° 02 · édition web revue le 4 décembre 2026 en français, en anglais et en arabe. Le PDF A5 de 16 pages conserve le texte de novembre.',
+    foot1: 'TENIR N° 02 · édition web revue le 4 décembre 2026 en français, en anglais et en arabe.',
     foot2: 'Faits sourcés, scènes fictives signalées et propositions éditoriales distinguées. Les illustrations photographiques sont générées par IA.',
   },
   en: {
     body: bodyEn,
     title: 'TENIR No. 02 — AI can act. Who stays in control?',
     description: 'Measured gains, documented limits and concrete questions for deciding what to entrust to AI agents. Web edition revised 4 December 2026.',
-    pdfLabel: 'PDF · first edition (FR)',
+    pdfLabel: 'PDF · December (French)',
     alt: 'In an imagined Moroccan service setting, a worker and visitor review a document while a computer shows a check point',
     caption: 'AI-generated illustration · imagined scene',
     kicker: 'No. 02 · Web edition revised 4 December 2026',
@@ -41,14 +40,14 @@ const t = {
     sub: 'A classroom in Nigeria, a passport in Morocco and ten people hidden by an average.',
     read: 'Read the issue', first: '#editorial',
     sources: 'See the sources',
-    foot1: 'TENIR No. 02 · web edition revised 4 December 2026 in French, English and Arabic. The 16-page French A5 PDF retains the November text.',
+    foot1: 'TENIR No. 02 · web edition revised 4 December 2026 in French, English and Arabic.',
     foot2: 'Sourced facts, labelled fictional scenes and editorial proposals are kept distinct. The photographic illustrations are AI-generated.',
   },
   ar: {
     body: bodyAr,
     title: 'TENIR العدد 02 — يستطيع الذكاء الاصطناعي أن يتصرف. فمن يبقى ممسكاً بالقرار؟',
     description: 'فوائد مقاسة وحدود موثقة وأسئلة عملية لتحديد ما نفوضه إلى وكلاء الذكاء الاصطناعي. نسخة الويب المنقحة في 4 دجنبر 2026.',
-    pdfLabel: 'PDF · الطبعة الأولى بالفرنسية',
+    pdfLabel: 'PDF · دجنبر بالفرنسية',
     alt: 'في فضاء خدمة مغربي متخيَّل، تراجع موظفة وزائر وثيقة فيما يعرض الحاسوب مرحلة تحقق',
     caption: 'رسم مولَّد بالذكاء الاصطناعي · مشهد متخيَّل',
     kicker: 'العدد 02 · نسخة الويب المنقحة في 4 دجنبر 2026',
@@ -56,7 +55,7 @@ const t = {
     sub: 'فصل دراسي في نيجيريا وجواز سفر في المغرب وعشرة أشخاص يخفيهم المتوسط.',
     read: 'اقرأ العدد', first: '#editorial',
     sources: 'اطّلع على المصادر',
-    foot1: 'TENIR العدد 02 · نسخة ويب منقحة في 4 دجنبر 2026 بالفرنسية والإنجليزية والعربية. يحتفظ ملف PDF الفرنسي ذي 16 صفحة بنص نونبر.',
+    foot1: 'TENIR العدد 02 · نسخة ويب منقحة في 4 دجنبر 2026 بالفرنسية والإنجليزية والعربية.',
     foot2: 'نميز بين المعطيات الموثقة والمشاهد المتخيلة والمقترحات التحريرية. الصور الفوتوغرافية مولَّدة بالذكاء الاصطناعي.',
   },
 }[lang];
@@ -86,3 +85,6 @@ const t = {
     <p>{t.foot2}</p>
   </Fragment>
 </Magazine>
+<style is:global>
+.delegation-steps{list-style:none;padding:0}.delegation-steps li{border-inline-start:3px solid #087780;background:#edf5f5;padding:.9em;margin-block:.75em;break-inside:avoid}.delegation-steps li p{margin:.35em 0 0}.visible-count table{width:100%;border-collapse:collapse}.visible-count :is(td,th){padding:.45em;border-bottom:1px solid #b4c7cc;text-align:start}.visible-count tbody tr:last-child{background:#edf5f5;font-weight:bold}
+</style>
