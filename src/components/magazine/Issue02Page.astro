@@ -1,12 +1,12 @@
 ---
 // Page complète du n° 02 : gabarit magazine + couverture + édition web.
-// Le texte vient de src/data/magazine/n02.fr.html, n02.en.html et n02.ar.html (même structure, mêmes classes).
-// Le PDF A5 n'existe qu'en français pour l'instant : les pages anglaise et arabe le proposent en le disant.
+// La révision web de décembre vient des fichiers n02.*.v2.html.
+// Le PDF A5 français conserve la première édition de novembre et est signalé comme archive.
 import Magazine from '../../layouts/Magazine.astro';
 import '../../styles/magazine-n02.css';
-import bodyFr from '../../data/magazine/n02.fr.html?raw';
-import bodyEn from '../../data/magazine/n02.en.html?raw';
-import bodyAr from '../../data/magazine/n02.ar.html?raw';
+import bodyFr from '../../data/magazine/n02.fr.v2.html?raw';
+import bodyEn from '../../data/magazine/n02.en.v2.html?raw';
+import bodyAr from '../../data/magazine/n02.ar.v2.html?raw';
 import { url } from '../../data/site';
 interface Props { lang?: 'fr' | 'en' | 'ar'; }
 const { lang = 'fr' } = Astro.props;
@@ -16,57 +16,57 @@ const pdfHref = '/magazine/n02/TENIR-N02-FR.pdf';
 const t = {
   fr: {
     body: bodyFr,
-    title: 'TENIR N° 02 — Donnez à l’IA le travail, pas les clés de votre entreprise',
-    description: 'Ce que l’agent propose, ce que votre organisation autorise, et ce que vous pouvez encore vérifier. Numéro pilote, novembre 2026.',
-    pdfLabel: 'PDF',
-    alt: 'Une clé dorée posée sur une table de velours ; au fond, des agents en costume travaillent dans un club',
-    caption: 'Illustration générée par IA',
-    kicker: 'Novembre 2026 · N° 02 · Édition pilote',
-    h1: 'Donnez à l’IA le travail, pas les clés de votre entreprise.',
-    sub: 'Ce que l’agent propose, ce que votre organisation autorise, et ce que vous pouvez encore vérifier.',
+    title: 'TENIR N° 02 — L’IA peut agir. Qui garde la main ?',
+    description: 'Des gains mesurés, des limites documentées et des questions concrètes pour décider quoi confier aux agents IA. Édition web revue le 4 décembre 2026.',
+    pdfLabel: 'PDF · 1re édition',
+    alt: 'Dans un lieu de service marocain imaginaire, une employée et un visiteur examinent un document ; un ordinateur montre une étape de vérification',
+    caption: 'Illustration générée par IA · scène imaginaire',
+    kicker: 'N° 02 · Édition web revue le 4 décembre 2026',
+    h1: 'L’IA peut agir. Qui garde la main ?',
+    sub: 'Ce qu’elle sait faire, ce qu’on peut lui confier et ce qui doit rester vérifiable.',
     read: 'Lire le numéro', first: '#edito',
-    download: 'Télécharger le PDF',
-    foot1: 'TENIR N° 02 · novembre 2026 · numéro pilote gratuit, en français, en anglais et en arabe. PDF au format A5, 16 pages, en français.',
-    foot2: 'Proposition éditoriale et pédagogique : les affirmations techniques sont à vérifier contre le périmètre et les artefacts publiés. Les illustrations photographiques sont générées par IA.',
+    sources: 'Voir les sources',
+    foot1: 'TENIR N° 02 · édition web revue le 4 décembre 2026 en français, en anglais et en arabe. Le PDF A5 de 16 pages conserve le texte de novembre.',
+    foot2: 'Faits sourcés, scènes fictives signalées et propositions éditoriales distinguées. Les illustrations photographiques sont générées par IA.',
   },
   en: {
     body: bodyEn,
-    title: 'TENIR No. 02 — Give AI the work, not the keys to your business',
-    description: 'What the agent proposes, what your organisation authorises, and what you can still verify. Pilot issue, November 2026.',
-    pdfLabel: 'PDF (French)',
-    alt: 'A golden key lies on a velvet table; in the background, agents in suits work in a club',
-    caption: 'AI-generated illustration',
-    kicker: 'November 2026 · No. 02 · Pilot edition',
-    h1: 'Give AI the work, not the keys to your business.',
-    sub: 'What the agent proposes, what your organisation authorises, and what you can still verify.',
+    title: 'TENIR No. 02 — AI can act. Who stays in control?',
+    description: 'Measured gains, documented limits and concrete questions for deciding what to entrust to AI agents. Web edition revised 4 December 2026.',
+    pdfLabel: 'PDF · first edition (FR)',
+    alt: 'In an imagined Moroccan service setting, a worker and visitor review a document while a computer shows a check point',
+    caption: 'AI-generated illustration · imagined scene',
+    kicker: 'No. 02 · Web edition revised 4 December 2026',
+    h1: 'AI can act. Who stays in control?',
+    sub: 'What it can do, what we may entrust to it, and what must remain verifiable.',
     read: 'Read the issue', first: '#editorial',
-    download: 'Download the PDF (French)',
-    foot1: 'TENIR No. 02 · November 2026 · free pilot issue, in French, English and Arabic. A5 PDF, 16 pages, in French only for now.',
-    foot2: 'An editorial and teaching proposal: technical claims are to be checked against the published scope and artefacts. The photographic illustrations are AI-generated.',
+    sources: 'See the sources',
+    foot1: 'TENIR No. 02 · web edition revised 4 December 2026 in French, English and Arabic. The 16-page French A5 PDF retains the November text.',
+    foot2: 'Sourced facts, labelled fictional scenes and editorial proposals are kept distinct. The photographic illustrations are AI-generated.',
   },
   ar: {
     body: bodyAr,
-    title: 'TENIR العدد 02 — أعطوا الذكاء الاصطناعي العمل، لا مفاتيح مؤسستكم',
-    description: 'ما يقترحه الوكيل، وما تأذن به مؤسستكم، وما تستطيعون التحقق منه بعدُ. عدد تجريبي، نونبر 2026.',
-    pdfLabel: 'PDF (بالفرنسية)',
-    alt: 'مفتاح ذهبي موضوع على طاولة مخملية؛ وفي الخلفية وكلاء ببذلات يعملون داخل نادٍ',
-    caption: 'رسم مولَّد بالذكاء الاصطناعي',
-    kicker: 'نونبر 2026 · العدد 02 · طبعة تجريبية',
-    h1: 'أعطوا الذكاء الاصطناعي العمل، لا مفاتيح مؤسستكم.',
-    sub: 'ما يقترحه الوكيل، وما تأذن به مؤسستكم، وما تستطيعون التحقق منه بعدُ.',
+    title: 'TENIR العدد 02 — يستطيع الذكاء الاصطناعي أن يتصرف. فمن يبقى ممسكاً بالقرار؟',
+    description: 'فوائد مقاسة وحدود موثقة وأسئلة عملية لتحديد ما نفوضه إلى وكلاء الذكاء الاصطناعي. نسخة الويب المنقحة في 4 دجنبر 2026.',
+    pdfLabel: 'PDF · الطبعة الأولى بالفرنسية',
+    alt: 'في فضاء خدمة مغربي متخيَّل، تراجع موظفة وزائر وثيقة فيما يعرض الحاسوب مرحلة تحقق',
+    caption: 'رسم مولَّد بالذكاء الاصطناعي · مشهد متخيَّل',
+    kicker: 'العدد 02 · نسخة الويب المنقحة في 4 دجنبر 2026',
+    h1: 'يستطيع الذكاء الاصطناعي أن يتصرف. فمن يبقى ممسكاً بالقرار؟',
+    sub: 'ما يستطيع فعله، وما يمكن أن نفوضه إليه، وما يجب أن يظل قابلاً للتحقق.',
     read: 'اقرأ العدد', first: '#editorial',
-    download: 'تحميل PDF (بالفرنسية)',
-    foot1: 'TENIR العدد 02 · نونبر 2026 · عدد تجريبي مجاني، بالفرنسية والإنجليزية والعربية. ملف PDF بحجم A5\u200F، 16 صفحة، بالفرنسية فقط حالياً.',
-    foot2: 'مقترح تحريري وتعليمي: الادعاءات التقنية يجب التحقق منها في ضوء النطاق والوثائق المنشورة. الصور الفوتوغرافية مولَّدة بالذكاء الاصطناعي.',
+    sources: 'اطّلع على المصادر',
+    foot1: 'TENIR العدد 02 · نسخة ويب منقحة في 4 دجنبر 2026 بالفرنسية والإنجليزية والعربية. يحتفظ ملف PDF الفرنسي ذي 16 صفحة بنص نونبر.',
+    foot2: 'نميز بين المعطيات الموثقة والمشاهد المتخيلة والمقترحات التحريرية. الصور الفوتوغرافية مولَّدة بالذكاء الاصطناعي.',
   },
 }[lang];
 ---
-<Magazine lang={lang} title={t.title} description={t.description} path={paths[lang]} alternates={alternates} image="/magazine/n02/partage.jpg"
+<Magazine lang={lang} title={t.title} description={t.description} path={paths[lang]} alternates={alternates} image="/magazine/n02/couverture-v2.png"
   current="issue" issueHref={paths[lang]} pdfHref={pdfHref} pdfLabel={t.pdfLabel}>
   <section class="mag-hero n02-hero" slot="hero" aria-labelledby="titre">
     <div class="mag-hero-inner">
       <figure>
-        <img src={url('/magazine/n02/couverture.jpg')} alt={t.alt} width="1168" height="784" />
+        <img src={url('/magazine/n02/couverture-v2.png')} alt={t.alt} width="1536" height="1024" />
         <figcaption>{t.caption}</figcaption>
       </figure>
       <div class="mag-hero-text">
@@ -75,7 +75,7 @@ const t = {
         <p class="mag-sub">{t.sub}</p>
         <div class="mag-actions">
           <a class="mag-btn mag-btn-primary" href={t.first}>{t.read} <span aria-hidden="true">↓</span></a>
-          <a class="mag-btn mag-btn-ghost" href={url(pdfHref)} download hreflang="fr">{t.download}</a>
+          <a class="mag-btn mag-btn-ghost" href="#sources">{t.sources}</a>
         </div>
       </div>
     </div>

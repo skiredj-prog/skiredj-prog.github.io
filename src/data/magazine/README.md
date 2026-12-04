@@ -27,6 +27,14 @@ Points datés, à revérifier avant toute réimpression : marchés du Grand Stad
 
 ## N° 02 — « Donnez à l’IA le travail, pas les clés de votre entreprise » (novembre 2026)
 
+### Révision web proposée le 4 décembre 2026
+
+Le manuscrit web v2 se trouve dans `n02.fr.v2.html`, `n02.en.v2.html` et `n02.ar.v2.html`. Il s’adresse d’abord au grand public curieux. La couverture proposée est `public/magazine/n02/couverture-v2.png` (illustration générée par IA, scène imaginaire). `Issue02Page.astro` utilise ces fichiers et signale explicitement que le PDF français de novembre reste l’archive de la première édition. Les fichiers `n02.fr.html`, `n02.en.html` et `n02.ar.html` conservent le texte initial pour comparaison.
+
+Les chiffres de la révision ont des sources et des périmètres différents : l’étude NBER porte sur un assistant de conversation, METR sur 16 développeurs avec des outils du début 2025, Stanford HAI sur un benchmark structuré. Ils ne sont ni additionnés ni présentés comme des résultats d’un déploiement marocain. L’exemple de paiement, le calcul sur 100 actions et la projection 2030 sont fictifs et signalés. La présentation officielle d’Idarati AI est décrite comme une annonce, sans résultat de service attribué.
+
+Avant publication définitive : relecture humaine native de la nouvelle version arabe, lecture éditoriale des trois langues, et décision sur la réimpression du PDF français. Le PDF existant est accessible comme archive mais son texte ne correspond pas à l’édition web v2.
+
 Numéro pilote en trois langues, par date de mise en ligne : français (17 novembre 2026), anglais (20 novembre), arabe (23 novembre). Le PDF A5 n’existe qu’en français.
 
 | Route | Rôle |
