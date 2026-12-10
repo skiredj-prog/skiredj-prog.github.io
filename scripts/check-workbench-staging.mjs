@@ -23,7 +23,8 @@ for(const locale of ['fr','en']){
  assert.equal(wb.editorial_page[locale],route,'PMO editorial route mismatch');
  assert(html.includes('https://tenirlabs.cc'+route),locale+': incorrect canonical');
  assert(html.includes(other),locale+': missing locale alternate');
- assert(html.includes('TENIR/REG'),locale+': missing Workbench identity');
+ assert(html.includes('TENIR Control Deck'),locale+': missing Control Deck identity');
+ assert(!html.includes('Diagnostic & Evidence Workbench')&&!html.includes('Atelier de diagnostic'),locale+': retired Workbench name still shown');
  assert(html.includes('UNKNOWN'),locale+': missing unknown outcome lesson');
  assert(html.includes('5.7.0'),locale+': omitted reference runtime caveat');
  if(released){
