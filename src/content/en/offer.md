@@ -32,7 +32,7 @@ sources: offer definition of 17 November 2026; first engagements to come, no cli
   <tbody>
     <tr><td>The gap map</td><td>What leadership expects, against what the system actually does, across seven levels. Each line carries its evidence status: documented, declared, demonstrated or not established. The map gives the demonstrated maturity tier.</td></tr>
     <tr><td>The plan</td><td>The actions to reach the next tier. For each one: an owner, the expected evidence and the means.</td></tr>
-    <tr><td>The projections</td><td>What the gaps may cost, in three scenarios calculated on your volumes.</td></tr>
+    <tr><td>The projections</td><td>What the gaps may cost, in three scenarios calculated on the volumes you give us. Each scenario states its assumptions: these are orders of magnitude to decide on, not a forecast.</td></tr>
     <tr><td>The leadership note</td><td>One page, for the committee that approves.</td></tr>
   </tbody>
 </table>
@@ -76,7 +76,7 @@ sources: offer definition of 17 November 2026; first engagements to come, no cli
   <tbody>
     <tr><td>Scoping · 30 min</td><td>The scope, the mode and the documents to gather.</td></tr>
     <tr><td>Sponsor interview</td><td>What leadership expects from this scope.</td></tr>
-    <tr><td>Workshop · 90 min</td><td>With the people who run the system: what it actually does.</td></tr>
+    <tr><td>Unknowns workshop · 90 min</td><td>The core of the week. With the people who run the system: what it actually does, and the cases where nobody can tell whether an action took effect, such as a payment sent without confirmation. Each unknown gets an owner and the evidence that would resolve it.</td></tr>
     <tr><td>Analysis</td><td>The map, the tier, the plan and the projections.</td></tr>
     <tr><td>Readout · 45 min</td><td>The four documents, and the decision on what comes next.</td></tr>
   </tbody>
@@ -104,7 +104,7 @@ sources: offer definition of 17 November 2026; first engagements to come, no cli
 
 ## The instruments
 
-<p>The method is <a href="/en/standard/">REG</a>: <a href="/en/portfolio/prevent/">REG Prevent</a> reads the gap top down, <a href="/en/portfolio/prepare/">REG Prepare</a> bottom up. <a href="/en/portfolio/gov/">TENIR-Gov</a>, our open-source software, can be one of the means in the plan, from tier 2 onwards. It is never a prerequisite. During the week, we use the <a href="/en/portfolio/workbench/">Workbench</a> to configure the review and to read the evidence back.</p>
+<p>The method is <a href="/en/standard/">REG</a>: <a href="/en/portfolio/prevent/">REG Prevent</a> reads the gap top down, <a href="/en/portfolio/prepare/">REG Prepare</a> bottom up. <a href="/en/portfolio/gov/">TENIR-Gov</a>, our open-source software, can be one of the means in the plan, from tier 2 onwards. It is never a prerequisite.</p>
 
 ## What it is not
 

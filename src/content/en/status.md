@@ -1,16 +1,29 @@
 ---
 title: Status
-kicker: Actual maturity · 20 November 2026 review
-description: Status of the TENIR framework, REG drafts and released TENIR-Gov v5.7.0, with explicit deployment boundaries and limitations.
-lede: KB3 is the active rendering line. REG's baseline is frozen; RFC-4 v0.3 was author-ratified outside it. TENIR-Gov v5.7.0 is published, while 5.7.5 is merged in main without verified publication. Scope remains bounded single-host, with no production certification.
-sources: KB3 and versioning policy; REG RFCs; TENIR-Gov v5.7.0 release (24 October 2026), README and pyproject.toml; historical 5.6.x change logs; harness STATUS.md
+kicker: Actual maturity · 20 November 2026 review, TENIR-Gov updated 10 December 2026
+description: Status of the TENIR framework, REG drafts and released TENIR-Gov (5.7.0 and 5.7.6), with explicit deployment boundaries and limitations.
+lede: KB3 is the active rendering line. REG's baseline is frozen; RFC-4 v0.3 was author-ratified outside it. TENIR-Gov 5.7.6, published on 20 November, is the latest version, a bounded single-host technical release, not REG-certified. 5.7.0 remains the version REG measured. No production certification.
+sources: KB3 and versioning policy; REG RFCs; TENIR-Gov v5.7.0 (24 October 2026) and v5.7.6 (20 November 2026) releases, release notes, README and pyproject.toml; historical 5.6.x change logs; harness STATUS.md
 ---
 
 ## Read this first
 
 - **The framework and the standard are not the software:** KB3 and REG describe meaning lines or proposed rules.
-- **The software exists as a beta:** TENIR-Gov v5.7.0 is published; 5.7.5 is merged in main but is not a verified published release in this review. Scope remains bounded and single-host.
+- **The software exists as a beta:** TENIR-Gov 5.7.6 is the latest published version, for a controlled pilot on one host. The REG harness has not been re-run on it; 5.7.0 remains the version REG measured. 5.7.5 was never published.
 - **Published does not mean certified:** nothing on this page proves a customer deployment, multi-host tolerance, or exactly-once external effect.
+
+## TENIR-Gov 5.7.6 in three dimensions
+
+<div class="table-scroll">
+<table class="fit">
+  <thead><tr><th>Dimension</th><th>State on 10 December 2026</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Technical availability</th><td>Published on 20 November 2026: <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6">GitHub release</a> and <a href="https://pypi.org/project/tenir-governance/5.7.6/">PyPI package</a>, tag on <code>1881c90</code>.</td></tr>
+    <tr><th scope="row">Guarantees</th><td>Limited to the documented and tested scope: one host, controlled pilot. FM-20 stays open; multi-host is disabled.</td></tr>
+    <tr><th scope="row">Qualification</th><td>Not established: the REG harness has not been re-run on this code, and neither REG conformance nor end-to-end integration is demonstrated.</td></tr>
+  </tbody>
+</table>
+</div>
 
 ## Where each namespace stands
 
@@ -23,6 +36,7 @@ sources: KB3 and versioning policy; REG RFCs; TENIR-Gov v5.7.0 release (24 Octob
     <tr><td>REG</td><td>Frozen RFC-0 through RFC-7 baseline; RFC-4 v0.3 ratified by its author on 19 November 2026 outside the frozen baseline. Not a standard adopted by an external body, and not a runtime certification.</td></tr>
     <tr><td>TENIR-Gov</td><td>Open-source beta software (“Development Status :: 4 - Beta”). <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0">v5.7.0</a> released on 24 October 2026, tied to tagged source commit <code>47ef67e3efc5f3008896a7d88bebf929fa0a98f0</code>. A published release is not evidence of a qualified customer deployment.</td></tr>
     <tr><td>5.6.1</td><td>Historical snapshot: the changelog reviewed on 19 October still said “Pending release”. That statement no longer describes the latest published release.</td></tr>
+    <tr><td>5.7.6</td><td>GitHub release and <a href="https://pypi.org/project/tenir-governance/5.7.6/">PyPI package 5.7.6</a>, published 20 November 2026; tag <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6">v5.7.6</a> on commit <code>1881c90bb33a0cf1218df5381698c4e3c8dd4df2</code>. Technical release of the single-host pilot line, with bounded guarantees: not a REG certification, not a production qualification. The REG harness has not been re-run on this code; FM-20 stays open and multi-host disabled. It follows 5.7.5 (<code>42513bf</code>): merged into main on 20 November, but never published (no tag, no GitHub release, no PyPI package).</td></tr>
     <tr><td>5.7.0</td><td>GitHub release and <a href="https://pypi.org/project/tenir-governance/5.7.0/">PyPI package 5.7.0</a>, published 24 October 2026. Published deployment boundary: single host, verified production manifest and durable registry configuration; production multi-host Raft blocked by FM-20, with no multi-host C3 fault tolerance or external exactly-once provider effect claimed.</td></tr>
     <tr><td>S1 harness</td><td>Laboratory validation on tested interleavings. Non-certification written at the head of the repository.</td></tr>
     <tr><td>Schemas v1</td><td>Publishable bundle of February 2026, example hosts, stubs acknowledged.</td></tr>

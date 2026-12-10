@@ -32,7 +32,7 @@ sources: définition de l’offre du 17 novembre 2026 ; premières missions à v
   <tbody>
     <tr><td>La carte des écarts</td><td>Ce que la direction attend, face à ce que le système fait réellement, sur sept niveaux. Chaque ligne porte son statut de preuve : documenté, déclaré, démontré ou non établi. La carte donne le palier de maturité démontré.</td></tr>
     <tr><td>Le plan</td><td>Les actions pour atteindre le palier suivant. Pour chacune : un responsable, la preuve attendue et le moyen.</td></tr>
-    <tr><td>Les projections</td><td>Ce que les écarts peuvent coûter, en trois scénarios calculés sur vos volumes.</td></tr>
+    <tr><td>Les projections</td><td>Ce que les écarts peuvent coûter, en trois scénarios calculés sur les volumes que vous nous donnez. Chaque scénario écrit ses hypothèses : ce sont des ordres de grandeur pour décider, pas une prévision.</td></tr>
     <tr><td>La note de direction</td><td>Une page, à présenter au comité qui approuve.</td></tr>
   </tbody>
 </table>
@@ -76,7 +76,7 @@ sources: définition de l’offre du 17 novembre 2026 ; premières missions à v
   <tbody>
     <tr><td>Cadrage · 30 min</td><td>Le périmètre, le mode et les pièces à réunir.</td></tr>
     <tr><td>Entretien avec le sponsor</td><td>Ce que la direction attend de ce périmètre.</td></tr>
-    <tr><td>Atelier · 90 min</td><td>Avec les personnes qui font tourner le système : ce qu’il fait réellement.</td></tr>
+    <tr><td>Atelier des inconnus · 90 min</td><td>Le cœur de la semaine. Avec les personnes qui font tourner le système : ce qu’il fait réellement, et les cas où personne ne peut dire si une action a eu son effet, par exemple un paiement envoyé sans confirmation. Chaque inconnu reçoit un responsable et la preuve qui le lèverait.</td></tr>
     <tr><td>Analyse</td><td>La carte, le palier, le plan et les projections.</td></tr>
     <tr><td>Restitution · 45 min</td><td>Les quatre documents, et la décision sur la suite.</td></tr>
   </tbody>
@@ -104,7 +104,7 @@ sources: définition de l’offre du 17 novembre 2026 ; premières missions à v
 
 ## Les instruments
 
-<p>La méthode est celle de <a href="/standard/">REG</a> : <a href="/portfolio/prevent/">REG Prevent</a> lit l’écart du haut vers le bas, <a href="/portfolio/prepare/">REG Prepare</a> du bas vers le haut. <a href="/portfolio/gov/">TENIR-Gov</a>, notre logiciel open source, peut être l’un des moyens du plan, à partir du palier 2. Il n’est jamais un prérequis. Pendant la semaine, le <a href="/portfolio/workbench/">Workbench</a> nous sert à configurer l’examen et à relire les preuves.</p>
+<p>La méthode est celle de <a href="/standard/">REG</a> : <a href="/portfolio/prevent/">REG Prevent</a> lit l’écart du haut vers le bas, <a href="/portfolio/prepare/">REG Prepare</a> du bas vers le haut. <a href="/portfolio/gov/">TENIR-Gov</a>, notre logiciel open source, peut être l’un des moyens du plan, à partir du palier 2. Il n’est jamais un prérequis.</p>
 
 ## Ce que ce n’est pas
 
