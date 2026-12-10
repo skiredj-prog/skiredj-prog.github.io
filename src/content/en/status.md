@@ -14,7 +14,8 @@ sources: KB3 and versioning policy; REG RFCs; TENIR-Gov v5.7.0 (24 October 2026)
 
 ## TENIR-Gov 5.7.6 in three dimensions
 
-<table>
+<div class="table-scroll">
+<table class="fit">
   <thead><tr><th>Dimension</th><th>State on 10 December 2026</th></tr></thead>
   <tbody>
     <tr><th scope="row">Technical availability</th><td>Published on 20 November 2026: <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6">GitHub release</a> and <a href="https://pypi.org/project/tenir-governance/5.7.6/">PyPI package</a>, tag on <code>1881c90</code>.</td></tr>
@@ -22,6 +23,7 @@ sources: KB3 and versioning policy; REG RFCs; TENIR-Gov v5.7.0 (24 October 2026)
     <tr><th scope="row">Qualification</th><td>Not established: the REG harness has not been re-run on this code, and neither REG conformance nor end-to-end integration is demonstrated.</td></tr>
   </tbody>
 </table>
+</div>
 
 ## Where each namespace stands
 

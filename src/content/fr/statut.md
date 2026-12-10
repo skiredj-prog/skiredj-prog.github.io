@@ -14,7 +14,8 @@ sources: KB3 et politique v2 ; RFC REG ; TENIR-Gov releases v5.7.0 (24 octobre 2
 
 ## TENIR-Gov 5.7.6 en trois dimensions
 
-<table>
+<div class="table-scroll">
+<table class="fit">
   <thead><tr><th>Dimension</th><th>État au 10 décembre 2026</th></tr></thead>
   <tbody>
     <tr><th scope="row">Disponibilité technique</th><td>Publiée le 20 novembre 2026 : <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6">release GitHub</a> et <a href="https://pypi.org/project/tenir-governance/5.7.6/">paquet PyPI</a>, tag sur <code>1881c90</code>.</td></tr>
@@ -22,6 +23,7 @@ sources: KB3 et politique v2 ; RFC REG ; TENIR-Gov releases v5.7.0 (24 octobre 2
     <tr><th scope="row">Qualification</th><td>Non établie : le harnais REG n’a pas été rejoué sur ce code, et ni la conformité REG ni une intégration de bout en bout ne sont démontrées.</td></tr>
   </tbody>
 </table>
+</div>
 
 ## Où en est chaque espace
 

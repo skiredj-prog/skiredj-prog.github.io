@@ -59,7 +59,7 @@ export const snapshotCopy: Record<SiteLocale, {
   historic: string;
 }> = {
   fr: {
-    title: 'Point de situation vérifié · 20 novembre 2026',
+    title: 'Point de situation vérifié · 20 novembre 2026, TENIR-Gov relu le 10 décembre',
     published: 'TENIR-Gov 5.7.0 : baseline publiée le 24 octobre, périmètre mono-hôte borné.',
     merged: 'TENIR-Gov 5.7.6 : publiée le 20 novembre (relu le 10 décembre), release technique mono-hôte à garanties bornées, pas certifiée REG ; harnais REG non rejoué sur ce code. La 5.7.5 n’a jamais été publiée.',
     reg: 'REG : RFC-0 à RFC-7 gelés ; révision RFC-4 v0.3 ratifiée par son auteur le 19 novembre hors baseline ; 15 propriétés normatives exercées sur 64 recensées, sans certification.',
@@ -67,7 +67,7 @@ export const snapshotCopy: Record<SiteLocale, {
     historic: 'Les tableaux et constats plus bas décrivent leur date de relevé ; ils ne sont pas tous des états courants.',
   },
   en: {
-    title: 'Verified status snapshot · 20 November 2026',
+    title: 'Verified status snapshot · 20 November 2026, TENIR-Gov checked 10 December',
     published: 'TENIR-Gov 5.7.0: published baseline from 24 October with a bounded single-host scope.',
     merged: 'TENIR-Gov 5.7.6: published on 20 November (checked 10 December), a bounded single-host technical release, not REG-certified; REG harness not re-run on this code. 5.7.5 was never published.',
     reg: 'REG: RFC-0 to RFC-7 frozen; RFC-4 v0.3 author-ratified on 19 November outside the baseline; 15 of 64 normative properties exercised, no certification.',
