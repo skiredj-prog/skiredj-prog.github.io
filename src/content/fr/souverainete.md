@@ -191,7 +191,7 @@ sources: Proposition éditoriale TENIR Labs ; pages Offre, Architecture et Statu
   </article>
 </div>
 
-<h2 id="diagnostic">Diagnostic accompagné</h2>
+<h2 id="diagnostic">Examen accompagné</h2>
 <p>Avant d’élargir l’autonomie, rendez ses limites explicites. Partez d’un processus réel. Identifiez les points où un agent peut engager une ressource, ne plus savoir si un résultat a eu lieu, ou poursuivre sous des hypothèses devenues fausses.</p>
 
 <div class="stack">
@@ -227,5 +227,5 @@ sources: Proposition éditoriale TENIR Labs ; pages Offre, Architecture et Statu
   <li>Les cinq étapes sont un scénario explicatif. Aucun moteur de gouvernance n’y est connecté. Les conditions affichées sont attendues. Elles ne sont pas une garantie démontrée en production.</li>
   <li>Montant : [à définir après cadrage]. Ce n’est pas une mesure observée.</li>
   <li>Ce qui est attendu, ce qui est testé et ce qui est effectivement confirmé restent trois registres. Cette page reste dans le premier. L’état du runtime est sur la page <a href="/statut/">Statut</a>.</li>
-  <li>Le diagnostic accompagné est un format à cadrer. Aucun prix ni délai n’est fixé ici.</li>
+  <li>L’examen accompagné est un format à cadrer. Aucun prix ni délai n’est fixé ici.</li>
 </ul>
