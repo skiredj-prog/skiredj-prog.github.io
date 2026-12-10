@@ -12,6 +12,17 @@ sources: KB3 et politique v2 ; RFC REG ; TENIR-Gov releases v5.7.0 (24 octobre 2
 - **Le logiciel existe en bêta :** TENIR-Gov 5.7.6 est la dernière version publiée, pour un pilote contrôlé sur un hôte. Le harnais REG n’a pas été rejoué sur elle ; la 5.7.0 reste la version mesurée par REG. La 5.7.5 n’a jamais été publiée.
 - **Publié ne veut pas dire certifié :** aucune ligne de cette page ne prouve un déploiement client, une tolérance multi-hôte ou un effet externe exactement une fois.
 
+## TENIR-Gov 5.7.6 en trois dimensions
+
+<table>
+  <thead><tr><th>Dimension</th><th>État au 10 décembre 2026</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Disponibilité technique</th><td>Publiée le 20 novembre 2026 : <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6">release GitHub</a> et <a href="https://pypi.org/project/tenir-governance/5.7.6/">paquet PyPI</a>, tag sur <code>1881c90</code>.</td></tr>
+    <tr><th scope="row">Garanties</th><td>Limitées au périmètre documenté et testé : un hôte, pilote contrôlé. FM-20 reste ouvert, le multi-hôte est désactivé.</td></tr>
+    <tr><th scope="row">Qualification</th><td>Non établie : le harnais REG n’a pas été rejoué sur ce code, et ni la conformité REG ni une intégration de bout en bout ne sont démontrées.</td></tr>
+  </tbody>
+</table>
+
 ## Où en est chaque espace
 
 <table>
@@ -23,7 +34,7 @@ sources: KB3 et politique v2 ; RFC REG ; TENIR-Gov releases v5.7.0 (24 octobre 2
     <tr><td>REG</td><td>Baseline RFC-0 à RFC-7 gelé ; révision RFC-4 v0.3 ratifiée par son auteur le 19 novembre 2026 hors baseline gelée. Pas une norme adoptée par un organisme extérieur, ni une certification de runtime.</td></tr>
     <tr><td>TENIR-Gov</td><td>Logiciel open source bêta (« Development Status :: 4 - Beta »). Release <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0">v5.7.0</a> publiée le 24 octobre 2026 ; source identifiée par le tag et le commit <code>47ef67e3efc5f3008896a7d88bebf929fa0a98f0</code>. Publication ne signifie pas qualification d’un déploiement client.</td></tr>
     <tr><td>5.6.1</td><td>Ancien état documentaire : le journal consulté au 19 octobre portait « Pending release ». Cette mention n’est plus une information sur la dernière release publiée.</td></tr>
-    <tr><td>5.7.6</td><td>Release GitHub et paquet PyPI <a href="https://pypi.org/project/tenir-governance/5.7.6/">5.7.6</a>, publiés le 20 novembre 2026 ; tag <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6">v5.7.6</a> sur le commit <code>1881c90bb33a0cf1218df5381698c4e3c8dd4df2</code>. Release technique de la ligne pilote mono-hôte, à garanties bornées : pas une certification REG, pas une qualification de production. Le harnais REG n’a pas été rejoué sur ce code ; FM-20 reste ouvert et le multi-hôte désactivé. Elle succède à la 5.7.5 (<code>42513bf</code>), fusionnée dans main mais jamais publiée.</td></tr>
+    <tr><td>5.7.6</td><td>Release GitHub et paquet PyPI <a href="https://pypi.org/project/tenir-governance/5.7.6/">5.7.6</a>, publiés le 20 novembre 2026 ; tag <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6">v5.7.6</a> sur le commit <code>1881c90bb33a0cf1218df5381698c4e3c8dd4df2</code>. Release technique de la ligne pilote mono-hôte, à garanties bornées : pas une certification REG, pas une qualification de production. Le harnais REG n’a pas été rejoué sur ce code ; FM-20 reste ouvert et le multi-hôte désactivé. Elle succède à la 5.7.5 (<code>42513bf</code>) : fusionnée dans main le 20 novembre, mais jamais publiée (ni tag, ni release GitHub, ni paquet PyPI).</td></tr>
     <tr><td>5.7.0</td><td>Release GitHub et paquet PyPI <a href="https://pypi.org/project/tenir-governance/5.7.0/">5.7.0</a>, publiés le 24 octobre 2026. Périmètre de déploiement annoncé : mono-hôte, avec manifeste de production vérifié et registre durable configuré ; multi-hôte Raft de production bloqué (FM-20), aucune tolérance C3 multi-hôte ni exactly-once externe revendiquée.</td></tr>
     <tr><td>Harnais S1</td><td>Validation de laboratoire sur des entrelacements testés. Non-certification écrite en tête de dépôt.</td></tr>
     <tr><td>Schémas v1</td><td>Faisceau publiable de février 2026, hôtes d’exemple, stubs assumés.</td></tr>

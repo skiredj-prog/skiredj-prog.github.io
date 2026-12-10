@@ -1,18 +1,20 @@
 ---
 title: Publications
 kicker: Package · working papers
-description: Published TENIR-Gov 5.7.0, merged 5.7.5 development code and two SSRN working papers, with dated limitations and sources.
+description: Published TENIR-Gov 5.7.6, 5.7.0 as measured by REG, and two SSRN working papers, with dated limitations and sources.
 lede: What is listed here is a published implementation or a working paper. It is not KB3, and it is not a certification.
-sources: TENIR-Gov 5.7.0 release (24 October 2026); development merge 42513bff (20 November 2026); SSRN 7291620 and 7197218
+sources: TENIR-Gov 5.7.6 (20 November 2026, checked 10 December 2026) and 5.7.0 (24 October 2026) releases; 5.7.5 merge commit 42513bff (never published); SSRN 7291620 and 7197218
 ---
 
 <div class="callout callout-limit">
-  <p><strong>Limit.</strong> Class of this page: simplified public-facing. TENIR-Gov is an implementation that should align to KB3. KB3 is the enacted doctrinal rendering line, outside the code. It is not this package. TENIR-Gov remains beta. The <a href="/en/status/">Status</a> page separates released software from unqualified merged development code. SSRN abstracts are not reproduced here.</p>
+  <p><strong>Limit.</strong> Class of this page: simplified public-facing. TENIR-Gov is an implementation that should align to KB3. KB3 is the enacted doctrinal rendering line, outside the code. It is not this package. TENIR-Gov remains beta. The <a href="/en/status/">Status</a> page separates, for each version, technical availability, guarantees and qualification. SSRN abstracts are not reproduced here.</p>
 </div>
 
 ## Package
 
-<p><a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0"><code>tenir-governance 5.7.0</code></a> is the identified published baseline from 24 October 2026 (also documented on <a href="https://pypi.org/project/tenir-governance/5.7.0/">PyPI 5.7.0</a>). Version 5.7.5 code was merged into <a href="https://github.com/skiredj-prog/tenir_governance/commit/42513bff3c129996cfb73060ef99c842602634b1"><code>main</code> on 20 November</a>; its GitHub/PyPI publication has not been established in this review. A merge is not a release or a deployment qualification. Scope remains bounded single-host.</p>
+<p><a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6"><code>tenir-governance 5.7.6</code></a> is the latest published version, released on 20 November 2026 on GitHub and <a href="https://pypi.org/project/tenir-governance/5.7.6/">PyPI</a>; its tag points to commit <code>1881c90bb33a0cf1218df5381698c4e3c8dd4df2</code>. It is a bounded single-host technical release, not REG-certified: the REG harness has not been re-run on this code, and neither REG conformance nor end-to-end integration is established.</p>
+
+<p><a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0"><code>tenir-governance 5.7.0</code></a>, published on 24 October 2026 (<a href="https://pypi.org/project/tenir-governance/5.7.0/">PyPI 5.7.0</a>), remains the version REG measured. The 5.7.5 code was <a href="https://github.com/skiredj-prog/tenir_governance/commit/42513bff3c129996cfb73060ef99c842602634b1">merged into <code>main</code> on 20 November</a> but never published: no tag, no GitHub release, no PyPI package. A merge is neither a publication nor a qualification.</p>
 
 <p><code>pip install tenir-governance</code></p>
 
