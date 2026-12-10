@@ -6,7 +6,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const fr = locale === 'fr';
 const path = (p: string) => url((fr ? '/' : '/en/') + p + '/');
-const contact = path('contact') + '?sujet=leap-readiness';
+const contact = path('contact') + '?sujet=diagnostic';
 const pathway = url(fr ? '/parcours-ia/' : '/en/ai-readiness/');
 // No longer deep-link straight into questions; users must see the explanation first.
 const pathwayStart = pathway;
