@@ -98,7 +98,7 @@ export const primaryNav: Record<Locale, PrimaryItem[]> = {
           label: "À suivre et à lire", links: [
             { slug: "rejouer", href: "/rejouer/", label: "Rejouer une action", hint: "Un virement autorisé, une confirmation perdue." },
             { slug: "architecture/demo", href: "/architecture/demo/", label: "Démo du plan de contrôle", hint: "Six scènes illustratives." },
-            { slug: "offre/exemple", href: "/offre/exemple/", label: "Un exemple sourcé", hint: "La fiche d’un diagnostic simulé." },
+            { slug: "offre/exemple", href: "/offre/exemple/", label: "Un exemple sourcé", hint: "La fiche d’un cas simulé, ancien format." },
           ],
         },
       ],
@@ -204,7 +204,7 @@ export const primaryNav: Record<Locale, PrimaryItem[]> = {
           label: "To watch and read", links: [
             { slug: "replay", href: "/en/replay/", label: "Replay an action", hint: "An authorized transfer, a lost confirmation." },
             { slug: "architecture/demo", href: "/en/architecture/demo/", label: "Control-plane demo", hint: "Six illustrative scenes." },
-            { slug: "offer/example", href: "/en/offer/example/", label: "A sourced example", hint: "The sheet from a simulated diagnostic." },
+            { slug: "offer/example", href: "/en/offer/example/", label: "A sourced example", hint: "The sheet from a simulated case, earlier format." },
           ],
         },
       ],

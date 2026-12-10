@@ -1,7 +1,7 @@
 ---
 title: Contact
 kicker: Contact · first conversation
-description: Discuss an agent action with Abdelaziz Skiredj, prepare a diagnostic or ask a question about TENIR.
+description: Discuss an agent action with Abdelaziz Skiredj, scope Leap Readiness or ask a question about TENIR.
 lede: A question, an idea to explore or something that remains unclear? You can write to us from there.
 sources: CITATION.cff; KB2, prior rendering line, for the genesis crossing only; Cercle Inverse v1.1; Independent architecture v2 of 2 October 2026
 ---

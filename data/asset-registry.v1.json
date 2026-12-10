@@ -613,12 +613,12 @@
       "site": {
         "fr": {
           "route": "/portfolio/reg-demo/",
-          "title": "REG DEMO · Instrument de diagnostic",
+          "title": "REG Alignment Module · Démonstrateur interactif",
           "status": "Prototype non officiel v0.1.0 · démo web publiée · fournisseur simulé"
         },
         "en": {
           "route": "/en/portfolio/reg-demo/",
-          "title": "REG DEMO · Diagnostic instrument",
+          "title": "REG Alignment Module · Interactive Demonstrator",
           "status": "Unofficial v0.1.0 prototype · public web demo · simulated provider"
         },
         "claimed_version": "v0.1.0",

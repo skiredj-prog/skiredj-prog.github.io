@@ -1,8 +1,8 @@
 ---
 title: Simulation locale — issue inconnue
 kicker: Exemple rempli · pas une référence client
-description: Fiche illustrative d’un diagnostic, préparée sur le démonstrateur TENIR/REG. Aucun client, aucun incident réel.
-lede: La forme d’une fiche de diagnostic, remplie sur un dossier simulé. Aucun client n’est représenté.
+description: Fiche illustrative d’un cas simulé, au format antérieur à l’offre actuelle, préparée sur le démonstrateur TENIR/REG. Aucun client, aucun incident réel.
+lede: La forme d’une ancienne fiche d’examen d’une action, remplie sur un dossier simulé. Aucun client n’est représenté.
 sources: "dossier local du démonstrateur TENIR/REG, figé ; preuves #5 et #6 ; préparé le 20 octobre 2026"
 ---
 
@@ -10,7 +10,7 @@ sources: "dossier local du démonstrateur TENIR/REG, figé ; preuves #5 et #6 ; 
   <p><strong>Exemple simulé — données fictives.</strong> Fiche illustrative préparée le 20 octobre 2026 à partir du dossier du démonstrateur TENIR/REG. Aucun client, entretien, incident réel ou gain commercial n’est représenté. La fiche est rédigée à la main. Les recommandations ne sont pas des résultats signés du moteur. Un essai de ce démonstrateur ne démontre pas le système d’un client.</p>
 </div>
 
-<p>Cette fiche illustre le format de l’ancien diagnostic d’une action, antérieur à l’offre actuelle. Les quatre documents remis par <a href="/offre/">Leap Readiness</a> sont décrits sur la page de l’offre. Les annexes explicitent ses sources et les limites de l’exemple. PASS, ici, est un verdict d’exécution. Ce n’est pas une posture. Ce cas montre une issue UNKNOWN après un PASS. Il ne montre pas un nouveau verdict HOLD.</p>
+<p>Cette fiche illustre le format de l’ancien examen d’une action, antérieur à l’offre actuelle. Les quatre documents remis par <a href="/offre/">Leap Readiness</a> sont décrits sur la page de l’offre. Les annexes explicitent ses sources et les limites de l’exemple. PASS, ici, est un verdict d’exécution. Ce n’est pas une posture. Ce cas montre une issue UNKNOWN après un PASS. Il ne montre pas un nouveau verdict HOLD.</p>
 
 ## Fiche de synthèse
 
