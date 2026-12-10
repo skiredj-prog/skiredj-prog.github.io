@@ -214,9 +214,9 @@ fr: {
     sources:[{label:'reg-conformance',href:'https://github.com/skiredj-prog/reg-conformance'},{label:'Site conformance',href:'/conformance/'},{label:'Standard REG',href:'/standard/'}]
   },
   'reg-demo':{
-    id:'reg-demo',kind:'demo',title:'REG Alignment Deck · Démonstrateur interactif',tagline:'Une action autorisée. Un résultat incertain. Que peut-on réellement établir ?',
+    id:'reg-demo',kind:'demo',title:'REG Alignment Module · Démonstrateur interactif',tagline:'Une action autorisée. Un résultat incertain. Que peut-on réellement établir ?',
     status:'Prototype non officiel v0.1.0 · démo web publiée · fournisseur simulé',
-    pain:'Les équipes confondent facilement autorisation, envoi, résultat et preuve. REG Alignment Deck rend ces distinctions manipulables dans un cas borné.',
+    pain:'Les équipes confondent facilement autorisation, envoi, résultat et preuve. REG Alignment Module rend ces distinctions manipulables dans un cas borné.',
     when:'Pendant une semaine Leap Readiness, pour animer un atelier technique ou préparer une restitution à partir d’un incident UNKNOWN.',
     examines:'Quatre situations : autorisation, blocage, attente et issue inconnue. Le participant suit la décision, les compteurs, la trace et les sources sans déclencher de nouvel envoi.',
     inputs:'Un parcours local, des scénarios fictifs et un dossier de preuves embarqué. Aucun compte, fournisseur ou système de production n’est connecté.',
@@ -224,20 +224,20 @@ fr: {
     relationships:'Instrument de l’offre Leap Readiness, entre le cadrage et la restitution. Distinct du prototype mobile de délégation et du moteur TENIR-Gov.',
     maturity:'Version web hébergée pour consultation et atelier ; kit de consultation hors ligne distinct, non publié. Tests techniques présents ; validation indépendante et sessions utilisateurs restent à organiser.',
     limits:'Ne prouve ni conformité, ni certification, ni protection juridique, ni exécution réelle. Les traces locales ne constituent pas une preuve indépendante de production.',
-    next:'Utiliser REG Alignment Deck pendant un examen cadré, puis convertir les inconnues en points de contrôle sourcés.',
-    nextHref:'https://tenirlabs.cc/tenir-reg-demo/index.html',nextLabel:'Ouvrir REG Alignment Deck en ligne',related:['diagnostic','experiences','reg-arch','technical'],
-    sources:[{label:'Offre Leap Readiness',href:'/offre/'},{label:'Référence interne REG Alignment Deck',href:'https://github.com/skiredj-prog/tenir-reg-demo'}]
+    next:'Utiliser REG Alignment Module pendant un examen cadré, puis convertir les inconnues en points de contrôle sourcés.',
+    nextHref:'https://tenirlabs.cc/tenir-reg-demo/index.html',nextLabel:'Ouvrir REG Alignment Module en ligne',related:['diagnostic','experiences','reg-arch','technical'],
+    sources:[{label:'Offre Leap Readiness',href:'/offre/'},{label:'Référence interne REG Alignment Module',href:'https://github.com/skiredj-prog/tenir-reg-demo'}]
   },
   experiences:{
     id:'experiences',kind:'demo',title:'Expériences TENIR Labs',tagline:'Voir une situation se dérouler, puis explorer ce qui change.',
     status:'Expériences bornées · états de test distincts',
     pain:'La décision, la reprise et la preuve restent abstraites tant qu’on ne voit pas ce qui se passe dans une situation concrète.',
     when:'Pour découvrir une idée, l’explorer en atelier ou préparer une conversation technique à partir d’un exemple.',
-    examines:'Decision Readiness, Execution Timeline, REG Lifecycle Deck ; scénarios, transitions et limites rendus inspectables.',
+    examines:'Decision Readiness, Execution Timeline, REG Lifecycle Module ; scénarios, transitions et limites rendus inspectables.',
     inputs:'Cas simulés et hypothèses explicites ; aucune donnée de production nécessaire.',
     output:'Parcours pédagogique, trace fictive et question à ramener à des sources ou à un pilote.',
     relationships:'Introduit Prevent, Prepare, REG-ARCH ou TENIR-Gov selon le scénario ; la Control Tower en est une expérience distincte.',
-    maturity:'Artefacts de projet en développement et en test ; équivalence des versions publiques et déploiement des trois expériences non établis. Le REG Lifecycle Deck est visible sur la fiche REG-ARCH, comme démonstration de conception.',
+    maturity:'Artefacts de projet en développement et en test ; équivalence des versions publiques et déploiement des trois expériences non établis. Le REG Lifecycle Module est visible sur la fiche REG-ARCH, comme démonstration de conception.',
     limits:'Une simulation n’est ni un résultat de production, ni une validation de contrat, ni une certification.',
     next:'Explorer une expérience déjà publiée sur le site, puis choisir un problème réel à examiner.',
     nextHref:'/architecture/demo/',nextLabel:'Ouvrir la démo en six scènes',related:['control-tower','reg-arch','gov','diagnostic'],
@@ -444,9 +444,9 @@ en: {
     sources:[{label:'reg-conformance',href:'https://github.com/skiredj-prog/reg-conformance'},{label:'Conformance page',href:'/en/conformance/'},{label:'REG standard',href:'/en/standard/'}]
   },
   'reg-demo':{
-    id:'reg-demo',kind:'demo',title:'REG Alignment Deck · Interactive Demonstrator',tagline:'An authorised action. An uncertain outcome. What can actually be established?',
+    id:'reg-demo',kind:'demo',title:'REG Alignment Module · Interactive Demonstrator',tagline:'An authorised action. An uncertain outcome. What can actually be established?',
     status:'Unofficial v0.1.0 prototype · public web demo · simulated provider',
-    pain:'Teams can easily conflate authorization, dispatch, outcome and evidence. REG Alignment Deck makes those distinctions inspectable in a bounded case.',
+    pain:'Teams can easily conflate authorization, dispatch, outcome and evidence. REG Alignment Module makes those distinctions inspectable in a bounded case.',
     when:'During a Leap Readiness week, to facilitate a technical workshop or prepare a readout from an UNKNOWN incident.',
     examines:'Four situations: authorization, block, hold and unknown outcome. Participants follow the decision, counters, trace and sources without triggering a new dispatch.',
     inputs:'A local walkthrough, fictional scenarios and an embedded evidence dossier. No account, provider or production system is connected.',
@@ -454,20 +454,20 @@ en: {
     relationships:'Instrument of the Leap Readiness offer, between scoping and readout. Distinct from the mobile delegation prototype and the TENIR-Gov engine.',
     maturity:'Hosted web version for consultation and workshops; the separate offline consultation kit is not released. Technical tests exist; independent validation and user sessions remain open.',
     limits:'It proves neither compliance, certification, legal protection nor real execution. Local traces are not independent production evidence.',
-    next:'Use REG Alignment Deck during a scoped review, then turn unknowns into sourced control points.',
-    nextHref:'https://tenirlabs.cc/tenir-reg-demo/index.html',nextLabel:'Open REG Alignment Deck online',related:['diagnostic','experiences','reg-arch','technical'],
-    sources:[{label:'Leap Readiness offer',href:'/en/offer/'},{label:'REG Alignment Deck internal reference',href:'https://github.com/skiredj-prog/tenir-reg-demo'}]
+    next:'Use REG Alignment Module during a scoped review, then turn unknowns into sourced control points.',
+    nextHref:'https://tenirlabs.cc/tenir-reg-demo/index.html',nextLabel:'Open REG Alignment Module online',related:['diagnostic','experiences','reg-arch','technical'],
+    sources:[{label:'Leap Readiness offer',href:'/en/offer/'},{label:'REG Alignment Module internal reference',href:'https://github.com/skiredj-prog/tenir-reg-demo'}]
   },
   experiences:{
     id:'experiences',kind:'demo',title:'TENIR Labs Experiences',tagline:'Watch a situation unfold, then explore what changes.',
     status:'Developing and tested bounded experiences',
     pain:'Decisions, recovery and evidence remain abstract until a concrete situation makes them visible.',
     when:'To discover an idea, explore it in a workshop or prepare a technical conversation around an example.',
-    examines:'Decision Readiness, Execution Timeline and REG Lifecycle Deck: scenarios, transitions and limits.',
+    examines:'Decision Readiness, Execution Timeline and REG Lifecycle Module: scenarios, transitions and limits.',
     inputs:'Explicit, generally fictional scenario assumptions; no production integration.',
     output:'Educational walkthrough, synthetic trace and a focused question to verify elsewhere.',
     relationships:'Illustrates Prevent, Prepare, REG-ARCH or TENIR-Gov; Control Tower is a distinct illustrative experience.',
-    maturity:'Project artifacts in development/testing; public-source revisions and deployment of the three named experiences unverified. The REG Lifecycle Deck is visible on the REG-ARCH profile, as a design demonstration.',
+    maturity:'Project artifacts in development/testing; public-source revisions and deployment of the three named experiences unverified. The REG Lifecycle Module is visible on the REG-ARCH profile, as a design demonstration.',
     limits:'No operating-system result, effective conformance demonstration or certification follows from a simulation.',
     next:'Explore an existing public illustrative demo, then inspect source or discuss a real bounded case.',
     nextHref:'/en/architecture/demo/',nextLabel:'Open the six-scene demo',related:['control-tower','reg-arch','gov','diagnostic'],
@@ -500,11 +500,11 @@ export const portfolioHubs = {
  fr:{
   products:{title:'Des réponses pour des situations différentes',kicker:'TENIR Labs · Produits',description:'Des offres pour comprendre ce qui se passe, préparer une décision ou vérifier ce qui a vraiment été fait.',lede:'Un usage IA apparaît, une règle change ou une action devient incertaine : commencez par la situation qui ressemble à la vôtre.',opening:'Commencez par ce qui vous arrive.',intro:'Chaque offre est présentée simplement : le problème auquel elle répond, ce qu’elle produit et ce qu’elle ne prétend pas faire. La matrice 2×2 en bas de page sert de résumé.',keys:['prevent','prepare','explorer','discovery','mediation','xray','translation','gov','conformance','reg-arch','technical'],linkLabel:'Voir la fiche',spotlight:'Vous n’avez pas besoin de connaître le bon nom. Décrivez d’abord ce qui s’est passé ou ce que vous préparez.'},
   services:{title:'Services et accompagnement',kicker:'TENIR Labs · Services',description:'Comprendre l’offre Leap Readiness, ses documents et la façon de commencer.',lede:'Une situation à comprendre ensemble, des constats reliés à leurs sources et une prochaine décision à préparer.',opening:'Faisons le point sur une situation.',intro:'Leap Readiness part d’une décision et des éléments disponibles : une semaine, 5 000 EUR. Le cadrage fixe le périmètre, le mode et les pièces à réunir.',keys:['diagnostic','prevent','prepare','gov'],linkLabel:'Voir la démarche',spotlight:'Quelques lignes suffisent pour le premier contact. Les accès et les documents utiles se conviennent ensuite.'},
-  demos:{title:'Expériences et démonstrations',kicker:'TENIR Labs · Expériences',description:'Explorer des scénarios simulés, à son rythme.',lede:'Suivre une action, changer de point de vue et voir ce qui reste à vérifier.',opening:'Que se passe-t-il quand le scénario change ?',intro:'Suivez le replay bancaire fictif, puis ouvrez REG Alignment Deck pour examiner la configuration et les preuves. La Control Tower propose une exploration générale ; chaque simulation garde ses limites propres.',keys:['control-tower','experiences','reg-demo','gov','reg-arch'],linkLabel:'Voir la fiche',spotlight:'La simulation utilise des données fictives. Vous choisissez quand commencer ; aucun système réel n’est connecté.'}
+  demos:{title:'Expériences et démonstrations',kicker:'TENIR Labs · Expériences',description:'Explorer des scénarios simulés, à son rythme.',lede:'Suivre une action, changer de point de vue et voir ce qui reste à vérifier.',opening:'Que se passe-t-il quand le scénario change ?',intro:'Suivez le replay bancaire fictif, puis ouvrez REG Alignment Module pour examiner la configuration et les preuves. La Control Tower propose une exploration générale ; chaque simulation garde ses limites propres.',keys:['control-tower','experiences','reg-demo','gov','reg-arch'],linkLabel:'Voir la fiche',spotlight:'La simulation utilise des données fictives. Vous choisissez quand commencer ; aucun système réel n’est connecté.'}
  },
  en:{
   products:{title:'Answers for different situations',kicker:'TENIR Labs · Products',description:'Offers to understand what is happening, prepare a decision or check what was actually done.',lede:'An AI use appears, a rule changes or an action becomes uncertain: start with the situation that looks like yours.',opening:'Start with what is happening.',intro:'Each offer is presented plainly: the problem it addresses, what it produces and what it does not claim. The 2×2 matrix below is only a summary.',keys:['prevent','prepare','explorer','discovery','mediation','xray','translation','gov','conformance','reg-arch','technical'],linkLabel:'Read the profile',spotlight:'You do not need to know the right name. Start by describing what happened or what you are preparing.'},
   services:{title:'Services & guided work',kicker:'TENIR Labs · Services',description:'Understand the Leap Readiness offer, its documents and how to begin.',lede:'Examine a situation together, connect findings to their sources and prepare the next decision.',opening:'Let’s make sense of a situation.',intro:'Leap Readiness starts from one decision and the available records: one week, EUR 5,000. Scoping sets the scope, the mode and the documents to gather.',keys:['diagnostic','prevent','prepare','gov'],linkLabel:'See the approach',spotlight:'A few lines are enough for an initial conversation. Access and useful documents are agreed afterwards.'},
-  demos:{title:'Interactive experiences',kicker:'TENIR Labs · Experiences',description:'Explore simulated scenarios at your own pace.',lede:'Follow an action, change perspective and see what still needs verification.',opening:'What happens when the scenario changes?',intro:'Follow the fictional banking replay, then open REG Alignment Deck to inspect configuration and evidence. Control Tower offers a general exploration; each simulation keeps its own limits.',keys:['control-tower','experiences','reg-demo','gov','reg-arch'],linkLabel:'Read the profile',spotlight:'The simulation uses fictional data. You choose when to start; no live system is connected.'}
+  demos:{title:'Interactive experiences',kicker:'TENIR Labs · Experiences',description:'Explore simulated scenarios at your own pace.',lede:'Follow an action, change perspective and see what still needs verification.',opening:'What happens when the scenario changes?',intro:'Follow the fictional banking replay, then open REG Alignment Module to inspect configuration and evidence. Control Tower offers a general exploration; each simulation keeps its own limits.',keys:['control-tower','experiences','reg-demo','gov','reg-arch'],linkLabel:'Read the profile',spotlight:'The simulation uses fictional data. You choose when to start; no live system is connected.'}
  }
 } as const;
