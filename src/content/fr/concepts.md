@@ -3,7 +3,7 @@ title: Concepts
 kicker: Noyau · continuité sous KB3
 description: Définitions, algèbre et portes de TENIR 2.0 conservées depuis la ligne antérieure, rendues sous KB3, avec les écarts de vocabulaire du runtime et du manuscrit.
 lede: La narrative d’entrée n’est pas l’objet du diagnostic. On reconstruit l’unité sous pression, on fixe l’échelle, on formule TAU, puis seulement on synthétise.
-sources: KB3, cible de rendu maintenue ; KB2, ligne antérieure (30 mars 2026) ; introduction, Casablanca 2026 ; manuscrit v7.1 ; RFC-2
+sources: KB3, cible de rendu maintenue ; KB2, ligne antérieure (30 mars 2026) ; introduction, Casablanca 2026 ; manuscrit v7.2 ; RFC-2
 ---
 
 <div class="callout callout-note">
@@ -49,7 +49,7 @@ sources: KB3, cible de rendu maintenue ; KB2, ligne antérieure (30 mars 2026) ;
 </dl>
 
 <div class="callout callout-limit">
-  <p><strong>Écart de nom.</strong> Le manuscrit v7.1, dans <a href="https://github.com/skiredj-prog/reg-conformance/blob/main/manuscript/v7.1.md">reg-conformance</a>, définit TAU comme Autonomous Unit, l’unité de décision capable d’agir, et écarte explicitement d’autres développements du sigle. Une note de durcissement R5 disait plutôt : TAU est l’identité, TENIR la fidélité à cette identité sous pression. La ligne antérieure fixe le faisceau d’identité admissible. KB3 ne reformule pas TAU et ne ferme pas l’écart. Le manuscrit décrit une spécialisation technique ultérieure. Cette page ne l’élève pas au rang de définition souveraine, et elle n’invente pas un nom de contrat machine.</p>
+  <p><strong>Écart de nom.</strong> Le manuscrit v7.2, dans <a href="https://github.com/skiredj-prog/reg-conformance/blob/main/manuscript/v7.2.md">reg-conformance</a>, définit TAU comme Autonomous Unit, l’unité de décision capable d’agir, et écarte explicitement d’autres développements du sigle. Une note de durcissement R5 disait plutôt : TAU est l’identité, TENIR la fidélité à cette identité sous pression. La ligne antérieure fixe le faisceau d’identité admissible. KB3 ne reformule pas TAU et ne ferme pas l’écart. Le manuscrit décrit une spécialisation technique ultérieure. Cette page ne l’élève pas au rang de définition souveraine, et elle n’invente pas un nom de contrat machine.</p>
 </div>
 
 ## Algèbre

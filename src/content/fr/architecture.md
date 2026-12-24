@@ -176,7 +176,7 @@ sinon → PASS
 
 ## Démonstration du plan de contrôle
 
-<p>Trois artefacts accompagnent ce dessin. Ils sont illustrative only. Leurs verdicts PASS, FLAG, HOLD et HARD_VETO sont des dispositions d’exécution. Ils ne remplacent pas les postures NORMAL, CAUTION et HOLDING-FIRST. Le HOLD d’une opération n’est pas la posture HOLDING-FIRST.</p>
+<p>Trois artefacts accompagnent ce dessin. Ils sont illustrative only et antérieurs à la version courante, la 5.7.7, dont l’état est sur la page <a href="/statut/">Statut</a>. Leurs verdicts PASS, FLAG, HOLD et HARD_VETO sont des dispositions d’exécution. Ils ne remplacent pas les postures NORMAL, CAUTION et HOLDING-FIRST. Le HOLD d’une opération n’est pas la posture HOLDING-FIRST.</p>
 
 <ul>
   <li><a href="/architecture/drawing/">Le dessin illustratif</a>, tel que fourni.</li>

@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
-// These tests use playwright.config.ts baseURL: https://tenirlabs.cc.
-// They verify the deployed, public sample-report route (not a local build).
+// These tests use playwright.config.ts baseURL: https://tenirlabs.cc by default.
+// They then verify the deployed, public sample-report route; with E2E_TARGET=build, the one in dist/.
 test.describe('Public fictional report preview before the AI questionnaire',()=>{
   const cases=[
     {locale:'FR',route:'/parcours-ia/',label:/exemple fictif/i},

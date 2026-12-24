@@ -1,9 +1,9 @@
 ---
 title: Publications
 kicker: Paquet · working papers
-description: TENIR-Gov 5.7.6 publié, 5.7.0 mesuré par REG et deux working papers SSRN, avec limites et sources datées.
+description: TENIR-Gov 5.7.7 publié et deux working papers SSRN, avec limites et sources datées.
 lede: Ce qui est listé ici est une implémentation publiée ou un working paper. Ce n’est pas KB3, et ce n’est pas une certification.
-sources: releases TENIR-Gov 5.7.6 (20 novembre 2026, relue le 10 décembre 2026) et 5.7.0 (24 octobre 2026) ; commit de fusion 5.7.5 42513bff (jamais publié) ; SSRN 7291620 et 7197218
+sources: TENIR-Gov 5.7.7 (tag et paquet PyPI du 16 décembre 2026), 5.7.6 (20 novembre 2026) et 5.7.0 (24 octobre 2026) ; commit de fusion 5.7.5 42513bff (jamais publié) ; notices Zenodo lues le 24 décembre 2026 ; SSRN 7291620 et 7197218
 ---
 
 <div class="callout callout-limit">
@@ -12,25 +12,27 @@ sources: releases TENIR-Gov 5.7.6 (20 novembre 2026, relue le 10 décembre 2026)
 
 ## Paquet
 
-<p><a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6"><code>tenir-governance 5.7.6</code></a> est la dernière version publiée, le 20 novembre 2026, sur GitHub et sur <a href="https://pypi.org/project/tenir-governance/5.7.6/">PyPI</a> ; son tag pointe sur le commit <code>1881c90bb33a0cf1218df5381698c4e3c8dd4df2</code>. C’est une release technique mono-hôte à garanties bornées, pas certifiée REG : le harnais REG n’a pas été rejoué sur ce code, et ni la conformité REG ni une intégration de bout en bout ne sont établies.</p>
+<p><a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.7"><code>tenir-governance 5.7.7</code></a> est la version courante et la référence commerciale. Elle est publiée sur <a href="https://pypi.org/project/tenir-governance/5.7.7/">PyPI</a> depuis le 16 décembre 2026 ; son tag pointe sur le commit <code>a959dc3d8f9492107bf77dc9343cc2ea0626e198</code>. C’est une release technique mono-hôte à garanties bornées, non qualifiée REG : la mesure REG du 13 décembre rend <code>INCOMPLETE</code> et <code>NOT_CERTIFIABLE</code>, et ni une revue indépendante ni une intégration de bout en bout ne sont établies.</p>
 
-<p><a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0"><code>tenir-governance 5.7.0</code></a>, publiée le 24 octobre 2026 (<a href="https://pypi.org/project/tenir-governance/5.7.0/">PyPI 5.7.0</a>), reste la version mesurée par REG. Le code 5.7.5 a été <a href="https://github.com/skiredj-prog/tenir_governance/commit/42513bff3c129996cfb73060ef99c842602634b1">fusionné dans <code>main</code> le 20 novembre</a> mais jamais publié : ni tag, ni release GitHub, ni paquet PyPI. Une fusion n’est ni une publication ni une qualification.</p>
+<p><a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.6"><code>tenir-governance 5.7.6</code></a>, publiée le 20 novembre 2026 (<a href="https://pypi.org/project/tenir-governance/5.7.6/">PyPI 5.7.6</a>), est la version précédente et reçoit encore les correctifs de sécurité. La <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0">5.7.0</a>, publiée le 24 octobre 2026 (<a href="https://pypi.org/project/tenir-governance/5.7.0/">PyPI 5.7.0</a>), n’est plus maintenue. Le code 5.7.5 a été <a href="https://github.com/skiredj-prog/tenir_governance/commit/42513bff3c129996cfb73060ef99c842602634b1">fusionné dans <code>main</code> le 20 novembre</a> mais jamais publié : ni tag, ni release GitHub, ni paquet PyPI. Une fusion n’est ni une publication ni une qualification.</p>
 
-<p><code>pip install tenir-governance</code></p>
+<p><code>pip install tenir-governance==5.7.7</code></p>
 
 <div class="table-scroll">
 <table>
   <tbody>
     <tr><th>Python</th><td>&gt;=3.10</td></tr>
     <tr><th>Résumé PyPI</th><td>TENIR-Gov: Governance Middleware for AI-Enabled Operational Systems</td></tr>
-    <tr><th>DOI historique affiché</th><td><a href="https://doi.org/10.5281/zenodo.21277138">10.5281/zenodo.21277138</a> (ancien relevé ; divergence à réconcilier)</td></tr>
-    <tr><th>DOI de métadonnées sur main</th><td><a href="https://doi.org/10.5281/zenodo.21264802">10.5281/zenodo.21264802</a> (<code>pyproject.toml</code> du 20 novembre)</td></tr>
+    <tr><th>Citer la 5.7.7</th><td>Par son tag <code>v5.7.7</code> : sans archive Zenodo, elle n’a pas de DOI propre.</td></tr>
+    <tr><th>DOI toutes versions</th><td><a href="https://doi.org/10.5281/zenodo.21264802">10.5281/zenodo.21264802</a> (mène à la dernière version archivée, la 5.7.6 au 24 décembre 2026)</td></tr>
+    <tr><th>DOI de la 5.7.6</th><td><a href="https://doi.org/10.5281/zenodo.24408212">10.5281/zenodo.24408212</a></td></tr>
+    <tr><th>DOI affiché en octobre</th><td><a href="https://doi.org/10.5281/zenodo.21277138">10.5281/zenodo.21277138</a> (archive du 9 juillet 2026, version 5.0.0)</td></tr>
     <tr><th>Dépôt</th><td><a href="https://github.com/skiredj-prog/tenir_governance">github.com/skiredj-prog/tenir_governance</a></td></tr>
   </tbody>
 </table>
 </div>
 
-<p>Ces identifiants ne doivent pas être supposés interchangeables. Avant toute citation de version ou de concept, vérifier la notice Zenodo, le fichier <code>CITATION.cff</code> et le commit correspondant. La page <a href="/contact/">Contact</a> conserve les écarts historiques.</p>
+<p>Ces identifiants ne sont pas interchangeables : un DOI de version désigne une archive précise, le DOI toutes versions désigne la série. La page <a href="/contact/">Contact</a> explique comment citer et conserve les écarts historiques.</p>
 
 ## Working papers SSRN
 

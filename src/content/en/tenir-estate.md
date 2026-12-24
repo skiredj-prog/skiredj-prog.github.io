@@ -24,6 +24,8 @@ sources: Tenir-Estate, public edition of 23 November 2026 (30 pieces, 37 concept
 
 <p>Pieces tied to partners, pilots, or named people are not published, and neither are internal documents, generated drafts, pages that load external resources, or files with no content. The full corpus holds a little over 500 pieces.</p>
 
+<p>One piece in this edition, “Kb5 Official Rendering V2”, still carries the line “Exposure: internal corpus governance”, written before it was published. It is published here on purpose: that line no longer restricts who may read it.</p>
+
 <div class="callout callout-limit">
   <p><strong>Limit.</strong> This is a dated archive, not the current state. Each piece is a working document as of its date: versions, figures, and wording may have changed since. What is claimed today is in <a href="/en/status/">Status and limits</a> and in the <a href="/en/claims/">Claims register</a>.</p>
 </div>

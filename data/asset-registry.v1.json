@@ -365,34 +365,35 @@
       "site": {
         "fr": {
           "route": "/portfolio/gov/",
-          "title": "TENIR-Gov v5.7.0",
+          "title": "TENIR-Gov v5.7.7",
           "status": "Logiciel open source publié · bêta · mono-hôte borné"
         },
         "en": {
           "route": "/en/portfolio/gov/",
-          "title": "TENIR-Gov v5.7.0",
+          "title": "TENIR-Gov v5.7.7",
           "status": "Released open-source beta · bounded single-host"
         },
-        "claimed_version": "v5.7.0",
-        "version_basis": "verified public release tag"
+        "claimed_version": "v5.7.7",
+        "version_basis": "verified public annotated tag and PyPI package; no GitHub release, hence no Zenodo version DOI"
       },
       "version_embedded": null,
       "source_ref": {
         "kind": "release_tag",
         "repository": "skiredj-prog/tenir_governance",
-        "ref": "v5.7.0",
-        "url": "https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0",
-        "verified_via": "GitHub release API 2026-10-25",
-        "commit_sha": "47ef67e3efc5f3008896a7d88bebf929fa0a98f0"
+        "ref": "v5.7.7",
+        "url": "https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.7",
+        "verified_via": "GitHub tag API and PyPI JSON API 2026-12-24",
+        "tag_object_sha": "3e1d6e590785c23f5c32ba0c1de5eb83cf5db4c7",
+        "commit_sha": "a959dc3d8f9492107bf77dc9343cc2ea0626e198"
       },
       "build_ref": {
         "kind": "external_git_release",
         "repository": "skiredj-prog/tenir_governance",
-        "ref": "v5.7.0"
+        "ref": "v5.7.7"
       },
       "test_ref": {
-        "status": "release_exists_not_independently_retested",
-        "url": "https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0"
+        "status": "release_workflow_passed_not_independently_retested",
+        "url": "https://github.com/skiredj-prog/tenir_governance/actions/runs/49710533380"
       },
       "release_gate": {
         "state": "released_scoped_software",
@@ -400,12 +401,13 @@
           "Single-host bounded runtime; deployed manifest and independent tests required for any further claim"
         ]
       },
-      "public_artifact_url": "https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0",
+      "public_artifact_url": "https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.7",
       "public_access": "release",
       "claims_scope": [
-        "Published beta tagged v5.7.0 with bounded single-host positioning"
+        "Published beta tagged v5.7.7: single-host technical release with bounded guarantees"
       ],
       "non_claims": [
+        "Not REG-qualified: the 2026-12-13 REG measurement returned INCOMPLETE and NOT_CERTIFIABLE",
         "No C3 multi-host production claim",
         "No external exactly-once guarantee"
       ],
@@ -758,7 +760,7 @@
       },
       "public_url": null,
       "release_gate": "candidate_awaiting_release",
-      "claims_scope": "The consultation ZIP remains a candidate on this site's controlled download channel. Repository visibility or a separate web edition does not establish publication of this ZIP, a live TENIR-Gov v5.7.0 connection, an external effect or client certification. The legacy asset_id is not a current repository-visibility claim.",
+      "claims_scope": "The consultation ZIP remains a candidate on this site's controlled download channel. Repository visibility or a separate web edition does not establish publication of this ZIP, a live TENIR-Gov v5.7.7 connection, an external effect or client certification. The legacy asset_id is not a current repository-visibility claim.",
       "editorial_page": {
         "fr": "/portfolio/workbench/",
         "en": "/en/portfolio/workbench/",
@@ -832,6 +834,15 @@
       "historic_asset_id": null,
       "finding": "Historical architecture v0.1 proposed, later site references v0.4.",
       "close_when": "Pin normative lineage with versioned artifact/ratification evidence."
+    },
+    {
+      "id": "ARCHITECTURE-DRAWINGS",
+      "severity": "P2",
+      "status": "OPEN",
+      "canonical_asset_id": "gov",
+      "historic_asset_id": null,
+      "finding": "The two interactive architecture drawings describe TENIR-Gov 5.7.0 and 5.6.0, not the current 5.7.7. Each states its own version since 2026-12-24.",
+      "close_when": "A drawing reviewed against the current release replaces both, or both are withdrawn."
     }
   ],
   "dependency_semantics": "dependencies are navigation/context references only, NOT runtime or build-time prerequisites"

@@ -346,6 +346,9 @@ h1 {
 .prose p,
 .prose li { color: var(--ink-soft); }
 
+/* The banner has an ink background: keep its own light text. */
+.prose .banner { color: var(--bg); }
+
 .prose ul,
 .prose ol { padding-left: 1.2rem; }
 

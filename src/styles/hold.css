@@ -34,6 +34,7 @@
 :root[data-theme="dark"] .market-root .ml-story-link,
 :root[data-theme="dark"] .market-root .ml-why-now-list b,
 :root[data-theme="dark"] .market-root .ml-card-action,
+:root[data-theme="dark"] .market-root .ml-trust-links a > span:last-child,
 :root[data-theme="dark"] .market-root .lifecycle-flow span,
 :root[data-theme="dark"] .cr-root .cr-panel small,
 :root[data-theme="dark"] .cr-root .cr-panel a,

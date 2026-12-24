@@ -189,7 +189,7 @@ fr: {
     sources:[{label:'Working Draft REG v0.1',href:'/publications/reg-v0.1/'}]
   },
   gov:{
-    id:'gov',kind:'product',title:'TENIR-Gov v5.7.0',tagline:'Avant qu’un agent agisse, examiner ce qui l’y autorise.',
+    id:'gov',kind:'product',title:'TENIR-Gov v5.7.7',tagline:'Avant qu’un agent agisse, examiner ce qui l’y autorise.',
     status:'Logiciel open source publié · bêta · mono-hôte borné',
     pain:'Un agent peut envoyer une instruction, modifier une donnée ou engager une ressource. Il faut contrôler son autorité, les doublons et la reprise si le résultat reste incertain.',
     when:'Lorsqu’une équipe technique prépare une action d’agent sur un système externe et peut vérifier les conditions précises de son déploiement.',
@@ -197,11 +197,11 @@ fr: {
     inputs:'Contrat d’action, règles/profils versionnés, identité et autorité, clé d’idempotence, fournisseur externe et manifeste du déploiement.',
     output:'Décisions et traces locales bornées, états de réservation/reprise et éléments de rapprochement ; pas une preuve automatique d’effet fournisseur.',
     relationships:'Route technique indépendante. Peut implémenter certains contrôles issus de Prevent ; Prepare peut qualifier ses traces ; conformance décrit les garanties limitées.',
-    maturity:'Release GitHub v5.7.0 du 24 octobre 2026 ; PyPI publié ; bêta. Périmètre mono-hôte selon manifeste vérifié et registre durable. Déploiement client non démontré.',
-    limits:'Aucune tolérance C3 multi-hôte revendiquée ; Raft multi-hôte de production bloqué (FM-20). Pas de garantie exactly-once de l’effet externe ni certification.',
+    maturity:'Version 5.7.7 publiée sur PyPI le 16 décembre 2026, tag v5.7.7 ; bêta. Release technique mono-hôte à garanties bornées, non qualifiée REG. Périmètre mono-hôte selon manifeste vérifié et registre durable. Déploiement client non démontré.',
+    limits:'Mesure REG du 13 décembre 2026 incomplète, sans qualification. Aucune tolérance C3 multi-hôte revendiquée ; Raft multi-hôte de production bloqué (FM-20). Pas de garantie exactly-once de l’effet externe ni certification.',
     next:'Lire le tag et le contrat de déploiement ; discuter un essai mono-hôte borné, avec responsable technique identifié.',
-    nextHref:'https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0',nextLabel:'Examiner la release v5.7.0',related:['control-tower','technical','prepare','diagnostic'],
-    sources:[{label:'Release v5.7.0',href:'https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0'},{label:'README source',href:'https://github.com/skiredj-prog/tenir_governance'},{label:'Statut du site',href:'/statut/'}]
+    nextHref:'https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.7',nextLabel:'Examiner la version 5.7.7',related:['control-tower','technical','prepare','diagnostic'],
+    sources:[{label:'Tag v5.7.7',href:'https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.7'},{label:'Paquet PyPI 5.7.7',href:'https://pypi.org/project/tenir-governance/5.7.7/'},{label:'README source',href:'https://github.com/skiredj-prog/tenir_governance'},{label:'Statut du site',href:'/statut/'}]
   },
   'reg-arch':{
     id:'reg-arch',kind:'foundation',title:'REG-ARCH',tagline:'Exigences, actions, preuves : comment les relier ?',
@@ -435,7 +435,7 @@ en: {
     sources:[{label:'REG v0.1 working draft',href:'/en/publications/reg-v0.1/'}]
   },
   gov:{
-    id:'gov',kind:'product',title:'TENIR-Gov v5.7.0',tagline:'Before an agent acts, examine what authorizes it.',
+    id:'gov',kind:'product',title:'TENIR-Gov v5.7.7',tagline:'Before an agent acts, examine what authorizes it.',
     status:'Released open-source beta · bounded single-host',
     pain:'An agent can send an instruction, change data or commit a resource. Its authority, duplicate attempts and recovery need controls when the outcome is uncertain.',
     when:'When a technical team prepares an agent action on an external system and can verify the specific deployment conditions.',
@@ -443,11 +443,11 @@ en: {
     inputs:'Action schema, versioned profile, identity/authority, idempotency keys, external-provider contract and verified deployment manifest.',
     output:'Scoped local decisions, reservations and reconciliation records—not automatic proof of external provider effects.',
     relationships:'Independent technical route. May embody eligible Prevent controls; Prepare may assess evidence; conformance specifies bounded guarantees.',
-    maturity:'GitHub v5.7.0 released 24 October 2026, PyPI published; beta. Bounded single-host deployment profile; customer production deployment not demonstrated.',
-    limits:'No multi-host C3 claim; production multi-host Raft blocked (FM-20). No external exactly-once effect or independent certification.',
+    maturity:'Version 5.7.7 published on PyPI on 16 December 2026, tag v5.7.7; beta. Single-host technical release with bounded guarantees, not REG-qualified. Customer production deployment not demonstrated.',
+    limits:'REG measurement of 13 December 2026 incomplete, no qualification. No multi-host C3 claim; production multi-host Raft blocked (FM-20). No external exactly-once effect or independent certification.',
     next:'Inspect release source and manifest requirements; scope a separate, authorized single-host pilot.',
-    nextHref:'https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0',nextLabel:'Read v5.7.0 release',related:['control-tower','technical','prepare','diagnostic'],
-    sources:[{label:'v5.7.0 release',href:'https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.0'},{label:'Runtime source',href:'https://github.com/skiredj-prog/tenir_governance'},{label:'Status',href:'/en/status/'}]
+    nextHref:'https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.7',nextLabel:'Inspect version 5.7.7',related:['control-tower','technical','prepare','diagnostic'],
+    sources:[{label:'Tag v5.7.7',href:'https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.7'},{label:'PyPI package 5.7.7',href:'https://pypi.org/project/tenir-governance/5.7.7/'},{label:'Runtime source',href:'https://github.com/skiredj-prog/tenir_governance'},{label:'Status',href:'/en/status/'}]
   },
   'reg-arch':{
     id:'reg-arch',kind:'foundation',title:'REG-ARCH',tagline:'Requirements, actions and evidence: how do they connect?',

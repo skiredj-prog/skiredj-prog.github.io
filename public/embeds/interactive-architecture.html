@@ -186,6 +186,14 @@ header {
   color: var(--muted); letter-spacing: 0.3em;
   text-transform: uppercase; margin-bottom: 2rem;
 }
+.hero-version {
+  max-width: 56ch; margin: 0 auto 2rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--gold); border-radius: 8px;
+  background: var(--surface); color: var(--text);
+  font-size: 15px; line-height: 1.6;
+}
+.hero-version a { color: inherit; white-space: nowrap; }
 .hero-desc {
   max-width: 60ch; margin: 0 auto;
   font-size: clamp(16px, 1.6vw, 20px);
@@ -748,6 +756,7 @@ footer {
   <div class="container">
     <h1 class="hero-title">TENIR <span>Governance</span></h1>
     <div class="hero-sub">Runtime Execution Governance · End-to-End Architecture</div>
+    <p class="hero-version">This walkthrough describes version 5.6.0 and has not been redone for later releases. <a href="/en/status/" target="_blank" rel="noopener">See the current release ↗</a></p>
     <p class="hero-desc">
       An interactive, visual walkthrough of the TENIR governance system — from business rule
       to machine execution, from raw signal to verdict, from budget reservation to evidence record.

@@ -95,6 +95,8 @@
 
 .ml-story-link{display:inline-block;color:#277a63!important;font-size:.82rem;font-weight:700;margin-top:1rem}
 .ml-story-link:hover{text-decoration:underline;text-underline-offset:4px}
+/* The hero is dark in both themes: its link keeps the dark-theme green. */
+.ml-hero .ml-story-link{color:#3fbf9a!important}
 
 /* Full-bleed layout without using 100vw (which can cause scrollbar overflow). */
 body.marketing-page .home-main{width:100%;max-width:none;margin:0}

@@ -1,4 +1,4 @@
-name: Post-deploy contact smoke — public site
+name: Post-deploy smoke — public site
 
 on:
   workflow_run:
@@ -21,5 +21,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Verify production FR/EN contact and magazine N02
-        run: npx playwright test e2e/contact-live.spec.ts
+      - name: Verify production home, navigation, contact, magazine N02 and sample report
+        run: npm run test:e2e
