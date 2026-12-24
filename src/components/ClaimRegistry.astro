@@ -37,3 +37,7 @@ const readOn = new Intl.DateTimeFormat(fr?'fr-FR':'en-GB',{dateStyle:'long',time
   </div>
   <p>{fr?'Règle de lecture : un PASS local, une release ou un résultat externe rapporté ne monte pas de catégorie sans une preuve qui répond aux exigences de cette catégorie.':'Reading rule: a local PASS, a release, or a reported external result does not advance to a stronger evidence class without evidence satisfying that class.'}</p>
 </section>
+<style>
+  /* One line per detail; long revisions wrap so that the limits column stays in view. */
+  small { display: block; margin-top: .3rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+</style>
