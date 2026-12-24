@@ -1,0 +1,72 @@
+---
+import { offersFor } from '../data/offers';
+import { url, type Locale } from '../data/site';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<div class="service-grid">
+  {offersFor(locale).map(offer => (
+    <a class="service-card" data-service={offer.slug} href={url(offer.href)}>
+      <div class="service-top">
+        <span>{offer.label}</span>
+        <span class="service-duration">{offer.duration}</span>
+      </div>
+      <h3>{offer.question}</h3>
+      <p>{offer.description}</p>
+      <strong>{offer.price}</strong>
+      <small>{offer.priceNote}</small>
+      <span class="service-action">{offer.action}<span aria-hidden="true">→</span></span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .service-card {
+    --service-color: var(--accent);
+    display: flex;
+    flex-direction: column;
+    padding: clamp(1.15rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--service-color);
+    border-radius: 9px;
+    color: var(--ink);
+    background: var(--bg-raised);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .service-card[data-service="audit-flash"] { --service-color: var(--hold); }
+  .service-card:is(:hover, :focus-visible) {
+    outline: 2px solid var(--service-color);
+    outline-offset: 3px;
+    text-decoration: none;
+  }
+  .service-top, .service-action {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .4rem 1rem;
+    color: var(--service-color);
+    font-weight: 700;
+  }
+  .service-duration { font: 600 .83rem/1.4 var(--mono); }
+  .service-card h3 {
+    font: 700 clamp(1.35rem, 2.2vw, 1.85rem)/1.18 var(--serif);
+    letter-spacing: -.02em;
+    color: var(--ink);
+    margin: 1.15rem 0 .85rem;
+    text-wrap: balance;
+  }
+  .service-card p { margin: 0 0 1.4rem; color: var(--ink-soft); font-size: .98rem; line-height: 1.55; }
+  .service-card strong { margin-top: auto; font-size: 1.22rem; color: var(--ink); }
+  .service-card small { color: var(--muted); font-size: .87rem; line-height: 1.4; }
+  .service-action { margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid var(--line); font-size: .98rem; }
+  .service-action span { font-size: 1.3em; line-height: 1; }
+  @media (max-width: 760px) { .service-grid { grid-template-columns: 1fr; } }
+</style>

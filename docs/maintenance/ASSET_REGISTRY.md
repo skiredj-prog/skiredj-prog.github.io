@@ -9,7 +9,7 @@
 
 The website had product names that were underlinked, differently versioned or confused with conceptual working drafts. A historical consolidation from 2026-10-24 also contains X-Ray **v0.5.1**, while the current page reports **v0.2**. Automatic replacement would invent lineage.
 
-The registry follows **15 canonical page entries** in both French and English, plus noncanonical historical/staged items. Its URL, status and version assertions fail CI if the pages diverge. Release references for TENIR-Gov v5.7.7 and REG Conformance v0.6.1 additionally pin the exact public Git tag target SHA; the CI rechecks GitHub's public tag refs on changes and weekly. An annotated tag, such as v5.7.7, also pins its tag object, so a tag created again on the same commit is detected.
+The registry follows **16 canonical page entries** in both French and English, plus noncanonical historical/staged items. Its URL, status and version assertions fail CI if the pages diverge. Release references for TENIR-Gov v5.7.7 and REG Conformance v0.6.1 additionally pin the exact public Git tag target SHA; the CI rechecks GitHub's public tag refs on changes and weekly. An annotated tag, such as v5.7.7, also pins its tag object, so a tag created again on the same commit is detected.
 
 **Never copy the historical zip into the public repo**: it holds old source/build snapshots, not a verified public release. Only its filename, SHA-256, item metadata and documented conflicts are retained here.
 

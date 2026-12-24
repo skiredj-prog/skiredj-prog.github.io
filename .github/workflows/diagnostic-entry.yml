@@ -5,6 +5,20 @@ on:
     paths:
       - 'src/content/fr/offre.md'
       - 'src/content/en/offer.md'
+      - 'src/content/*/audit-flash.md'
+      - 'src/content/*/contact.md'
+      - 'src/content/fr/produits-et-services.md'
+      - 'src/content/en/products-and-services.md'
+      - 'src/components/Offer*.astro'
+      - 'src/components/ContactBrief.astro'
+      - 'src/components/PortfolioPage.astro'
+      - 'src/styles/marketing-home.css'
+      - 'src/styles/shell.css'
+      - 'src/data/offers.ts'
+      - 'src/data/contact.ts'
+      - 'public/pathway.js'
+      - 'scripts/check-commercial-browser.mjs'
+      - 'scripts/check-release-readiness.mjs'
       - 'astro.config.mjs'
       - 'scripts/generate-sitemap.mjs'
       - 'src/components/SiteHeader.astro'
@@ -33,4 +47,7 @@ jobs:
       - run: npm run build
       - run: npm run check:links
       - run: node scripts/check-diagnostic-entry.mjs
+      - run: node scripts/check-release-readiness.mjs
+      - run: node scripts/check-contact-address.mjs
+      - run: node scripts/check-portfolio.mjs
       - run: npm run check:assets

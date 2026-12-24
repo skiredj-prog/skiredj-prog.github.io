@@ -1,8 +1,8 @@
 ---
 title: Contact
 kicker: Contact · premier échange
-description: Échanger avec Abdelaziz Skiredj sur une action d’agent, cadrer Leap Readiness ou poser une question sur TENIR.
-lede: Une question, une idée à explorer ou quelque chose qui reste flou ? Vous pouvez nous écrire à partir de là.
+description: Contacter TENIR Labs au sujet de Leap Readiness, de l’Audit Flash ou d’une question sur les agents IA.
+lede: Décrivez en quelques mots le flux concerné ou la décision à prendre. Vous relirez votre message avant de l’envoyer depuis votre messagerie.
 sources: CITATION.cff de tenir_governance (5.7.7) ; notices Zenodo lues le 24 décembre 2026 ; KB2, ligne antérieure, pour le croisement de genèse seulement ; Cercle Inverse v1.1 ; Architecture indépendante v2 du 2 octobre 2026
 ---
 

@@ -27,6 +27,13 @@ const ui = {
   en: { skip: 'Skip to content', nav: 'Navigation', tagline: 'Big choices, explained', issue: 'The issue', avis: 'Give your view', site: 'Published by TENIR Labs', langs: 'Language' },
   ar: { skip: 'انتقل إلى المحتوى', nav: 'التنقل', tagline: 'الاختيارات الكبرى، بوضوح', issue: 'العدد', avis: 'أبدِ رأيك', site: 'نشر TENIR Labs', langs: 'اللغة' },
 }[lang];
+const pages = lang === 'en' ? '/en/' : '/';
+const destinationLang = lang === 'en' ? 'en' : 'fr';
+const resources = {
+  fr: ['Ressources et prestations', 'Logiciels libres et licences', 'Tenir-Estate · édition publique', 'Prestations payantes', 'Mentions légales', 'Hébergement', 'Contact'],
+  en: ['Resources and services', 'Open-source software and licenses', 'Tenir-Estate · public edition', 'Paid services', 'Site information', 'Hosted on', 'Contact'],
+  ar: ['الموارد والخدمات باللغة الفرنسية', 'البرمجيات مفتوحة المصدر والتراخيص', 'النسخة العامة من Tenir-Estate', 'الخدمات المدفوعة', 'معلومات النشر', 'الاستضافة', 'التواصل بالفرنسية'],
+}[lang];
 const langNames: Record<Lang, string> = { fr: 'Français', en: 'English', ar: 'العربية' };
 const ogLocale: Record<Lang, string> = { fr: 'fr_FR', en: 'en_GB', ar: 'ar_MA' };
 ---
@@ -77,7 +84,15 @@ const ogLocale: Record<Lang, string> = { fr: 'fr_FR', en: 'en_GB', ar: 'ar_MA' }
     <footer class="mag-foot">
       <div class="mag-foot-inner">
         <slot name="footer" />
-        <p><a href={url('/')}>{ui.site}</a> · <a href="mailto:skiredj@gmail.com">skiredj@gmail.com</a></p>
+        <nav class="mag-resources" aria-label={resources[0]}>
+          <strong>{resources[0]}</strong>
+          <a hreflang={destinationLang} href={url(lang === 'en' ? '/en/repositories/' : '/depots/')}>{resources[1]}</a>
+          <a hreflang={destinationLang} href={url(pages + 'tenir-estate/')}>{resources[2]}</a>
+          <a hreflang={destinationLang} href={url(pages + 'portfolio/products/#pf-available-title')}>{resources[3]}</a>
+        </nav>
+        <p><strong>{resources[4]}</strong></p>
+        <p><a hreflang={destinationLang} href={url(pages)}>{ui.site}{lang === 'ar' && ' (FR)'}</a> · {resources[5]} <bdi>GitHub Pages</bdi></p>
+        <p><a hreflang={destinationLang} href={url(pages + 'contact/')}>{resources[6]}</a> · <a dir="ltr" href="mailto:skiredj@gmail.com">skiredj@gmail.com</a></p>
       </div>
     </footer>
   </body>

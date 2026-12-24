@@ -18,12 +18,12 @@
         "fr": {
           "route": "/offre/",
           "title": "Leap Readiness",
-          "status": "L’offre · 5 000 EUR · une semaine · un périmètre"
+          "status": "Maturité d’un flux · Une semaine"
         },
         "en": {
           "route": "/en/offer/",
           "title": "Leap Readiness",
-          "status": "The offer · EUR 5,000 · one week · one scope"
+          "status": "Workflow maturity · One week"
         },
         "claimed_version": null,
         "version_basis": "not_applicable"
@@ -46,6 +46,45 @@
       "non_claims": [
         "Not a certification, legal opinion or compliance opinion",
         "No production access"
+      ],
+      "dependencies": []
+    },
+    {
+      "asset_id": "audit-flash",
+      "lineage": "audit-flash",
+      "kind": "service",
+      "site": {
+        "fr": {
+          "route": "/audit-flash/",
+          "title": "Audit Flash",
+          "status": "Contrôle humain · Deux semaines"
+        },
+        "en": {
+          "route": "/en/audit-flash/",
+          "title": "Audit Flash",
+          "status": "Human control · Two weeks"
+        },
+        "claimed_version": null,
+        "version_basis": "not_applicable"
+      },
+      "version_embedded": null,
+      "source_ref": null,
+      "build_ref": null,
+      "test_ref": null,
+      "release_gate": {
+        "state": "offered_scoped",
+        "conditions": [
+          "Agree on scenarios, authorized test access and a fixed quote before testing."
+        ]
+      },
+      "public_artifact_url": null,
+      "public_access": null,
+      "claims_scope": [
+        "Human approval, stop and restart tests in a scoped non-production environment."
+      ],
+      "non_claims": [
+        "No live transaction, implementation, certification or production guarantee.",
+        "No third-party validation or client result claimed."
       ],
       "dependencies": []
     },

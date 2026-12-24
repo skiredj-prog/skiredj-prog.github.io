@@ -22,15 +22,19 @@ export interface PortfolioEntry {
   related: string[];
   sources: { label: string; href: string }[];
 }
-/** The offer lives at /offre/ (/en/offer/); every other entry has its portfolio profile. */
-export const profilePath = (locale: PortfolioLocale, id: string) => id === 'diagnostic' ? (locale === 'fr' ? '/offre/' : '/en/offer/') : (locale === 'fr' ? '/portfolio/' : '/en/portfolio/') + id + '/';
-export const portfolioOrder = ['diagnostic','prevent','prepare','explorer','discovery','mediation','xray','translation','gov','conformance','reg-arch','technical','experiences','control-tower','reg-demo'] as const;
+/** Paid services have dedicated pages. Profiles for instruments live in the portfolio. */
+export function profilePath(locale: PortfolioLocale, id: string) {
+  if (id === 'diagnostic') return locale === 'fr' ? '/offre/' : '/en/offer/';
+  const prefix = locale === 'fr' ? '/' : '/en/';
+  return prefix + (id === 'audit-flash' ? 'audit-flash/' : 'portfolio/' + id + '/');
+}
+export const portfolioOrder = ['diagnostic','audit-flash','prevent','prepare','explorer','discovery','mediation','xray','translation','gov','conformance','reg-arch','technical','experiences','control-tower','reg-demo'] as const;
 export const portfolio: Record<PortfolioLocale, Record<string, PortfolioEntry>> = {
 fr: {
   diagnostic: {
     id:'diagnostic',kind:'service',title:'Leap Readiness',
     tagline:'Savoir où vous en êtes, sur pièces, avant de laisser un agent agir davantage.',
-    status:'L’offre · 5 000 EUR · une semaine · un périmètre',
+    status:'Maturité d’un flux · Une semaine',
     pain:'La direction attend une chose, le système en fait une autre, et personne ne peut dire sur pièces où passe l’écart.',
     when:'Avant de donner plus d’autonomie à un agent, avant un passage en production, ou quand un comité doit approuver.',
     examines:'Une décision ou un flux, lu sur sept niveaux : stratégie d’entreprise, ambition IA, organisation, processus, infrastructure, valeur et assurance.',
@@ -42,6 +46,22 @@ fr: {
     next:'Décrire le périmètre et la décision à prendre ; le cadrage fixe le mode et les pièces.',
     nextHref:'/contact/',nextLabel:'Décrire votre périmètre',related:['prevent','prepare','gov'],
     sources:[{label:'L’offre',href:'/offre/'}]
+  },
+  'audit-flash': {
+    id:'audit-flash',kind:'service',title:'Audit Flash',
+    tagline:'Qui peut arrêter une action et autoriser sa reprise ?',
+    status:'Contrôle humain · Deux semaines',
+    pain:'Une action risque de se répéter alors que son résultat reste inconnu.',
+    when:'Pour tester la capacité d’intervention de votre équipe.',
+    examines:'Validation humaine, arrêt, contrôle de l’état et reprise.',
+    inputs:'Flux convenu, opérateur habilité, environnement de test isolé, données synthétiques et journaux.',
+    output:'Scénarios, preuves disponibles, écarts, points non testés et corrections prioritaires.',
+    relationships:'Mission indépendante de Leap Readiness.',
+    maturity:'Périmètre et forfait convenus avant les essais.',
+    limits:'Aucune opération en production, certification ou garantie de résultat.',
+    next:'Décrire le flux et les accès de test disponibles.',
+    nextHref:'/contact/',nextLabel:'Demander un devis',related:['diagnostic'],
+    sources:[{label:'Audit Flash',href:'/audit-flash/'}]
   },
   prevent: {
     id:'prevent',kind:'product',title:'REG Prevent',
@@ -262,7 +282,7 @@ fr: {
 en: {
   diagnostic:{
     id:'diagnostic',kind:'service',title:'Leap Readiness',tagline:'Know where you stand, on evidence, before you let an agent do more.',
-    status:'The offer · EUR 5,000 · one week · one scope',
+    status:'Workflow maturity · One week',
     pain:'Leadership expects one thing, the system does another, and no one can show on evidence where the gap lies.',
     when:'Before giving an agent more autonomy, before going to production, or when a committee has to approve.',
     examines:'One decision or one flow, read across seven levels: business strategy, AI ambition, organization, process, infrastructure, value and assurance.',
@@ -274,6 +294,22 @@ en: {
     next:'Describe the scope and the decision to be made; scoping sets the mode and the documents.',
     nextHref:'/en/contact/',nextLabel:'Describe your scope',related:['prevent','prepare','gov'],
     sources:[{label:'The offer',href:'/en/offer/'}]
+  },
+  'audit-flash': {
+    id:'audit-flash',kind:'service',title:'Audit Flash',
+    tagline:'Who can stop an action and authorize a restart?',
+    status:'Human control · Two weeks',
+    pain:'An agent might retry an action before anyone knows the original outcome.',
+    when:'To test whether your team can intervene.',
+    examines:'Human approval, interruption, state checks and restart.',
+    inputs:'Agreed workflow, authorized operator, isolated environment, synthetic data and logs.',
+    output:'Scenarios, available evidence, gaps, untested items and prioritized fixes.',
+    relationships:'Can be booked independently of Leap Readiness.',
+    maturity:'Scope and fixed quote agreed before testing.',
+    limits:'No live actions, certification or production guarantee.',
+    next:'Describe the workflow and available test access.',
+    nextHref:'/en/contact/',nextLabel:'Request a quote',related:['diagnostic'],
+    sources:[{label:'Audit Flash',href:'/en/audit-flash/'}]
   },
   prevent:{
     id:'prevent',kind:'product',title:'REG Prevent',tagline:'A requirement to apply. What needs to be checked?',
@@ -496,15 +532,18 @@ en: {
 const releaseGate = /READY WITH CONDITIONS|test navigateur|browser test|tests? internes? à préparer|preparing internal testing|\bPR #\d+|\d+\/\d+ PASS/i;
 export const hubStatus = (status: string) => status.split(' · ').filter((part) => !releaseGate.test(part)).join(' · ');
 
+// The asset registry checks that both languages have matching kinds.
+export const profileIds = portfolioOrder.filter(id => portfolio.fr[id].kind !== 'service');
+
 export const portfolioHubs = {
  fr:{
   products:{title:'Des réponses pour des situations différentes',kicker:'TENIR Labs · Produits',description:'Des offres pour comprendre ce qui se passe, préparer une décision ou vérifier ce qui a vraiment été fait.',lede:'Un usage IA apparaît, une règle change ou une action devient incertaine : commencez par la situation qui ressemble à la vôtre.',opening:'Commencez par ce qui vous arrive.',intro:'Chaque offre est présentée simplement : le problème auquel elle répond, ce qu’elle produit et ce qu’elle ne prétend pas faire. La matrice 2×2 en bas de page sert de résumé.',keys:['prevent','prepare','explorer','discovery','mediation','xray','translation','gov','conformance','reg-arch','technical'],linkLabel:'Voir la fiche',spotlight:'Vous n’avez pas besoin de connaître le bon nom. Décrivez d’abord ce qui s’est passé ou ce que vous préparez.'},
-  services:{title:'Services et accompagnement',kicker:'TENIR Labs · Services',description:'Comprendre l’offre Leap Readiness, ses documents et la façon de commencer.',lede:'Une situation à comprendre ensemble, des constats reliés à leurs sources et une prochaine décision à préparer.',opening:'Faisons le point sur une situation.',intro:'Leap Readiness part d’une décision et des éléments disponibles : une semaine, 5 000 EUR. Le cadrage fixe le périmètre, le mode et les pièces à réunir.',keys:['diagnostic','prevent','prepare','gov'],linkLabel:'Voir la démarche',spotlight:'Quelques lignes suffisent pour le premier contact. Les accès et les documents utiles se conviennent ensuite.'},
+  services:{title:'Services et accompagnement',kicker:'TENIR Labs · Services',description:'Comparer Leap Readiness et Audit Flash et choisir son point de départ.',lede:'Une situation à comprendre ensemble, des constats reliés à leurs sources et une prochaine décision à préparer.',opening:'Faisons le point sur une situation.',intro:'Leap Readiness établit la maturité d’un flux. Audit Flash teste les contrôles humains hors production.',keys:['diagnostic','prevent','prepare','gov'],linkLabel:'Voir la démarche',spotlight:'Quelques lignes suffisent pour le premier contact. Les accès et les documents utiles se conviennent ensuite.'},
   demos:{title:'Expériences et démonstrations',kicker:'TENIR Labs · Expériences',description:'Explorer des scénarios simulés, à son rythme.',lede:'Suivre une action, changer de point de vue et voir ce qui reste à vérifier.',opening:'Que se passe-t-il quand le scénario change ?',intro:'Suivez le replay bancaire fictif, puis ouvrez REG Alignment Module pour examiner la configuration et les preuves. La Control Tower propose une exploration générale ; chaque simulation garde ses limites propres.',keys:['control-tower','experiences','reg-demo','gov','reg-arch'],linkLabel:'Voir la fiche',spotlight:'La simulation utilise des données fictives. Vous choisissez quand commencer ; aucun système réel n’est connecté.'}
  },
  en:{
   products:{title:'Answers for different situations',kicker:'TENIR Labs · Products',description:'Offers to understand what is happening, prepare a decision or check what was actually done.',lede:'An AI use appears, a rule changes or an action becomes uncertain: start with the situation that looks like yours.',opening:'Start with what is happening.',intro:'Each offer is presented plainly: the problem it addresses, what it produces and what it does not claim. The 2×2 matrix below is only a summary.',keys:['prevent','prepare','explorer','discovery','mediation','xray','translation','gov','conformance','reg-arch','technical'],linkLabel:'Read the profile',spotlight:'You do not need to know the right name. Start by describing what happened or what you are preparing.'},
-  services:{title:'Services & guided work',kicker:'TENIR Labs · Services',description:'Understand the Leap Readiness offer, its documents and how to begin.',lede:'Examine a situation together, connect findings to their sources and prepare the next decision.',opening:'Let’s make sense of a situation.',intro:'Leap Readiness starts from one decision and the available records: one week, EUR 5,000. Scoping sets the scope, the mode and the documents to gather.',keys:['diagnostic','prevent','prepare','gov'],linkLabel:'See the approach',spotlight:'A few lines are enough for an initial conversation. Access and useful documents are agreed afterwards.'},
+  services:{title:'Services & guided work',kicker:'TENIR Labs · Services',description:'Compare Leap Readiness and Audit Flash and choose where to start.',lede:'Examine a situation together, connect findings to their sources and prepare the next decision.',opening:'Let’s make sense of a situation.',intro:'Leap Readiness assesses one workflow. Audit Flash tests human controls outside production.',keys:['diagnostic','prevent','prepare','gov'],linkLabel:'See the approach',spotlight:'A few lines are enough for an initial conversation. Access and useful documents are agreed afterwards.'},
   demos:{title:'Interactive experiences',kicker:'TENIR Labs · Experiences',description:'Explore simulated scenarios at your own pace.',lede:'Follow an action, change perspective and see what still needs verification.',opening:'What happens when the scenario changes?',intro:'Follow the fictional banking replay, then open REG Alignment Module to inspect configuration and evidence. Control Tower offers a general exploration; each simulation keeps its own limits.',keys:['control-tower','experiences','reg-demo','gov','reg-arch'],linkLabel:'Read the profile',spotlight:'The simulation uses fictional data. You choose when to start; no live system is connected.'}
  }
 } as const;

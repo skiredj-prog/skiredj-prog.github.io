@@ -1,30 +1,18 @@
 ---
 title: Leap Readiness
-kicker: L’offre · 5 000 EUR · une semaine · un périmètre
-description: En une semaine, sur un périmètre, la carte des écarts entre ce que la direction attend et ce que vos agents IA font réellement, le palier de maturité démontré et le plan pour atteindre le suivant. 5 000 EUR.
-lede: Savoir où vous en êtes, sur pièces, avant de laisser un agent IA agir davantage.
-sources: définition de l’offre du 17 novembre 2026 ; premières missions à venir, aucun résultat client publié
+kicker: Maturité d’un flux · Une semaine
+description: En une semaine, évaluez la maturité d’un flux sur pièces. Carte des écarts, plan d’action, projections et note de direction pour 5 000 EUR.
+lede: Avant de donner plus d’autonomie à un agent, comparez ce que vous attendez de lui à ce que vos documents, vos exports et vos équipes peuvent démontrer.
+sources: Leap Readiness · méthode de revue sur pièces de TENIR Labs
 ---
-
-<div class="table-scroll">
-<table class="fit">
-  <tbody>
-    <tr><th scope="row">Prix</th><td>5 000 EUR</td></tr>
-    <tr><th scope="row">Durée</th><td>Une semaine</td></tr>
-    <tr><th scope="row">Périmètre</th><td>Une décision ou un flux, choisi avec vous au cadrage</td></tr>
-    <tr><th scope="row">Accès demandé</th><td>Documents, exports et entretiens. Aucun accès qui permette de déclencher une action en production.</td></tr>
-  </tbody>
-</table>
-</div>
-
-<div class="actions">
-  <a class="btn" href="/contact/?sujet=diagnostic">Cadrer Leap Readiness</a>
-  <a class="text-link" href="/parcours-ia/?start=1">D’abord, faire l’auto-évaluation gratuite →</a>
-</div>
 
 ## Ce que vous recevez
 
-<p>Quatre documents, tous sur votre périmètre et utilisables tels quels.</p>
+Vous choisissez une décision ou un flux. Nous examinons vos documents, vos exports et les pratiques de l’équipe en entretien. Aucun accès à la production n’est nécessaire.
+
+**Exemple fictif.** Un paiement part sans confirmation. Quelles traces permettent de connaître son état ? Qui peut autoriser une nouvelle tentative ? Nous précisons ce que vous pouvez démontrer et ce qui manque. Pour tester l’arrêt et la reprise en environnement d’essai, vous pouvez choisir directement [l’Audit Flash](/audit-flash/).
+
+Vous recevez quatre documents.
 
 <div class="table-scroll">
 <table class="fit">
@@ -111,8 +99,3 @@ sources: définition de l’offre du 17 novembre 2026 ; premières missions à v
 <p>Ni une certification, ni un avis juridique, ni un avis de conformité. La semaine ne touche pas à votre production. Les décisions restent prises par vos responsables.</p>
 
 <p>L’offre est nouvelle : aucun résultat de mission n’est encore publié. Ce que le site démontre aujourd’hui est décrit dans <a href="/credibilite/">Crédibilité</a>.</p>
-
-<div class="actions">
-  <a class="btn" href="/contact/?sujet=diagnostic">Cadrer Leap Readiness</a>
-  <a class="text-link" href="/parcours-ia/?start=1">Faire l’auto-évaluation gratuite →</a>
-</div>
