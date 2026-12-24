@@ -29,11 +29,13 @@ npm run preview
 
 `npm run build` écrit le site dans `dist/`. `npm run check:links` refuse la construction si un lien interne ou une ancre est cassé. `npm run preview` sert `dist/` sur le même port.
 
+`npm run test:e2e` joue les parcours Playwright sur le site public. Après une construction, `E2E_TARGET=build npm run test:e2e` les joue sur `dist/`.
+
 ## Publier sur GitHub Pages
 
 Le site public est [https://tenirlabs.cc](https://tenirlabs.cc). Le dépôt est `skiredj-prog/skiredj-prog.github.io`, servi depuis la racine (`base` égal à `/`).
 
-Un push sur `main` lance `.github/workflows/deploy.yml` : `npm ci`, `npm run build`, puis `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`) et `actions/deploy-pages`. Dans les réglages GitHub Pages du dépôt, la source doit être **GitHub Actions**.
+Un push sur `main` lance `.github/workflows/deploy.yml` : `npm ci`, `npm run build`, puis `actions/configure-pages`, `actions/upload-pages-artifact` (`dist/`) et `actions/deploy-pages`. Le déploiement attend l’approbation du propriétaire (environnement `github-pages`) : d’ici là, le site public ne change pas. Dans les réglages GitHub Pages du dépôt, la source doit être **GitHub Actions**.
 
 `public/CNAME` contient `tenirlabs.cc`. `public/.nojekyll` est recopié dans `dist/` pour que le dossier `_astro` soit servi. Les URL canoniques utilisent `https://tenirlabs.cc`.
 
@@ -76,6 +78,6 @@ npm run build    # writes dist/
 npm run check:links
 ```
 
-Pushing `main` deploys `dist/` to GitHub Pages for `skiredj-prog/skiredj-prog.github.io`, served at [https://tenirlabs.cc](https://tenirlabs.cc) (`public/CNAME`). `.nojekyll` is included so the `_astro` assets are served. Pages must use GitHub Actions as its source.
+Pushing `main` builds `dist/` and, once the owner approves the `github-pages` deployment, publishes it to GitHub Pages for `skiredj-prog/skiredj-prog.github.io`, served at [https://tenirlabs.cc](https://tenirlabs.cc) (`public/CNAME`). `.nojekyll` is included so the `_astro` assets are served. Pages must use GitHub Actions as its source.
 
 KB3 is the enacted, active doctrinal rendering line: the owner’s declaration of 19 October 2026. It is a document layer, outside the code, and not a new constitution. The files provided with that declaration contain no signed record. Specialized services wrap or extend KB3 and must not redefine it. TENIR-Gov should align to KB3; it is not KB3. KB2 (30 March 2026) is the prior rendering line, kept for continuity only. Definitions KB3 does not restate are carried from that line, and gaps with the RFCs or the repositories stay visible. The site reports the maturity of the public trees as last read: 24 December 2026 for TENIR-Gov (5.7.7) and REG, 19 October 2026 for the other repositories. It does not certify an implementation.

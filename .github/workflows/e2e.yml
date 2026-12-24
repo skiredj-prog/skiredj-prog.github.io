@@ -1,4 +1,4 @@
-name: E2E (Playwright on live site)
+name: E2E (Playwright on live site and on this build)
 
 on:
   pull_request:
@@ -6,6 +6,8 @@ on:
     branches: [main]
 
 jobs:
+  # What visitors see now, at https://tenirlabs.cc. The change under review is not there yet:
+  # postdeploy-contact-smoke.yml runs these specs again once it is deployed.
   e2e:
     runs-on: ubuntu-latest
     steps:
@@ -21,5 +23,27 @@ jobs:
         if: failure()
         with:
           name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  # The same specs on the site built from this commit, before it is published.
+  e2e-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run test:e2e
+        env:
+          E2E_TARGET: build
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-build
           path: playwright-report/
           retention-days: 7

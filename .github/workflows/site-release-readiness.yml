@@ -25,3 +25,5 @@ jobs:
         run: node scripts/check-contact-address.mjs
       - name: Verify critical routes, metadata, sitemap and domain
         run: node scripts/check-release-readiness.mjs
+      - name: Verify the Credibility journey, its evidence and the version each drawing states
+        run: node scripts/check-credibility.mjs
