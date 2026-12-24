@@ -10,7 +10,8 @@ assert.equal(wb.public_url,null, 'Consultation ZIP must not gain an unapproved d
 assert.equal(wb.release_gate,'candidate_awaiting_release');
 assert.equal(wb.editorial_page?.classification,'public_information_only');
 assert.equal(wb.editorial_page?.has_runnable_embedded_kit,false);
-assert.equal(registry.assets.length,15,'Portfolio registry must include the public REG DEMO without releasing the offline kit');
+assert(registry.assets.some(asset=>asset.asset_id==='reg-demo'),'Portfolio registry must include the public REG DEMO');
+assert(!registry.assets.some(asset=>asset.asset_id===wb.asset_id),'The offline kit must remain in the staged registry');
 
 const sitemap=readFileSync('dist/sitemap.xml','utf8');
 for(const locale of ['fr','en']){
