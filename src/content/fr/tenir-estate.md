@@ -24,6 +24,8 @@ sources: Tenir-Estate, édition publique du 23 novembre 2026 (30 pièces, 37 con
 
 <p>Les pièces liées à des partenaires, à des pilotes ou à des personnes nommées ne sont pas publiées, pas plus que les documents internes, les brouillons générés, les pages qui chargent des ressources externes et les fichiers sans contenu. Le corpus complet compte un peu plus de 500 pièces.</p>
 
+<p>Une pièce de cette édition, « Kb5 Official Rendering V2 », porte encore la mention « Exposure: internal corpus governance », écrite avant sa publication. Elle est publiée ici volontairement : cette mention n’en restreint plus la lecture.</p>
+
 <div class="callout callout-limit">
   <p><strong>Limite.</strong> C’est une archive datée, pas l’état courant. Chaque pièce est un document de travail à sa date : versions, chiffres et formulations ont pu changer depuis. Ce qui est revendiqué aujourd’hui figure dans <a href="/statut/">Statut et limites</a> et dans le <a href="/affirmations/">Registre d’affirmations</a>.</p>
 </div>

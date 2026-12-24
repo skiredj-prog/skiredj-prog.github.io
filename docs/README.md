@@ -47,7 +47,6 @@ Trois classes :
 | [Sprint 3 : mises en situation](releases/sprint-3-reflections.md) | 2026-10-28 | Trois questions ajoutées au replay |
 | [Démonstration du journal](releases/log-blind-spot-demo.md) | 2026-10-28 | Conception de la page « Ce que le journal ne voit pas » |
 | [Audit langage et accessibilité](audits/AUDIT_LANGUAGE_ACCESSIBILITY_2026-10-30.md) | 2026-10-30 | État du site à cette date |
-| [Modèle de menace HOLD](threat-model/HOLD_THREAT_MODEL_2026-11-08.md) (EN) | 2026-11-08 | Trois scénarios raisonnés sur `f3bb683` ; aucune attaque exécutée |
 | [Refonte du parcours](../UX_REDESIGN.md) | avant le 2026-11-09 | Navigation par besoins, remplacée le 2026-11-16 par quatre sections |
 | [Revue du PDF du magazine n° 01](magazine/N01_WINDOWS_REVIEW_20261120.md) (EN) | 2026-11-20 | Contrôle d’un PDF candidat, publication en attente à cette date |
 
