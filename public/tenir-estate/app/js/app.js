@@ -52,7 +52,8 @@ var app = (function(){
     // Import UI
     const importBtn = document.createElement('button');
     importBtn.textContent = 'Import';
-    importBtn.style.marginLeft = '12px';
+    importBtn.id = 'import-btn';
+    importBtn.className = 'btn';
     importBtn.addEventListener('click', () => fileInput.click());
     const fileInput = document.createElement('input');
     fileInput.type = 'file';
@@ -127,6 +128,6 @@ window.addEventListener('DOMContentLoaded', () => {
     console.error(error);
     const message = document.querySelector('.landing-sub');
     message.setAttribute('role', 'alert');
-    message.textContent = 'Workbench could not start. Extract the complete archive and reopen corpus.html. Details: ' + error.message;
+    message.textContent = 'The workbench could not start. Reload the page; if you opened a downloaded copy, extract the whole archive first. Details: ' + error.message;
   });
 });

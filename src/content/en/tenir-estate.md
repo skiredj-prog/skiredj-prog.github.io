@@ -1,24 +1,32 @@
 ---
 title: Tenir-Estate
-kicker: Corpus archive · public edition of 23 November 2026
-description: The TENIR corpus to explore in a working tool. 37 concepts, 30 publishable pieces, and the 112 links between them.
+kicker: Corpus archive · public edition of 24 December 2026
+description: The TENIR corpus to explore in a working tool. 37 concepts, 35 publishable pieces, and the 140 links between them.
 lede: "The TENIR corpus as it is filed in the Estate: concepts, pieces, and the links between them. This edition keeps only the pieces that can be published."
-sources: Tenir-Estate, public edition of 23 November 2026 (30 pieces, 37 concepts, 112 links), drawn from the partner edition of the same day
+sources: Tenir-Estate, public edition of 24 December 2026 (35 pieces, 37 concepts, 140 links), drawn from the full corpus at the same date
 ---
 
 <p><a class="btn btn-primary" href="/tenir-estate/app/">Open Tenir-Estate</a></p>
 
-<p>The tool is designed for a wide screen. On a phone the map stays readable, but exploring is easier on a computer. Most pieces are in French.</p>
+<p>The tool is designed for a wide screen. On a phone the map stays readable, but exploring is easier on a computer. The interface and most pieces are in English.</p>
 
 ## What this edition contains
 
 <ul>
   <li><strong>37 concepts</strong>, from TAU and TENIR to HOLD, the membrane, the permit, the receipt, reconciliation, and conformance.</li>
-  <li><strong>30 pieces</strong>: the REG standard RFCs, the reference specification and protocol, doctrine notes, and the HOLD and AgentPhone materials.</li>
-  <li><strong>112 links</strong> between concepts and pieces. Each link says which piece mentions, defines, or implements which concept.</li>
+  <li><strong>35 pieces</strong>: the REG standard RFCs, the reference specification and protocol, doctrine notes, the HOLD and AgentPhone materials, and five reference documents on TENIR-Gov 5.7.7 and the REG vocabulary.</li>
+  <li><strong>140 links</strong>: 127 say which piece mentions which concept, and 13 connect concepts to each other.</li>
 </ul>
 
-<p>Six activities let you read the corpus: explore the ontology, analyze a system, follow the chronology, validate the graph, compose a projection, and search the full text.</p>
+<p>Six activities let you read the corpus: explore the ontology, analyze a system, follow the chronology, validate the graph, compose a projection, and search the full text. For 14 concepts, no publishable piece is attached yet: validating the graph names them.</p>
+
+## What changed on 24 December 2026
+
+<ul>
+  <li><strong>Five documents added</strong>, copied unmodified from their public repositories: what TENIR-Gov 5.7.7 excludes, its scope, the guide to the two-kernel composition (in French), the caller contract, and the REG glossary v1.0.0.</li>
+  <li><strong>“Analyze a System” corrected.</strong> The 23 November edition applied a simplified formula there. Its conclusion did not always match the kernel, and it was presented as a posture. The activity now shows 1,331 results recorded from the published TENIR-Gov 5.7.7 package. A kernel verdict is not a posture.</li>
+  <li><strong>Search and small screens.</strong> Search finds a version number such as 5.7.7, and the command bar works on a phone.</li>
+</ul>
 
 ## What it leaves out
 

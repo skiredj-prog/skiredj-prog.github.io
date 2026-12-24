@@ -55,3 +55,8 @@ commit de ce dépôt.
 
 Les documents de `public/tenir-estate/` sont publiés avec le site. Ils ne sont pas
 classés ici.
+
+`public/tenir-estate/app/` est généré à partir de l’atelier privé et ne se modifie pas à la
+main. `npm run check:tenir-estate` vérifie, après la construction du site, que les pages FR et
+EN disent la même chose que ces données. La table du noyau affichée par « Analyze a System »
+se régénère ou se vérifie avec `scripts/build_kernel_grid.py`.

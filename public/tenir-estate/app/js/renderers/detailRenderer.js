@@ -35,6 +35,9 @@ var detailRenderer = (function(){
       html += '<div class="detail-tag">ARCHIVE ARTIFACT · '+esc(node.properties.format||'unknown')+'</div>';
       html += '<p class="detail-title">'+esc(node.label)+'</p>';
       html += '<div class="detail-path">'+esc(node.properties.url||'—')+'</div>';
+      if ((node.properties.url||'').startsWith('documents/nodes/')) {
+        html += '<a class="detail-open" href="'+esc(graph.href(node.properties.url))+'" target="_blank" rel="noopener">Open document ↗</a>';
+      }
       html += node.properties.bundle ? '<span class="badge-ok">present in bundle</span>' : '<span class="badge-warn">⚠ not found</span>';
       if (node.properties.excerpt) {
         html += '<div class="detail-section-h">EXCERPT</div><div class="detail-excerpt">'+esc(node.properties.excerpt)+'</div>';

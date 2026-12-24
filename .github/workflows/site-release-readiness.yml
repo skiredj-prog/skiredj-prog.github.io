@@ -27,3 +27,5 @@ jobs:
         run: node scripts/check-release-readiness.mjs
       - name: Verify the Credibility journey, its evidence and the version each drawing states
         run: node scripts/check-credibility.mjs
+      - name: Verify that the Tenir-Estate pages match the published corpus
+        run: npm run check:tenir-estate

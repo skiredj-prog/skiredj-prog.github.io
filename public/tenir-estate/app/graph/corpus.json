@@ -566,6 +566,131 @@
    "modified": "2026-01-29",
    "supersedes": "",
    "supersededBy": ""
+  },
+  {
+   "id": "reference.tenir_gov_577_exclusions",
+   "title": "TENIR-Gov 5.7.7: what this release excludes",
+   "type": "document",
+   "path": "nodes/TENIR-Gov_5.7.7_What_this_release_excludes.md",
+   "status": "published",
+   "language": "en",
+   "tags": [
+    "reference",
+    "08_Platform_SDK_Governance"
+   ],
+   "summary": "Three guarantees the default governor of 5.7.7 does not give: an expiry on each authorization, an independently signed receipt for every decision, and a bound on how fast a revocation propagates. For each one, what would have to be built and tested to claim it.",
+   "aliases": [],
+   "version": "5.7.7",
+   "created": "",
+   "modified": "2026-12-24",
+   "supersedes": "",
+   "supersededBy": "",
+   "source": {
+    "repository": "skiredj-prog/tenir_governance",
+    "commit": "4697228479638ee85bf20cdcd4a76b029a9455a7",
+    "path": "docs/5.7.7-scope.md",
+    "sha256": "1e402756d44826219c195a18f5ee75570bcff97c71affa46e7e5e85249086346"
+   }
+  },
+  {
+   "id": "reference.tenir_gov_577_scope",
+   "title": "TENIR-Gov 5.7.7: scope and relationship to REG-ARCH",
+   "type": "document",
+   "path": "nodes/TENIR-Gov_5.7.7_Scope_and_relationship_to_REG-ARCH.md",
+   "status": "published",
+   "language": "en",
+   "tags": [
+    "reference",
+    "08_Platform_SDK_Governance"
+   ],
+   "summary": "TENIR-Gov is an implementation informed by REG-ARCH. It does not claim conformance to REG-ARCH, which is an unratified candidate, and results recorded on one revision do not extend to the next.",
+   "aliases": [],
+   "version": "5.7.7",
+   "created": "",
+   "modified": "2026-12-24",
+   "supersedes": "",
+   "supersededBy": "",
+   "source": {
+    "repository": "skiredj-prog/tenir_governance",
+    "commit": "4697228479638ee85bf20cdcd4a76b029a9455a7",
+    "path": "tenir-gov-scope.md",
+    "sha256": "685e6ad5d29cacdb9d2a57c175c5a4cdef44529d28c8572d80d8a3b3ed1d5b92"
+   }
+  },
+  {
+   "id": "reference.tenir_gov_577_guide",
+   "title": "TENIR-Gov 5.7.7 : guide pratique de la composition deux-noyaux",
+   "type": "document",
+   "path": "nodes/TENIR-Gov_5.7.7_Guide_pratique_deux_noyaux.md",
+   "status": "published",
+   "language": "fr",
+   "tags": [
+    "reference",
+    "08_Platform_SDK_Governance"
+   ],
+   "summary": "Installer le paquet, déclarer un délai de résolution des HOLD, enregistrer un agent et une ressource, puis adjudiquer une action et suivre son cycle de vie. Les exemples sont exécutés par la suite de tests.",
+   "aliases": [],
+   "version": "5.7.7",
+   "created": "",
+   "modified": "2026-12-24",
+   "supersedes": "",
+   "supersededBy": "",
+   "source": {
+    "repository": "skiredj-prog/tenir_governance",
+    "commit": "4697228479638ee85bf20cdcd4a76b029a9455a7",
+    "path": "docs/agentic-governance-guide.md",
+    "sha256": "66d25240fa0b81e92914c3fe00510239f08e5075acd283d041e1fe035639d740"
+   }
+  },
+  {
+   "id": "reference.tenir_gov_577_caller_contract",
+   "title": "TENIR-Gov 5.7.7: caller contract for stale and contradictory measurements",
+   "type": "document",
+   "path": "nodes/TENIR-Gov_5.7.7_Caller_contract.md",
+   "status": "published",
+   "language": "en",
+   "tags": [
+    "reference",
+    "08_Platform_SDK_Governance"
+   ],
+   "summary": "The runtime cannot tell a stale or contradictory measurement from a current one. This contract says what the caller must detect, how to pass it as unknown, and which decisions were observed on 5.7.6 and 5.7.7.",
+   "aliases": [],
+   "version": "5.7.7",
+   "created": "",
+   "modified": "2026-12-24",
+   "supersedes": "",
+   "supersededBy": "",
+   "source": {
+    "repository": "skiredj-prog/tenir_governance",
+    "commit": "4697228479638ee85bf20cdcd4a76b029a9455a7",
+    "path": "docs/caller-contract-stale-contradictory.md",
+    "sha256": "875590a6459a227eec0cd91fa6a8890947688daf62de82704d5f40b8aa92603a"
+   }
+  },
+  {
+   "id": "reference.reg_glossary_v1",
+   "title": "REG glossary v1.0.0",
+   "type": "document",
+   "path": "nodes/REG_Glossary_v1.0.0.md",
+   "status": "published",
+   "language": "en",
+   "tags": [
+    "reference",
+    "14_REG_Standard"
+   ],
+   "summary": "One canonical meaning for each term shared by the manuscript, the frozen RFCs and the conformance suite, with its known clashes. Ratified by the author on 24 November 2026.",
+   "aliases": [],
+   "version": "1.0.0",
+   "created": "",
+   "modified": "2026-11-24",
+   "supersedes": "",
+   "supersededBy": "",
+   "source": {
+    "repository": "skiredj-prog/reg-conformance",
+    "commit": "e44c7d5c46d216207400843ab4e063e1d4a587f6",
+    "path": "glossary/README.md",
+    "sha256": "3094efba7213eaa8cf32d1e6c5871e3fa34d3cd953c7fa948c85acd9f92fcb27"
+   }
   }
  ]
 }

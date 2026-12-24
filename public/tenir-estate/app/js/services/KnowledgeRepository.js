@@ -70,6 +70,8 @@ var KnowledgeRepository = (function() {
   function search(query) { return SearchIndexer.search(query); }
   function statistics() { return cachedStats || StatisticsService.compute(nodesArray, edgesArray); }
   function documentPath(id) { return EvidenceRepository.getPath(id); }
+  // File names can hold #, ? or %: encode each segment, or the browser cuts the address there.
+  function href(url) { return String(url || '').split('/').map(encodeURIComponent).join('/'); }
 
   // Real provenance check: HEAD-fetches every artifact's declared path and
   // records whether it actually resolves, instead of trusting a hardcoded flag.
@@ -83,7 +85,7 @@ var KnowledgeRepository = (function() {
     await Promise.all(artifacts.map(async n => {
       let ok = false;
       try {
-        const resp = await fetch(encodeURI(n.properties.url), { method: 'HEAD', cache: 'no-store' });
+        const resp = await fetch(href(n.properties.url), { method: 'HEAD', cache: 'no-store' });
         ok = resp.ok;
       } catch (e) {
         ok = false;
@@ -118,5 +120,5 @@ var KnowledgeRepository = (function() {
     }
   });
 
-  return { initialize, getNode, getNodes, getEdges, isConcept, isArtifact, incoming, outgoing, neighbors, search, statistics, documentPath, verifyProvenance, provenanceStatus };
+  return { initialize, getNode, getNodes, getEdges, isConcept, isArtifact, incoming, outgoing, neighbors, search, statistics, documentPath, href, verifyProvenance, provenanceStatus };
 })();

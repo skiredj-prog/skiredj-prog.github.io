@@ -3,7 +3,7 @@ var landingView = (function(){
     const tiles = document.getElementById('landing-tiles');
     const tileData = [
       { view:'explore', glyph:'◎', name:'Explore Ontology', flow:'<b>uses</b> Graph, Concepts, Evidence<br><b>produces</b> a map of what supports what' },
-      { view:'analyze', glyph:'△', name:'Analyze a System', flow:'<b>uses</b> Pressure / Capacity / Volatility<br><b>produces</b> a live S-reading + posture' },
+      { view:'analyze', glyph:'△', name:'Analyze a System', flow:'<b>uses</b> Pressure / Velocity / Capacity<br><b>produces</b> the verdict the 5.7.7 kernel gives, with its reasons' },
       { view:'evolve', glyph:'↻', name:'Chronology', flow:'<b>uses</b> modified dates of pieces<br><b>produces</b> a chronology; concept lineage awaits the Evolution Layer (TGS §2)' },
       { view:'validate', glyph:'✓', name:'Validate Graph', flow:'<b>uses</b> Ontology, Rules, Provenance<br><b>produces</b> an integrity report' },
       { view:'publish', glyph:'▤', name:'Publish Projection', flow:'<b>uses</b> Concepts, Articles<br><b>produces</b> a portable brief' },
