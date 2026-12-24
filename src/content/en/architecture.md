@@ -176,7 +176,7 @@ else → PASS
 
 ## Control-plane demonstration
 
-<p>Three artifacts sit beside this drawing. They are illustrative only. Their verdicts PASS, FLAG, HOLD, and HARD_VETO are execution dispositions. They do not replace the postures NORMAL, CAUTION, and HOLDING-FIRST. An operation’s HOLD is not the HOLDING-FIRST posture.</p>
+<p>Three artifacts sit beside this drawing. They are illustrative only and predate the current version, 5.7.7, whose state is on the <a href="/en/status/">Status</a> page. Their verdicts PASS, FLAG, HOLD, and HARD_VETO are execution dispositions. They do not replace the postures NORMAL, CAUTION, and HOLDING-FIRST. An operation’s HOLD is not the HOLDING-FIRST posture.</p>
 
 <ul>
   <li><a href="/en/architecture/drawing/">The illustrative drawing</a>, as provided.</li>

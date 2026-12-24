@@ -2,7 +2,8 @@
  * Registre d'affirmations — source unique de vérité pour le site tenirlabs.cc
  *
  * Ancres vérifiées :
- *   TENIR-Gov v5.7.0 → commit 092bb45  (skiredj-prog/tenir_governance, main)
+ *   TENIR-Gov v5.7.7 → commit a959dc3  (skiredj-prog/tenir_governance, tag v5.7.7)
+ *   Retrait de C3    → commit 092bb45  (tenir_governance, main, lu avec la 5.7.0)
  *   HOLD E1-A6       → commit f3bb683  (skiredj-prog/hold, main)
  *   Audit Harv       → 2026-11-03, ZIP docs/audit/harv-banning-2026-11-03/
  *   B1-HTTP-1        → branche expérimentale fix/b1-governor-uid-lab
@@ -51,7 +52,7 @@ export interface NonClaim {
 }
 
 // ─────────────────────────────────────────────────────────────
-// TENIR-Gov v5.7.0  (commit 092bb45)
+// TENIR-Gov v5.7.7  (commit a959dc3)
 // ─────────────────────────────────────────────────────────────
 
 export const tenirGovClaims: Claim[] = [
@@ -59,18 +60,18 @@ export const tenirGovClaims: Claim[] = [
     id: "TG-1",
     product: "tenir-gov",
     status: "supported",
-    anchor: "092bb45",
+    anchor: "a959dc3",
     statement: {
       fr: "TENIR-Gov conserve les budgets I8 sous concurrence (SQLite WAL, hôte unique).",
       en: "TENIR-Gov preserves I8 budgets under concurrency (SQLite WAL, single host).",
     },
     basis: {
-      fr: "Suite de tests d'intégration ; RELEASE_v5.7.0_IMPACT.md, section I8.",
-      en: "Integration test suite; RELEASE_v5.7.0_IMPACT.md, section I8.",
+      fr: "Tests SQLite au tag v5.7.7 : deux instances se disputent le même budget, puis reprise après arrêt brutal.",
+      en: "SQLite tests at tag v5.7.7: two instances compete for the same budget, then recovery after a crash.",
     },
     limit: {
-      fr: "Hôte unique uniquement. Multi-hôte (FM-20 / Raft) : non évalué, loopback de développement seulement.",
-      en: "Single host only. Multi-host (FM-20 / Raft): not evaluated, development loopback only.",
+      fr: "Hôte unique uniquement. SQLite WAL n'est pas éprouvé avec plusieurs processus concurrents. Multi-hôte (FM-20 / Raft) : non évalué, loopback de développement seulement.",
+      en: "Single host only. SQLite WAL is not exercised under concurrent processes. Multi-host (FM-20 / Raft): not evaluated, development loopback only.",
     },
     publishable: true,
   },
@@ -78,18 +79,18 @@ export const tenirGovClaims: Claim[] = [
     id: "TG-2",
     product: "tenir-gov",
     status: "supported",
-    anchor: "092bb45",
+    anchor: "a959dc3",
     statement: {
       fr: "Un état UNKNOWN ne déclenche pas de nouvelle tentative automatique — il attend une décision.",
       en: "An UNKNOWN state does not trigger an automatic retry — it waits for a decision.",
     },
     basis: {
-      fr: "README.md v5.7.0, section « State machine » ; tests unitaires Governor.",
-      en: "README.md v5.7.0, 'State machine' section; Governor unit tests.",
+      fr: "Tests au tag v5.7.7 : fournisseur sans réponse, arrêt après envoi et parcours de démonstration.",
+      en: "Tests at tag v5.7.7: unresponsive provider, crash after dispatch and demonstration walkthrough.",
     },
     limit: {
-      fr: "Comportement de la version 5.7.0. Les versions antérieures peuvent différer.",
-      en: "Behaviour of version 5.7.0. Earlier versions may differ.",
+      fr: "Comportement de la version 5.7.7. Les versions antérieures peuvent différer.",
+      en: "Behavior of version 5.7.7. Earlier versions may differ.",
     },
     publishable: true,
   },
@@ -97,18 +98,18 @@ export const tenirGovClaims: Claim[] = [
     id: "TG-3",
     product: "tenir-gov",
     status: "supported",
-    anchor: "092bb45",
+    anchor: "a959dc3",
     statement: {
-      fr: "La charge utile signée lie la décision à la requête d'origine : toute altération casse la signature.",
-      en: "The signed payload binds the decision to the originating request: any alteration breaks the signature.",
+      fr: "Une charge utile modifiée après l'autorisation est refusée à l'envoi : son empreinte SHA-256 doit être celle enregistrée à l'admission.",
+      en: "A payload changed after authorization is refused at dispatch: its SHA-256 digest must match the one recorded at admission.",
     },
     basis: {
-      fr: "SECURITY.md v5.7.0 ; suite de tests de mutation de payload.",
-      en: "SECURITY.md v5.7.0; payload mutation test suite.",
+      fr: "payload_binding.py et tests de composition au tag v5.7.7.",
+      en: "payload_binding.py and composition tests at tag v5.7.7.",
     },
     limit: {
-      fr: "Ne protège pas contre la compromission de la clé de signature elle-même.",
-      en: "Does not protect against compromise of the signing key itself.",
+      fr: "C'est une empreinte, pas une signature : elle ne protège pas contre qui peut réécrire le registre local.",
+      en: "This is a digest, not a signature: it does not protect against anyone able to rewrite the local registry.",
     },
     publishable: true,
   },

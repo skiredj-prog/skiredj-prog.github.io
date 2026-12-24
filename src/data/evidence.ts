@@ -20,12 +20,12 @@ export interface EvidenceCard {
 const shared: Record<Locale, EvidenceCard[]> = {
   fr: [
     {
-      id: 'tenir-gov-v570', object: 'tenir-gov', title: 'TENIR-Gov v5.7.0',
+      id: 'tenir-gov-v577', object: 'tenir-gov', title: 'TENIR-Gov v5.7.7',
       claim: 'Une frontière d’exécution peut évaluer une action proposée sous une politique configurée avant son dispatch.',
       level: 'scoped-demonstration', environment: 'Code public · mono-hôte · scénario borné',
-      observed: ['Décisions déterministes dans le périmètre configuré.', 'États ALLOW, HOLD et HARD VETO dans le scénario publié.', 'Le résultat UNKNOWN n’est pas traité comme une permission de relancer.'],
-      notEstablished: ['Aucune sécurité universelle.', 'Aucune validation de production bancaire.', 'Aucune preuve multi-hôte ou d’infrastructure critique.'],
-      sourceLabel: 'Dépôt TENIR-Gov · release v5.7.0', sourceHref: 'https://github.com/skiredj-prog/tenir_governance', versionOrCommit: 'v5.7.0', dateChecked: '10 novembre 2026'
+      observed: ['Dans le scénario livré avec le paquet, la décision est prise avant tout appel au fournisseur.', 'La réponse se perd : l’état devient UNKNOWN et la relance est refusée.', 'Un seul envoi et une seule réservation synthétique sont enregistrés.'],
+      notEstablished: ['Aucune qualification REG : la mesure du 13 décembre 2026 rend INCOMPLETE.', 'Aucune sécurité universelle.', 'Aucune validation de production bancaire.', 'Aucune preuve multi-hôte ou d’infrastructure critique.'],
+      sourceLabel: 'Dépôt TENIR-Gov · tag v5.7.7', sourceHref: 'https://github.com/skiredj-prog/tenir_governance/tree/v5.7.7', versionOrCommit: 'v5.7.7 · a959dc3', dateChecked: '24 décembre 2026'
     },
     {
       id: 'hold-llama-e1', object: 'hold', title: 'HOLD · expérience Llama 3.2 3B',
@@ -56,20 +56,20 @@ const shared: Record<Locale, EvidenceCard[]> = {
       claim: 'Le préprint décrit une architecture de membrane constitutionnelle et rapporte des mesures sur la révision R5.0.0.',
       level: 'published-reference', environment: 'Préprint · 44 pages · non évalué par les pairs',
       observed: ['Les chiffres 557 tests, 96 % et 12,4 ms sont rattachés exclusivement à R5.0.0.', 'L’abstract précise que l’efficacité de gouvernance reste une question ouverte.'],
-      notEstablished: ['Le préprint n’est pas une revue par les pairs.', 'Les mesures R5.0.0 ne sont pas le tag v5.7.0.', 'Ces chiffres ne constituent pas une validation terrain.'],
+      notEstablished: ['Le préprint n’est pas une revue par les pairs.', 'Les mesures R5.0.0 ne valent pas pour la version 5.7.7.', 'Ces chiffres ne constituent pas une validation terrain.'],
       sourceLabel: 'SSRN 7291620', sourceHref: 'https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7291620', versionOrCommit: 'R5.0.0 · publié le 15 août 2026', dateChecked: '10 novembre 2026'
     }
   ],
   en: []
 };
 shared.en = shared.fr.map((card) => ({ ...card,
-  title: ({'tenir-gov':'TENIR-Gov v5.7.0','hold':'HOLD · Llama 3.2 3B experiment','reg':'REG Conformance v0.6.1','ai-safe2':'AI SAFE² v3.1','research':'SSRN 7291620 working paper'} as Record<EvidenceObject,string>)[card.object],
+  title: ({'tenir-gov':'TENIR-Gov v5.7.7','hold':'HOLD · Llama 3.2 3B experiment','reg':'REG Conformance v0.6.1','ai-safe2':'AI SAFE² v3.1','research':'SSRN 7291620 working paper'} as Record<EvidenceObject,string>)[card.object],
   claim: ({'tenir-gov':'An execution boundary can evaluate a proposed action under a configured policy before dispatch.','hold':'In an exploratory synthetic campaign, the HOLD floor refused protocol-defined violations in the protected condition.','reg':'A conformance profile can test declared controls within an explicit technical scope.','ai-safe2':'An external framework can provide a question set for examining agentic-system controls.','research':'The preprint describes a constitutional membrane architecture and reports measurements for revision R5.0.0.'} as Record<EvidenceObject,string>)[card.object],
   environment: card.environment.replace('Code public · mono-hôte · scénario borné','Public code · single host · bounded scenario').replace('fournisseur synthétique · protocole figé','synthetic provider · frozen protocol').replace('Profil Raft loopback · mono-hôte','Raft loopback profile · single host').replace('Framework public · 161 contrôles · Challenge 001','Public framework · 161 controls · Challenge 001').replace('Préprint · 44 pages · non évalué par les pairs','Preprint · 44 pages · not peer reviewed'),
-  observed: card.observed.map((x) => x.replace('Décisions déterministes dans le périmètre configuré.','Deterministic decisions within the configured scope.').replace('États ALLOW, HOLD et HARD VETO dans le scénario publié.','ALLOW, HOLD and HARD VETO states in the published scenario.').replace('Le résultat UNKNOWN n’est pas traité comme une permission de relancer.','UNKNOWN is not treated as permission to retry.')),
-  notEstablished: card.notEstablished.map((x) => x.replace('Aucune sécurité universelle.','No universal safety.').replace('Aucune validation de production bancaire.','No banking-production validation.').replace('Aucune preuve multi-hôte ou d’infrastructure critique.','No multi-host or critical-infrastructure evidence.').replace('Ce résultat ne couvre pas un fournisseur réel.','This does not cover a real provider.').replace('Un seul modèle et une seule famille de scénarios sont observés.','Only one model and one scenario family are observed.').replace('Le résultat ne constitue pas une garantie générale ni une certification.','The result is not a general guarantee or certification.')),
+  observed: card.observed.map((x) => x.replace('Dans le scénario livré avec le paquet, la décision est prise avant tout appel au fournisseur.','In the scenario shipped with the package, the decision comes before any provider call.').replace('La réponse se perd : l’état devient UNKNOWN et la relance est refusée.','The response is lost: the outcome becomes UNKNOWN and the retry is refused.').replace('Un seul envoi et une seule réservation synthétique sont enregistrés.','One dispatch and one synthetic booking are recorded.')),
+  notEstablished: card.notEstablished.map((x) => x.replace('Aucune qualification REG : la mesure du 13 décembre 2026 rend INCOMPLETE.','No REG qualification: the measurement of 13 December 2026 returned INCOMPLETE.').replace('Aucune sécurité universelle.','No universal safety.').replace('Aucune validation de production bancaire.','No banking-production validation.').replace('Aucune preuve multi-hôte ou d’infrastructure critique.','No multi-host or critical-infrastructure evidence.').replace('Ce résultat ne couvre pas un fournisseur réel.','This does not cover a real provider.').replace('Un seul modèle et une seule famille de scénarios sont observés.','Only one model and one scenario family are observed.').replace('Le résultat ne constitue pas une garantie générale ni une certification.','The result is not a general guarantee or certification.')),
   sourceLabel: card.sourceLabel.replace('Dépôt','Repository').replace('et audit','and audit').replace('préprint','preprint'),
-  dateChecked: '10 November 2026'
+  dateChecked: card.dateChecked.replace('novembre','November').replace('décembre','December')
 }));
 
 export function validateEvidenceCard(card: EvidenceCard): void {

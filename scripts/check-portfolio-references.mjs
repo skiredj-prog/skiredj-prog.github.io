@@ -10,7 +10,7 @@ for (const locale of ['fr','en']) {
     ['mediation','REG Mediation'],
     ['conformance','REG Conformance v0.6.1'],
     ['discovery','REG Discovery'],
-    ['gov','TENIR-Gov v5.7.0']
+    ['gov','TENIR-Gov v5.7.7']
   ]) {
     assert(productHub.includes(label),`${locale}: product not in directory: ${label}`);
     assert(productHub.includes(`portfolio/${key}/`),`${locale}: missing product detail route: ${key}`);
@@ -36,7 +36,8 @@ for (const locale of ['fr','en']) {
   assert.equal(demoHrefs.length,8,`${locale}: expected eight demos in the list`);
   assert.equal(new Set(demoHrefs).size,8,`${locale}: expected eight distinct demo routes`);
   assert(demoHub.includes('/embeds/reg-autonomy-control-tower-v1.0.html')||demoHub.includes('portfolio/control-tower/'),`${locale}: Control Tower route missing`);
-  assert(page(locale,'gov').includes('releases/tag/v5.7.0'),`${locale}: runtime release link absent`);
+  assert(page(locale,'gov').includes('releases/tag/v5.7.7'),`${locale}: runtime release link absent`);
+  assert(!page(locale,'gov').includes('5.7.0'),`${locale}: runtime page still names 5.7.0`);
 }
 for (const file of ['dist/embeds/demonstration-bancaire.html','dist/embeds/reg-autonomy-control-tower-v1.0.html']) {
   assert(existsSync(file),`Missing public demo file: ${file}`);

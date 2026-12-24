@@ -26,7 +26,7 @@ for(const locale of ['fr','en']){
  assert(html.includes('TENIR Control Deck'),locale+': missing Control Deck identity');
  assert(!html.includes('Diagnostic & Evidence Workbench')&&!html.includes('Atelier de diagnostic'),locale+': retired Workbench name still shown');
  assert(html.includes('UNKNOWN'),locale+': missing unknown outcome lesson');
- assert(html.includes('5.7.0'),locale+': omitted reference runtime caveat');
+ assert(html.includes('5.7.7'),locale+': omitted reference runtime caveat');
  if(released){
    assert(html.includes('href="'+publication.public_path+'"'),locale+': approved ZIP download button missing');
    assert(html.includes(publication.sha256),locale+': SHA-256 verification information missing');

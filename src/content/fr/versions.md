@@ -3,7 +3,7 @@ title: Versions
 kicker: Politique v2 · 4 avril 2026
 description: Espaces de noms TENIR — canon, knowledge base, profils, plateforme, produits, extensions — et ce que chaque dépôt est autorisé à signifier.
 lede: Une version de plateforme ne remplace pas une version de doctrine. Aucun profil, produit ou extension ne mime une ligne canonique.
-sources: TENIR Versioning, Namespace and Governed Extension Policy v2 ; KB3, note de statut du 14 avril 2026 ; KB2, artifact 00, ligne antérieure
+sources: TENIR Versioning, Namespace and Governed Extension Policy v2 ; KB3, note de statut du 14 avril 2026 ; KB2, artifact 00, ligne antérieure ; tenir_governance au tag v5.7.7, lu le 24 décembre 2026
 ---
 
 <p>La note du 4 avril 2026 est active. Elle supplante la politique de nommage antérieure là où les surfaces développeur n’étaient pas encore nommées. Elle protège l’intégrité sémantique entre le canon, la knowledge base, les profils, la plateforme, les produits et l’écosystème développeur.</p>
@@ -47,7 +47,7 @@ sources: TENIR Versioning, Namespace and Governed Extension Policy v2 ; KB3, not
     <tr><td>« v3 » informel</td><td>Déprécié comme référence canonique. Devenu profil.</td></tr>
     <tr><td>K+4 RC</td><td>Ligne d’implémentation. Châssis, pas souveraineté sémantique.</td></tr>
     <tr><td>TENIR2C</td><td>Branche de revue / ligne de plateforme</td></tr>
-    <tr><td>IronOmega, 5.0.0 à 5.6.x</td><td>Noms de la ligne de code dans les dépôts. Ils appartiennent à l’espace plateforme. Ils ne sont pas TENIR 2.0.</td></tr>
+    <tr><td>IronOmega, 5.0.0 à 5.6.x, puis TENIR-Gov 5.7.x</td><td>Noms de la ligne de code dans les dépôts. Ils appartiennent à l’espace plateforme. Ils ne sont pas TENIR 2.0. La version courante est la 5.7.7.</td></tr>
   </tbody>
 </table>
 
@@ -57,6 +57,10 @@ sources: TENIR Versioning, Namespace and Governed Extension Policy v2 ; KB3, not
 
 ## Ce que les dépôts ont le droit de dire
 
-<p>Chaque surface exposée devrait déclarer, quand c’est pertinent, la version doctrinale ou de spec, la version produit, la version de contrat, la classe de conformité, les profils actifs, et l’autorité qu’elle porte ou ne porte pas. Les fichiers lus ne le font pas tous. Le <code>pyproject.toml</code> de <code>tenir_governance</code> dit 5.6.1. Le journal dit que cette entrée n’est pas une publication et qu’il ne faut pas en inférer un paquet <a href="https://pypi.org/project/tenir-governance/">PyPI</a> pour la 5.6.1. Le paquet publié est la 5.6.0. <code>CITATION.cff</code> et <code>.zenodo.json</code> portent encore 5.5.0, et la citation pointe un dépôt à trait d’union. Le README du même arbre décrit encore une ligne antérieure et un décompte de tests qui n’est plus celui du journal 5.6.0. Deux working papers SSRN sont listés sur la page <a href="/publications/">Publications</a> : <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7291620">TENIR-Gov: A Constitutional Membrane Architecture for Governance Homeostasis in AI-Enabled Operational Systems</a> et <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7197218">Tenir: A Counter-Pressure Architecture for Safe Agentic AI Under Irreversible Constraint</a>. Ce ne sont pas des versions de plateforme, ni KB3.</p>
+<p>Chaque surface exposée devrait déclarer, quand c’est pertinent, la version doctrinale ou de spec, la version produit, la version de contrat, la classe de conformité, les profils actifs, et l’autorité qu’elle porte ou ne porte pas. Les fichiers lus ne le font pas tous. Sur le numéro de version, ceux de <code>tenir_governance</code> concordent au <a href="https://github.com/skiredj-prog/tenir_governance/tree/v5.7.7">tag v5.7.7</a> : <code>pyproject.toml</code>, <code>CITATION.cff</code> et <code>.zenodo.json</code> disent 5.7.7, comme le paquet <a href="https://pypi.org/project/tenir-governance/5.7.7/">PyPI</a>. La branche <code>main</code> porte depuis une ligne 5.8 en développement, qui n’est pas une publication.</p>
+
+<p>Au 19 octobre 2026, ces fichiers divergeaient. <code>pyproject.toml</code> disait 5.6.1 avant la publication de cette version, le paquet publié était la 5.6.0, <code>CITATION.cff</code> et <code>.zenodo.json</code> portaient 5.5.0, et la citation pointait un dépôt à trait d’union. Le README du même arbre décrivait une ligne antérieure et un décompte de tests qui n’était plus celui du journal 5.6.0.</p>
+
+<p>Deux working papers SSRN sont listés sur la page <a href="/publications/">Publications</a> : <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7291620">TENIR-Gov: A Constitutional Membrane Architecture for Governance Homeostasis in AI-Enabled Operational Systems</a> et <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7197218">Tenir: A Counter-Pressure Architecture for Safe Agentic AI Under Irreversible Constraint</a>. Ce ne sont pas des versions de plateforme, ni KB3.</p>
 
 <p>La ligne antérieure nomme aussi un portefeuille : Lens comme instrument de lecture, Engine API comme noyau diagnostique traçable, Governance comme plan de contrôle, un profil agentique, et un programme institutionnel où UM6P est cité comme lieu possible de pilotes. Le cas de lecture désigné est le corpus public Anthropic Economic Index. Rien, dans les dépôts clonés, n’enregistre un déploiement, un accord ou une approbation de ces tiers. Les schémas de février 2026 décrivent une API d’analyse dont les hôtes sont des exemples (<code>api.tenir.example.com</code>).</p>

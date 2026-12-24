@@ -1,10 +1,22 @@
 ---
 title: Dépôts
 kicker: Cartographie historique · relevé du 19 octobre 2026
-description: Cartographie historique des dépôts TENIR et REG au 19 octobre 2026, à lire avec le point de situation actuel.
+description: Repères au 24 décembre 2026 et cartographie historique des dépôts TENIR et REG au 19 octobre 2026.
 lede: "Sept dépôts publics, lus le 19 octobre 2026. L’un, celui-ci, était vide à cette date. Les autres ne sont pas sept copies du même logiciel : doctrine, standard, runtime et schémas n’y avaient pas le même âge ni la même autorité."
-sources: archive des arbres clonés le 19 octobre 2026 ; point de situation du 20 novembre 2026 en tête de page ; politique de namespaces v2
+sources: archive des arbres clonés le 19 octobre 2026 ; point de situation et repères du 24 décembre 2026 en tête de page ; politique de namespaces v2
 ---
+
+## Repères au 24 décembre 2026
+
+<p>Trois dépôts ont avancé depuis la carte d’octobre. Chacun a maintenant un index qui sépare ses documents courants de ses documents historiques.</p>
+
+<ul>
+  <li><strong>tenir_governance.</strong> La version courante est la <a href="https://github.com/skiredj-prog/tenir_governance/releases/tag/v5.7.7">5.7.7</a>, tag du 16 décembre. La branche <code>main</code> porte une ligne 5.8 en développement, non publiée. <a href="https://github.com/skiredj-prog/tenir_governance/blob/main/docs/README.md">Index des documents <span aria-hidden="true">↗</span></a></li>
+  <li><strong>reg-conformance.</strong> Le dernier tag est <a href="https://github.com/skiredj-prog/reg-conformance/tree/v0.7.1">v0.7.1</a>, du 25 novembre. La dernière release logicielle GitHub reste la <a href="https://github.com/skiredj-prog/reg-conformance/releases/tag/v0.6.1">v0.6.1</a>. <a href="https://github.com/skiredj-prog/reg-conformance/blob/main/docs/README.md">Index des documents <span aria-hidden="true">↗</span></a></li>
+  <li><strong>tenir-conformance-s1-g1.</strong> C’est toujours un harnais de laboratoire, en version 0.1.0. <a href="https://github.com/skiredj-prog/tenir-conformance-s1-g1/blob/main/docs/README.md">Index des documents <span aria-hidden="true">↗</span></a></li>
+</ul>
+
+## Carte au 19 octobre 2026
 
 <table>
   <thead>
@@ -60,4 +72,4 @@ sources: archive des arbres clonés le 19 octobre 2026 ; point de situation du 2
 
 <p>KB3 ne vit pas dans ces dépôts. C’est la ligne de rendu doctrinale instituée, une couche documentaire hors du code. Le runtime doit s’y aligner ; il ne le constitue pas. Les services ou applications spécialisés enveloppent ou étendent KB3 et ne doivent pas le redéfinir. KB2 est la ligne antérieure, pour la continuité. La politique de namespaces reste la note de versions. Aucun de ces textes n’est « le » sens porté par le code, et cette page ne désigne aucun chemin comme module KB3. <code>reg-conformance</code> porte le standard et la suite. <code>tenir_governance</code> est le runtime le plus récent de la ligne IronOmega / 5.x. Les dépôts <code>tenir-gov</code> et <code>tenir-governance</code> sont des états antérieurs de cette ligne, pas des forks au sens d’un produit différent : le second est initialisé, le 18 juillet 2026, comme baseline v5.0.0-IronOmega-R5. Le harnais S1 teste des définitions opérationnelles contre une membrane de laboratoire ; il peut appeler le moteur de score, sans certifier le runtime. <code>tenir-schemas</code> est antérieur : son <code>TauResult</code> porte une distance, un epsilon et un statut de continuité OK, FRAGILIZED ou BROKEN. Ce n’est pas le faisceau TAU conservé depuis la ligne antérieure, ni l’Autonomous Unit du manuscrit. Les statuts OK, FRAGILIZED et BROKEN ne sont pas les postures NORMAL, CAUTION et HOLDING-FIRST.</p>
 
-<p>Auteur indiqué dans les <code>pyproject.toml</code> et les citations : Abdelaziz Skiredj. Courriel public de ce site : <a href="mailto:skiredj@gmail.com">skiredj@gmail.com</a>. L’affiliation « TENIR Labs » et l’ORCID <a href="https://orcid.org/0009-0003-2678-4069">0009-0003-2678-4069</a> figurent dans <code>CITATION.cff</code> de <code>tenir_governance</code>. Les DOI qui y sont écrits ne concordent pas tous avec le README ni avec la version du paquet. Voir la page Statut avant de citer un identifiant.</p>
+<p>Auteur indiqué dans les <code>pyproject.toml</code> et les citations : Abdelaziz Skiredj. Courriel public de ce site : <a href="mailto:skiredj@gmail.com">skiredj@gmail.com</a>. L’affiliation « TENIR Labs » et l’ORCID <a href="https://orcid.org/0009-0003-2678-4069">0009-0003-2678-4069</a> figurent dans <code>CITATION.cff</code> de <code>tenir_governance</code>. Au 19 octobre, les DOI qui y étaient écrits ne concordaient pas tous avec le README ni avec la version du paquet. La page <a href="/contact/">Contact</a> dit comment citer le logiciel aujourd’hui.</p>

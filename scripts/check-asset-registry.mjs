@@ -78,6 +78,7 @@ function validate(registry, { built = true } = {}) {
       if (a.public_artifact_url !== a.source_ref?.url) bad(id+': release/source URL mismatch');
       if (a.source_ref?.kind !== 'release_tag') bad(id+': tag-backed release source required');
       if (!shaPattern.test(a.source_ref?.commit_sha||'')) bad(id+': immutable tag target SHA missing');
+      if (a.source_ref?.tag_object_sha!==undefined && !shaPattern.test(a.source_ref.tag_object_sha)) bad(id+': annotated tag object SHA malformed');
       if (a.build_ref?.ref !== a.source_ref?.ref) bad(id+': source/build tag mismatch');
       if (a.site?.claimed_version !== a.source_ref?.ref) bad(id+': displayed version differs from release tag');
       if (!a.test_ref?.url) bad(id+': testing evidence reference missing');
@@ -140,7 +141,7 @@ function validate(registry, { built = true } = {}) {
           if(!existsSync(path))bad('workbench: '+locale+' editorial HTML missing');
           else {
             const text=readFileSync(path,'utf8');
-            if(!text.includes('5.7.0')||!text.includes('UNKNOWN'))
+            if(!text.includes('5.7.7')||!text.includes('UNKNOWN'))
               bad('workbench: '+locale+' historical/simulation boundary not visible');
             if(text.includes('https://github.com/skiredj-prog/tenir-reg-demo'))
               bad('workbench: '+locale+' unapproved repository-to-download shortcut');
@@ -188,25 +189,36 @@ function validate(registry, { built = true } = {}) {
   return problems;
 }
 
-async function validateRemote(registry) {
-  // No checkout, build or deployment is performed. Only public release-tag refs are read.
+async function readGitObject(repository, route) {
+  const api='https://api.github.com/repos/'+repository+'/git/'+route;
+  const response=await fetch(api,{headers:{'Accept':'application/vnd.github+json','User-Agent':'TENIR-Labs-PMO-registry-ci', ...(process.env.GITHUB_TOKEN?{Authorization:'Bearer '+process.env.GITHUB_TOKEN}:{})}});
+  if (!response.ok) throw new Error('HTTP '+response.status);
+  return (await response.json())?.object;
+}
+
+async function validateRemote(registry, read=readGitObject) {
+  // No checkout, build or deployment is performed. Only public release tags are read.
   const problems=[];
   for (const asset of registry.assets.filter(a=>a.source_ref?.kind==='release_tag')) {
     const src=asset.source_ref;
-    const api='https://api.github.com/repos/'+src.repository+'/git/ref/tags/'+encodeURIComponent(src.ref);
-    let response;
+    const bad=message=>problems.push(asset.asset_id+': '+message);
     try {
-      response=await fetch(api,{headers:{'Accept':'application/vnd.github+json','User-Agent':'TENIR-Labs-PMO-registry-ci', ...(process.env.GITHUB_TOKEN?{Authorization:'Bearer '+process.env.GITHUB_TOKEN}:{})}});
-      if (!response.ok) { problems.push(asset.asset_id+': tag read failed HTTP '+response.status); continue; }
-      const body=await response.json();
-      if (body?.object?.sha!==src.commit_sha) problems.push(asset.asset_id+': published tag target drift from pinned commit');
-      if (body?.object?.type!=='commit') problems.push(asset.asset_id+': annotated tag requires an explicit peeled commit pin');
-    } catch(error) { problems.push(asset.asset_id+': tag verification network error ('+error.name+')'); }
+      const ref=await read(src.repository,'ref/tags/'+encodeURIComponent(src.ref));
+      let target=ref;
+      if (ref?.type==='tag') {
+        // Annotated tag: the ref names a tag object, which in turn names the commit. Both stay pinned.
+        if (!src.tag_object_sha) { bad('annotated tag requires a pinned tag object SHA'); continue; }
+        if (ref.sha!==src.tag_object_sha) bad('published annotated tag drift from pinned tag object');
+        target=await read(src.repository,'tags/'+ref.sha);
+      } else if (src.tag_object_sha) bad('pinned annotated tag replaced by a lightweight tag');
+      if (target?.type!=='commit') bad('tag does not resolve to a commit');
+      if (target?.sha!==src.commit_sha) bad('published tag target drift from pinned commit');
+    } catch(error) { bad('tag verification failed ('+error.message+')'); }
   }
   return problems;
 }
 
-function selfTest(){
+async function selfTest(){
   assert.deepEqual(validate(data,{built:false}),[],'baseline should validate independently of build');
   const changedVersion=structuredClone(data);
   changedVersion.assets.find(a=>a.asset_id==='conformance').site.claimed_version='v9.9.9';
@@ -220,11 +232,31 @@ function selfTest(){
   const hiddenConflict=structuredClone(data);
   hiddenConflict.open_discrepancies.find(d=>d.id==='XRAY-LINEAGE').status='RESOLVED';
   assert(validate(hiddenConflict,{built:false}).some(x=>x.includes('silently')), 'must surface unresolved version lineage');
-  console.log('PASS: baseline and four adversarial mutations (release version, invalid promotion, URL, lineage).');
+
+  // Remote tag check, against a fixture instead of the GitHub API.
+  const gov=data.assets.find(a=>a.asset_id==='gov').source_ref;
+  const conformance=data.assets.find(a=>a.asset_id==='conformance').source_ref;
+  const other='0'.repeat(40);
+  const published=()=>({
+    ['ref/tags/'+gov.ref]:{type:'tag',sha:gov.tag_object_sha},
+    ['tags/'+gov.tag_object_sha]:{type:'commit',sha:gov.commit_sha},
+    ['tags/'+other]:{type:'commit',sha:gov.commit_sha},
+    ['ref/tags/'+conformance.ref]:{type:'commit',sha:conformance.commit_sha},
+  });
+  const remote=(changes={},registry=data)=>validateRemote(registry,async(_repository,route)=>({...published(),...changes})[route]);
+  assert.deepEqual(await remote(),[],'pinned annotated and lightweight tags should validate');
+  assert((await remote({['ref/tags/'+gov.ref]:{type:'tag',sha:other}})).some(x=>x.includes('tag object')),'must detect a re-created annotated tag');
+  assert((await remote({['tags/'+gov.tag_object_sha]:{type:'commit',sha:other}})).some(x=>x.includes('pinned commit')),'must detect a moved annotated tag');
+  assert((await remote({['ref/tags/'+conformance.ref]:{type:'commit',sha:other}})).some(x=>x.includes('pinned commit')),'must detect a moved lightweight tag');
+  assert((await remote({['ref/tags/'+gov.ref]:{type:'commit',sha:gov.commit_sha}})).some(x=>x.includes('lightweight')),'must detect an annotated tag replaced by a lightweight one');
+  const unpinned=structuredClone(data);
+  delete unpinned.assets.find(a=>a.asset_id==='gov').source_ref.tag_object_sha;
+  assert((await remote({},unpinned)).some(x=>x.includes('requires a pinned')),'must refuse an annotated tag without a pinned object');
+  console.log('PASS: baseline, four adversarial mutations (release version, invalid promotion, URL, lineage) and five tag changes.');
 }
 
 if(process.argv.includes('--self-test')) {
-  selfTest();
+  await selfTest();
 } else {
   const errors=validate(data,{built:!process.argv.includes('--no-dist')});
   if (process.argv.includes('--remote')) errors.push(...await validateRemote(data));
