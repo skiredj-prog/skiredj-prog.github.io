@@ -1,11 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PortfolioPage from '../../../components/PortfolioPage.astro';
-import { portfolio, portfolioHubs, portfolioOrder } from '../../../data/portfolio';
+import { portfolio, portfolioHubs, profileIds } from '../../../data/portfolio';
 const language = 'en' as const;
 export function getStaticPaths(){
- // The offer has its own page (/offre/, /en/offer/); its old profile URL redirects there.
- const pages = ['products','demos',...portfolioOrder.filter(id=>id!=='diagnostic')];
+ // Paid services have their own canonical pages outside /portfolio/.
+ const pages = ['products','demos',...profileIds];
  return pages.map(page=>({params:{page}}));
 }
 const { page } = Astro.params;

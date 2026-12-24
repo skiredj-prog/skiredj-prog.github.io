@@ -172,7 +172,7 @@
 .pf-tier-head { display:flex; align-items:baseline; justify-content:space-between; gap:1rem 2rem; flex-wrap:wrap; margin:0 0 1rem; }
 .pf-root .pf-tier-head h2 { font-size:clamp(1.4rem,2.2vw,1.85rem); margin:0; }
 .pf-tier-head p { margin:0; max-width:52ch; font-size:.9rem; line-height:1.5; color:var(--muted); }
-.pf-offer-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.pf-offer-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
 .pf-offer { position:relative; display:flex; flex-direction:column; padding:1.4rem; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:var(--radius); background:var(--bg-raised); }
 .pf-offer h3 { font:700 1.3rem/1.22 var(--serif); margin:0 0 .5rem; font-size-adjust:.44; }
 .pf-offer h3 a,.pf-row h3 a { color:var(--ink); text-decoration:none; }

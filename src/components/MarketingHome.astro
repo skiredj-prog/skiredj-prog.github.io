@@ -1,12 +1,12 @@
 ---
 import '../styles/marketing-home.css';
+import OfferCards from './OfferCards.astro';
 import { url, type Locale } from '../data/site';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const fr = locale === 'fr';
 const path = (p: string) => url((fr ? '/' : '/en/') + p + '/');
-const contact = path('contact') + '?sujet=diagnostic';
 const pathway = url(fr ? '/parcours-ia/' : '/en/ai-readiness/');
 // No longer deep-link straight into questions; users must see the explanation first.
 const pathwayStart = pathway;
@@ -22,7 +22,7 @@ const t = fr ? {
   primary: 'Commencer mon rapport gratuit',
   secondary: 'Voir un cas concret',
   heroNote: 'Rapport IA personnalisé gratuit · sans inscription · résultat immédiat',
-  scope: 'Ce que nous proposons : Leap Readiness, une semaine sur une décision critique, avec nos méthodes et notre logiciel open source. Ce que nous ne délivrons pas : ni certification, ni avis juridique, ni garantie de production.',
+  scope: 'Une décision à préparer ou un contrôle humain à tester ?',
   tension: 'L’EXEMPLE QUI CHANGE TOUT',
   tensionTitle: 'Et si votre IA payait deux fois ?',
   tensionBody: 'Un agent déclenche un paiement. La confirmation disparaît. L’IA pense devoir recommencer. Mais le premier paiement a peut-être déjà eu lieu. Comment éviter une deuxième opération à l’aveugle ?',
@@ -35,10 +35,9 @@ const t = fr ? {
   fictional: 'Scénario illustratif · pas de transaction réelle',
   caseLink: 'Explorer les cas réels et simulés',
   bankLink: 'Voir le scénario bancaire · français',
-  promise: 'DES SOLUTIONS, PAS UN LABYRINTHE',
-  solutions: 'Une offre, ses méthodes, son logiciel.',
-  solutionsSub: 'Tout commence par une semaine sur une décision critique. Les méthodes et le logiciel sont les instruments de cette semaine et de la suite.',
-  choose: 'Découvrir',
+  promise: 'NOS PRESTATIONS',
+  solutions: 'Que voulez-vous vérifier ?',
+  solutionsSub: 'Choisissez la mission qui répond à votre question. Vous pouvez commencer directement par l’une ou l’autre.',
   stepsEyebrow: 'UN PARCOURS SIMPLE',
   stepsTitle: 'Avant. Pendant. Après.',
   before: 'Anticiper les angles morts.',
@@ -60,8 +59,8 @@ const t = fr ? {
   closeTitle: 'Vous savez ce que votre IA peut faire. Découvrez par où commencer.',
   closeSub: 'Dix questions pour situer votre point de départ sur un parcours de maturité, repérer la prochaine vérification utile et décider si un accompagnement est nécessaire.',
   closePrimary: 'Commencer mon rapport gratuit',
-  closeSecondary: 'Cadrer Leap Readiness par e-mail',
-  smallPrint: 'Leap Readiness · 5 000 EUR · logiciels et prototypes à maturité distincte',
+  closeSecondary: 'Comparer les prestations',
+  smallPrint: 'Seule l’auto-évaluation est gratuite. Les missions ne délivrent ni certification, ni avis juridique, ni garantie de production.',
 } : {
   eyebrow: 'TENIR LABS · AI AGENTS UNDER CONTROL',
   headlineStart: 'AI takes action.',
@@ -71,7 +70,7 @@ const t = fr ? {
   primary: 'Start my free report',
   secondary: 'See one concrete case',
   heroNote: 'Free personalized AI report · no sign-up · instant result',
-  scope: 'What we offer: Leap Readiness, one week on one critical decision, with our methods and our open-source software. What we do not provide: certification, legal advice or a production guarantee.',
+  scope: 'Deciding what to delegate or checking who can stop an action?',
   tension: 'THE EXAMPLE THAT CHANGES EVERYTHING',
   tensionTitle: 'What if your AI paid twice?',
   tensionBody: 'An agent initiates a payment. The confirmation disappears. The AI thinks it should try again. But the first payment might already have gone through. How do you avoid a second payment in the dark?',
@@ -84,10 +83,9 @@ const t = fr ? {
   fictional: 'Illustrative scenario · no live transaction',
   caseLink: 'Explore real and simulated cases',
   bankLink: 'View the banking scenario · French',
-  promise: 'SOLUTIONS, NOT A MAZE',
-  solutions: 'One offer, its methods, its software.',
-  solutionsSub: 'Everything starts with one week on one consequential decision. The methods and the software are the instruments of that week and of what follows.',
-  choose: 'Explore',
+  promise: 'OUR SERVICES',
+  solutions: 'What do you need to verify?',
+  solutionsSub: 'Choose the service that answers your question. You can start with either one.',
   stepsEyebrow: 'ONE CLEAR JOURNEY',
   stepsTitle: 'Before. During. After.',
   before: 'Reveal the blind spots.',
@@ -109,18 +107,9 @@ const t = fr ? {
   closeTitle: 'You know what AI can do. Find out where to begin.',
   closeSub: 'Ten questions to place your starting point on a maturity journey, identify the next useful check and decide whether outside help is needed.',
   closePrimary: 'Start my free report',
-  closeSecondary: 'Scope Leap Readiness by email',
-  smallPrint: 'Leap Readiness · EUR 5,000 · software and prototypes at different maturity levels',
+  closeSecondary: 'Compare services',
+  smallPrint: 'The self-assessment is free. Paid services exclude certification, legal advice and production guarantees.',
 };
-const cards = fr ? [
- {tag:'L’OFFRE · 5 000 EUR · UNE SEMAINE', name:'Leap Readiness', headline:'Savoir où vous en êtes, sur pièces, avant de laisser un agent agir davantage.', desc:'Sur un périmètre : la carte des écarts entre ce que la direction attend et ce que le système fait, le palier de maturité démontré et le plan pour atteindre le suivant.', href:path('offre'),action:'Voir l’offre',mark:'01'},
- {tag:'LA MÉTHODE · REG', name:'REG Prevent · Prepare',headline:'Lire l’écart dans les deux sens.',desc:'Des exigences vers les contrôles, des systèmes vers les preuves disponibles. Ce sont les deux méthodes que l’offre applique à votre périmètre.',href:path('produits-et-services'),action:'Explorer les méthodes',mark:'02'},
- {tag:'LE LOGICIEL · BÊTA OPEN SOURCE',name:'TENIR-Gov',headline:'Placer un contrôle entre l’intention et l’effet.',desc:'Une couche de gouvernance de l’exécution, avec décisions bornées, HOLD et traçabilité. L’un des moyens possibles du plan, jamais un prérequis.',href:path('portfolio/gov'),action:'Découvrir le logiciel',mark:'03'},
-] : [
- {tag:'THE OFFER · EUR 5,000 · ONE WEEK',name:'Leap Readiness',headline:'Know where you stand, on evidence, before you let an agent do more.',desc:'On one scope: the map of gaps between what leadership expects and what the system does, the demonstrated maturity tier and the plan to reach the next one.',href:path('offer'),action:'See the offer',mark:'01'},
- {tag:'THE METHOD · REG',name:'REG Prevent · Prepare',headline:'Read the gap both ways.',desc:'From requirements to controls, from systems to available evidence. These are the two methods the offer applies to your scope.',href:path('products-and-services'),action:'Explore the methods',mark:'02'},
- {tag:'THE SOFTWARE · OPEN-SOURCE BETA',name:'TENIR-Gov',headline:'Put a control between intention and effect.',desc:'Execution governance with bounded verdicts, HOLD and traceability. One of the possible means in the plan, never a prerequisite.',href:path('portfolio/gov'),action:'Explore the software',mark:'03'},
-];
 ---
 <div class="market-root">
   <section class="ml-hero" aria-labelledby="market-heading">
@@ -135,7 +124,7 @@ const cards = fr ? [
       <p><a class="ml-story-link" href={url(fr ? '/demarrer/' : '/en/get-started/')}>{fr ? 'Démarrer avec TENIR-Gov' : 'Get started with TENIR-Gov'} →</a></p>
       <p class="ml-hero-foot">{t.heroNote}</p>
       <p class="ml-hero-body">{t.summary}</p>
-      <p class="ml-hero-scope">{t.scope}</p>
+      <p class="ml-hero-scope">{t.scope} <a href="#demarche">{t.closeSecondary} →</a></p>
     </div>
   </section>
 
@@ -164,12 +153,11 @@ const cards = fr ? [
   <section class="ml-offerings ml-section" aria-labelledby="ml-offerings-title" id="demarche">
     <div class="ml-wrap">
       <div class="ml-section-top"><span class="ml-kicker">{t.promise}</span><h2 id="ml-offerings-title">{t.solutions}</h2><p>{t.solutionsSub}</p></div>
-      <div class="ml-cards">
-        {cards.map(card => <a class="ml-card" href={card.href}>
-          <div class="ml-card-top"><span class="ml-card-number">{card.mark}</span><span class="ml-card-type">{card.tag}</span></div>
-          <h3>{card.headline}</h3><span class="ml-card-name">{card.name}</span><p>{card.desc}</p><span class="ml-card-action">{card.action} <span aria-hidden="true">↗</span></span>
-        </a>)}
-      </div>
+      <OfferCards locale={locale} />
+      <p class="ml-assessment-link">
+        {fr ? 'Vous hésitez ? ' : 'Unsure where to start? '}
+        <a href={pathway + '?start=1'}>{fr ? 'Faites l’auto-évaluation gratuite en cinq minutes' : 'Take the free five-minute self-assessment'} →</a>
+      </p>
       <div class="ml-short-journey home-lifecycle">
         <span class="ml-kicker">{t.stepsEyebrow}</span><h3>{t.stepsTitle}</h3>
         <div class="lifecycle-flow">
@@ -177,6 +165,12 @@ const cards = fr ? [
           <p><span>02</span>{t.during}</p>
           <p><span>03</span>{t.after}</p>
         </div>
+        <p class="ml-instruments">
+          {fr ? 'Méthodes et logiciel' : 'Methods and software'}
+          <a href={path('portfolio/prevent')}>REG Prevent</a>
+          <a href={path('portfolio/prepare')}>REG Prepare</a>
+          <a href={path('portfolio/gov')}>TENIR-Gov</a>
+        </p>
       </div>
     </div>
   </section>
@@ -232,7 +226,7 @@ const cards = fr ? [
 
   <section class="ml-closing" aria-labelledby="ml-closing-title">
     <div class="ml-wrap"><span class="ml-kicker">TENIR LABS</span><h2 id="ml-closing-title">{t.closeTitle}</h2><p>{t.closeSub}</p>
-      <div class="ml-actions"><a class="ml-btn ml-btn-primary" href={pathwayStart}>{t.closePrimary} ↗</a><a class="ml-btn ml-btn-outline" href="mailto:skiredj@gmail.com">{t.closeSecondary} →</a></div>
+      <div class="ml-actions"><a class="ml-btn ml-btn-primary" href={pathwayStart}>{t.closePrimary} ↗</a><a class="ml-btn ml-btn-outline" href="#demarche">{t.closeSecondary} →</a></div>
       <p class="ml-hero-foot">{t.smallPrint}</p>
     </div>
   </section>

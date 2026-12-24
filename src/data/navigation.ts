@@ -5,6 +5,7 @@
 // commercial one (Produits) and the transparency, architecture and research one (Crédibilité).
 // "Approche & Méthode" keeps its page and now sits under Produits, with how we work.
 import type { Locale, NavItem } from "./site";
+import { offersFor } from "./offers";
 
 export type Section = "comprendre" | "produits" | "demos" | "credibilite";
 
@@ -60,8 +61,10 @@ export const primaryNav: Record<Locale, PrimaryItem[]> = {
       overview: "Tous les produits",
       groups: [
         {
-          label: "Disponible aujourd’hui", links: [
-            { slug: "offre", href: "/offre/", label: "Leap Readiness · l’offre", hint: "Une semaine, 5 000 EUR : votre palier démontré et le plan." },
+          label: "Prestations", links: offersFor("fr"),
+        },
+        {
+          label: "Logiciels publiés", links: [
             { slug: "portfolio/gov", href: "/portfolio/gov/", label: "TENIR-Gov", hint: "Avant qu’un agent agisse, examiner ce qui l’y autorise." },
             { slug: "portfolio/conformance", href: "/portfolio/conformance/", label: "REG Conformance", hint: "Des tests reproductibles sur un profil borné." },
           ],
@@ -166,8 +169,10 @@ export const primaryNav: Record<Locale, PrimaryItem[]> = {
       overview: "All products",
       groups: [
         {
-          label: "Available today", links: [
-            { slug: "offer", href: "/en/offer/", label: "Leap Readiness · the offer", hint: "One week, EUR 5,000: your demonstrated tier and the plan." },
+          label: "Services", links: offersFor("en"),
+        },
+        {
+          label: "Published software", links: [
             { slug: "portfolio/gov", href: "/en/portfolio/gov/", label: "TENIR-Gov", hint: "Before an agent acts, examine what authorizes it." },
             { slug: "portfolio/conformance", href: "/en/portfolio/conformance/", label: "REG Conformance", hint: "Reproducible tests on a bounded profile." },
           ],
@@ -267,7 +272,7 @@ const sectionBySlug: Record<string, Section> = {
   applications: "comprendre",
   souverainete: "comprendre", sovereignty: "comprendre",
   // Produits: offers, services and how an engagement runs.
-  offre: "produits", offer: "produits",
+  offre: "produits", offer: "produits", "audit-flash": "produits",
   "produits-et-services": "produits", "products-and-services": "produits",
   "processus-et-roles": "produits",
   "parcours/activite": "produits", "start/business": "produits",
@@ -322,6 +327,30 @@ export function bandFor(locale: Locale, slug: string, contactHref: string): Band
   // contactHref is already resolved against the base path by the caller.
   const ask = { label: fr ? "Poser une question" : "Ask a question", href: contactHref, external: true, resolved: true };
   const kicker = fr ? "Prochaine étape" : "Next step";
+  const offers = offersFor(locale);
+  const selected = offers.find(item => item.slug === slug);
+  if (selected) {
+    const other = offers.find(item => item !== selected)!;
+    return {
+      kicker: selected.label,
+      title: fr ? "Quel flux souhaitez-vous examiner ?" : "Which workflow do you want to examine?",
+      text: fr
+        ? "Décrivez l’action et le risque en quelques mots, sans données sensibles. Vous pourrez relire votre message avant l’envoi."
+        : "Briefly describe the action and the risk. Leave out sensitive details. You can review the email before sending it.",
+      primary: { label: selected.enquiry, href: selected.contact },
+      secondary: { label: other.action, href: other.href },
+    };
+  }
+  if (slug === "produits-et-services" || slug === "products-and-services") {
+    const [leap, flash] = offers;
+    return {
+      kicker,
+      title: fr ? "Quelle décision préparez-vous ?" : "What decision are you preparing for?",
+      text: fr ? "Évaluez la maturité de votre flux ou testez la capacité de votre équipe à l’interrompre." : "Assess the maturity of one workflow or test your team’s ability to stop it.",
+      primary: { label: leap.action, href: leap.href },
+      secondary: { label: flash.action, href: flash.href },
+    };
+  }
   if (slug === "contact") {
     return {
       kicker,
@@ -405,7 +434,7 @@ export const footerGroups: Record<Locale, FooterGroup[]> = {
     {
       id: "produits", label: "Produits", links: [
         { slug: "portfolio/products", href: "/portfolio/products/", label: "Tous les produits" },
-        { slug: "offre", href: "/offre/", label: "Leap Readiness · l’offre" },
+        ...offersFor("fr"),
         { slug: "portfolio/gov", href: "/portfolio/gov/", label: "TENIR-Gov" },
         { slug: "portfolio/conformance", href: "/portfolio/conformance/", label: "REG Conformance" },
         { slug: "portfolio/prevent", href: "/portfolio/prevent/", label: "REG Prevent" },
@@ -474,7 +503,7 @@ export const footerGroups: Record<Locale, FooterGroup[]> = {
     {
       id: "produits", label: "Products", links: [
         { slug: "portfolio/products", href: "/en/portfolio/products/", label: "All products" },
-        { slug: "offer", href: "/en/offer/", label: "Leap Readiness · the offer" },
+        ...offersFor("en"),
         { slug: "portfolio/gov", href: "/en/portfolio/gov/", label: "TENIR-Gov" },
         { slug: "portfolio/conformance", href: "/en/portfolio/conformance/", label: "REG Conformance" },
         { slug: "portfolio/prevent", href: "/en/portfolio/prevent/", label: "REG Prevent" },

@@ -198,6 +198,8 @@
 
 /* Footer */
 .mag-foot { border-top: 1px solid var(--rule); background: var(--sky); }
+.mag-resources { display: grid; justify-items: start; gap: .45rem; padding-block: 1rem; margin-block: .6rem; border-block: 1px solid var(--rule); }
+.mag-resources a { display: flex; align-items: center; min-height: 44px; padding-block: .25rem; }
 .mag-foot-inner { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; font-size: 0.875rem; color: var(--muted); display: grid; gap: 0.5rem; }
 
 @media print { .mag-bar, .mag-actions, .mag-foot { display: none; } .mag-hero { background: #fff; color: var(--navy); } .mag-hero .mag-kicker, .mag-hero .mag-sub { color: var(--copper-d); } .mag-hero .mag-tagline { color: var(--muted); } }

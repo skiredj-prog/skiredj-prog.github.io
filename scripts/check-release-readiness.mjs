@@ -8,6 +8,7 @@ const routes = [
   ['/', 'fr'], ['/en/', 'en'],
   ['/contact/', 'fr'], ['/en/contact/', 'en'],
   ['/offre/', 'fr'], ['/en/offer/', 'en'],
+  ['/audit-flash/', 'fr'], ['/en/audit-flash/', 'en'],
   ['/statut/', 'fr'], ['/en/status/', 'en'],
   ['/preuves/', 'fr'], ['/en/evidence/', 'en'],
 ];

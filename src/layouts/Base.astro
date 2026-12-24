@@ -11,6 +11,8 @@ import '../styles/shell.css';
 import '../styles/hold.css';
 import '../styles/evidence.css';
 import MarketingHome from '../components/MarketingHome.astro';
+import { offersFor } from '../data/offers';
+import OfferTerms from '../components/OfferTerms.astro';
 import ContactBrief from '../components/ContactBrief.astro';
 import ProjectStatusSnapshot from '../components/ProjectStatusSnapshot.astro';
 import SiteHeader from '../components/SiteHeader.astro';
@@ -33,7 +35,9 @@ const here=slug==='404'?'/':fr?(slug?`/${slug}/`:'/'):`/en/${slug?`${slug}/`:''}
 const canonical=new URL(url(here),Astro.site);
 const path=(f:string,e:string=f)=>url(fr?`/${f}/`:`/en/${e}/`);
 const selectedJourney=journeys[locale].find(j=>slug===(fr?`parcours/${j.slug}`:`start/${j.slug}`));
-const readerContact=home?path('parcours-ia','ai-readiness'):isPortfolio?portfolioContactHref(locale,slug.split('/')[1]):path('contact')+(selectedJourney?`?situation=${selectedJourney.id}`:'');
+const offers = offersFor(locale);
+const offer = offers.find(item => item.slug === slug);
+const readerContact=offer?url(offer.contact):home?path('parcours-ia','ai-readiness'):isPortfolio?portfolioContactHref(locale,slug.split('/')[1]):path('contact')+(selectedJourney?`?situation=${selectedJourney.id}`:'');
 const pageKinds: Record<string, string> = {
   'credibilite': fr?'Parcours Crédibilité':'Credibility Journey', 'credibility': fr?'Parcours Crédibilité':'Credibility Journey',
   'offre/exemple': fr?'Exemple simulé':'Simulated example', 'offer/example':'Simulated example',
@@ -74,17 +78,23 @@ const mainDescription=home?(fr?'Confiez des tâches à l’IA, pas les clés de 
     {home ? <main id="content" class="home-main" tabindex="-1"><MarketingHome locale={locale}/><details class="reading-note"><summary>{fr?'Statut, sources et limites de cette présentation':'Status, sources and limits of this presentation'}</summary><div class="prose"><p class="sources">{t.sources} : {sources}</p><slot /></div></details></main>
     : <main id="content" class="page-main" tabindex="-1">
         {!isPathway&&<header class:list={['page-hero',heroWidth]}>
-          <div class="page-hero-inner">
+          <div class:list={['page-hero-inner', offer && 'service-hero']}>
             <nav class="breadcrumb" aria-label={fr?'Fil d’Ariane':'Breadcrumb'}><a href={url(fr?'/':'/en/')}>{fr?'Accueil':'Home'}</a><span aria-hidden="true">/</span>{crumb&&<><a href={url(crumb.href)}>{crumb.label}</a><span aria-hidden="true">/</span></>}<span aria-current="page">{title}</span></nav>
             <p class="kicker">{pageKinds[slug]&&<span>{pageKinds[slug]} · </span>}{kicker}</p>
             <h1>{title}</h1>
-            {!isPortfolio&&<><p class="lede">{lede}</p>{slug!=='contact'&&<details class="source-disclosure"><summary>{fr?'Sources et contexte de lecture':'Sources and reading context'}</summary><p class="sources">{sources}</p><p>{t.status} <a href={path('statut','status')}>{fr?'Lire le statut détaillé':'Read the detailed status'} →</a></p></details>}</>}
+            {!isPortfolio&&<><p class="lede">{lede}</p>
+              {offer && <OfferTerms locale={locale} offer={offer} />}
+              {slug!=='contact'&&<details class="source-disclosure"><summary>{fr?'Sources et contexte de lecture':'Sources and reading context'}</summary><p class="sources">{sources}</p><p>{t.status} <a href={path('statut','status')}>{fr?'Lire le statut détaillé':'Read the detailed status'} →</a></p></details>}</>}
           </div>
         </header>}
         <div class:list={['doc',slug==='contact'&&'contact-page',isBusiness&&'business-page',isPortfolio&&'portfolio-page',isPathway&&'pathway-doc']}>
           <article>
             {slug==='contact'&&<ContactBrief locale={locale}/>}
-            {(slug==='produits-et-services'||slug==='products-and-services')&&<div class="offer-summary"><div><span class="role">{fr?'Le point de départ':'The starting point'}</span><strong>{fr?'Leap Readiness : une semaine, un périmètre, votre palier démontré.':'Leap Readiness: one week, one scope, your demonstrated tier.'}</strong><p>{fr?'5 000 EUR · cadrage de 30 min · aucun accès en production':'EUR 5,000 · 30-min scoping · no production access'}</p></div><a class="btn btn-primary" href={path('offre','offer')}>{fr?'Voir l’offre':'See the offer'} →</a></div>}
+            {(slug==='produits-et-services'||slug==='products-and-services')&&
+              <div class="offer-summary">
+                <strong>{fr?'Deux points de départ':'Two ways to start'}</strong>
+                {offers.map(item => <a class="btn" href={url(item.href)}>{item.label} · {item.duration} →</a>)}
+              </div>}
             {slug!=='contact'&&!isPathway&&<details class="mobile-toc" data-mobile-toc hidden><summary>{t.toc}</summary><ol></ol></details>}
             {isBusiness||isPortfolio||isPathway?<slot />:slug==='contact'?<details class="contact-references"><summary>{fr?'Références de l’auteur et citations':'Author references and citations'}</summary><div class="prose"><slot /></div></details>:<div class="prose">{hasStatusSnapshot&&<ProjectStatusSnapshot locale={locale}/>}<slot /></div>}
           </article>
