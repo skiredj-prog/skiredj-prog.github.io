@@ -60,7 +60,7 @@ fr: {
     maturity:'Périmètre et forfait convenus avant les essais.',
     limits:'Aucune opération en production, certification ou garantie de résultat.',
     next:'Décrire le flux et les accès de test disponibles.',
-    nextHref:'/contact/?sujet=audit-flash',nextLabel:'Demander un devis',related:['diagnostic'],
+    nextHref:'/contact/',nextLabel:'Demander un devis',related:['diagnostic'],
     sources:[{label:'Audit Flash',href:'/audit-flash/'}]
   },
   prevent: {
@@ -308,7 +308,7 @@ en: {
     maturity:'Scope and fixed quote agreed before testing.',
     limits:'No live actions, certification or production guarantee.',
     next:'Describe the workflow and available test access.',
-    nextHref:'/en/contact/?sujet=audit-flash',nextLabel:'Request a quote',related:['diagnostic'],
+    nextHref:'/en/contact/',nextLabel:'Request a quote',related:['diagnostic'],
     sources:[{label:'Audit Flash',href:'/en/audit-flash/'}]
   },
   prevent:{

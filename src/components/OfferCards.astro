@@ -28,26 +28,19 @@ const { locale } = Astro.props;
     gap: 1.25rem;
   }
   .service-card {
-    --service-color: #1b6854;
+    --service-color: var(--accent);
     display: flex;
     flex-direction: column;
     padding: clamp(1.15rem, 3vw, 2rem);
-    border: 1px solid #c6d6d9;
+    border: 1px solid var(--line);
     border-top: 4px solid var(--service-color);
     border-radius: 9px;
     color: var(--ink);
-    background: white;
+    background: var(--bg-raised);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-  .service-card[data-service="audit-flash"] { --service-color: #8a500d; }
-  :global(:root[data-theme="dark"]) .service-card {
-    --service-color: #71d8b9;
-    background: #16252f;
-    border-color: #314956;
-    border-top-color: var(--service-color);
-  }
-  :global(:root[data-theme="dark"]) .service-card[data-service="audit-flash"] { --service-color: #efbd73; }
+  .service-card[data-service="audit-flash"] { --service-color: var(--hold); }
   .service-card:is(:hover, :focus-visible) {
     outline: 2px solid var(--service-color);
     outline-offset: 3px;

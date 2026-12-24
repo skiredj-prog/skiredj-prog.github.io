@@ -84,6 +84,14 @@ try {
         if(path===flash)assert(email.searchParams.get('body').includes(fr?'isolé':'isolated'));
         await draft.fill(example+' + edit');
         assert.equal((await mail()).searchParams.get('body'),example+' + edit');
+        const longDraft='Long texte privé / private text. '.repeat(200);
+        await draft.fill(longDraft);
+        assert.equal(await draft.inputValue(),longDraft,'long draft must stay intact');
+        assert(!(await mail()).searchParams.has('body'),'long draft uses a subject-only email link');
+        assert(await page.locator('[data-brief-long]').isVisible());
+        await draft.fill(example+' + edit');
+        assert.equal((await mail()).searchParams.get('body'),example+' + edit');
+        assert(await page.locator('[data-brief-long]').isHidden());
         assert(await fits(page),locale+'/'+width+': contact page overflow');
         assert.equal(page.url(),origin+target);
         if (width === 390 || width === 1280) {

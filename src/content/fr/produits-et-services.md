@@ -86,7 +86,7 @@ Chaque étape produit une pièce que vous pouvez relire et une décision à pren
 | Étape | Ce qui se passe | Ce que vous obtenez |
 | --- | --- | --- |
 | **1. Découverte** | Un premier échange, ou le [rapport gratuit](/parcours-ia/?start=1) en dix questions, pour choisir une situation précise. | Une question cadrée et un point de départ indicatif, pas une certification. |
-| **2a. [Leap Readiness](/offre/)** | Une semaine sur un périmètre : ce que la direction attend, face à ce que le système fait réellement. | La carte des écarts, le palier de maturité démontré et le plan pour atteindre le suivant. |
+| **2a. [Leap Readiness](/offre/)** | Une semaine sur un périmètre : ce que la direction attend, face à ce que le système fait réellement. | La carte des écarts, le palier de maturité démontré et un plan pour le suivant, ou un plan de maintien au palier 5. |
 | **2b. [Audit Flash](/audit-flash/)** | Deux semaines pour observer puis tester la validation humaine, l’arrêt et la reprise hors production. | Les scénarios, les preuves, les écarts et les corrections prioritaires. |
 | **3. Prevent / Prepare** | Deux méthodes : des exigences vers des contrôles candidats, des systèmes vers des pièces vérifiables. | La matrice des écarts et les vérifications à mener. |
 | **4. Pilote d'observation** | Étudié seulement si une intégration est justifiée et autorisée ; il ne bloque aucune opération. | Des décisions et des traces à examiner dans un périmètre déclaré. |

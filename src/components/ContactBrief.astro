@@ -47,6 +47,7 @@ const topics=portfolioTopics(locale);
     <p class="section-note">{fr?'Le site ne reçoit pas vos réponses. Votre texte reste dans cet onglet si vous changez de langue. Vous décidez de l’envoi depuis votre messagerie.':'The site does not receive your answers. Your text stays in this tab when you change language. You decide when to send it from your email app.'}</p>
     <p data-brief-feedback role="status" hidden>{fr?'Votre brouillon est prêt. Relisez-le ci-dessous avant de l’ouvrir dans votre messagerie.':'Your draft is ready. Review it below before opening it in your email app.'}</p>
     <div data-brief-fallback hidden><label for="brief-copy">{fr?'Votre brouillon':'Your draft'}</label><textarea id="brief-copy" rows="8"></textarea><a class="btn btn-primary" data-brief-mailto href="mailto:skiredj@gmail.com">{fr?'Ouvrir dans ma messagerie':'Open in my email app'} ↗</a><p class="section-note">{fr?'Pas de messagerie configurée ? Copiez le brouillon et écrivez à skiredj@gmail.com.':'No email app configured? Copy the draft and write to skiredj@gmail.com.'}</p></div>
+    <p class="section-note" data-brief-long hidden role="status">{fr?'Votre brouillon est long. Copiez-le ci-dessus, puis collez-le dans le message ouvert.':'Your draft is long. Copy it above, then paste it into the email you open.'}</p>
     <noscript><p>{fr?'Écrivez directement à':'Write directly to'} <a href="mailto:skiredj@gmail.com">skiredj@gmail.com</a>.</p></noscript>
   </form>
 </section>
@@ -72,6 +73,7 @@ const topics=portfolioTopics(locale);
     const mail = form.querySelector<HTMLAnchorElement>('[data-brief-mailto]')!;
     const feedback = form.querySelector<HTMLElement>('[data-brief-feedback]')!;
     const fallback = form.querySelector<HTMLElement>('[data-brief-fallback]')!;
+    const longNote = form.querySelector<HTMLElement>('[data-brief-long]')!;
     const transferKey = 'tenir-contact-language-transfer';
     const currentTopic = () => topicId ? topics[topicId] : null;
     const selected = (field: HTMLSelectElement) => field.selectedOptions[0]?.textContent || '';
@@ -92,12 +94,18 @@ const topics=portfolioTopics(locale);
     }
     function invalidateDraft() {
       fallback.hidden = feedback.hidden = true;
+      longNote.hidden = true;
       draft.value = '';
       mail.href = 'mailto:skiredj@gmail.com';
     }
     function updateMail() {
       const subject = currentTopic()?.subject || (fr ? 'Une question sur TENIR' : 'A question about TENIR');
-      mail.href = 'mailto:skiredj@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft.value);
+      const destination = 'mailto:skiredj@gmail.com?subject=' + encodeURIComponent(subject);
+      const withBody = destination + '&body=' + encodeURIComponent(draft.value);
+      // Mail apps impose different URL limits. Keep long drafts intact for copy/paste.
+      const needsPaste = withBody.length > 1800;
+      mail.href = needsPaste ? destination : withBody;
+      longNote.hidden = !needsPaste;
     }
     function showDraft(value: string) {
       draft.value = value;

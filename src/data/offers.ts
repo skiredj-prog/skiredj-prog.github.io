@@ -33,12 +33,12 @@ export function offersFor(locale: Locale) {
     href: prefix + 'audit-flash/',
     question: fr ? 'Qui peut arrêter une action et autoriser sa reprise ?' : 'Who can stop an action and authorize a restart?',
     description: fr
-      ? 'Nous testons la validation humaine, l’arrêt et la reprise hors production. Vous recevez les résultats, les preuves disponibles et les corrections prioritaires.'
-      : 'We test human approval, interruption and restart outside production. You receive the results, supporting evidence and a prioritized list of fixes.',
+      ? 'Nous testons la validation humaine, l’arrêt et la reprise dans un environnement isolé et autorisé, hors production. Vous recevez les résultats, les preuves disponibles et les corrections prioritaires.'
+      : 'We test human approval, interruption and restart in an authorized, isolated environment outside production. You receive the results, supporting evidence and a prioritized list of fixes.',
     duration: fr ? '2 semaines' : '2 weeks',
     price: fr ? '3 000 à 12 000 €' : '€3,000 to €12,000',
     priceNote: fr ? 'Fourchette indicative · Forfait sur devis en EUR ou MAD' : 'Indicative range · Fixed quote in EUR or MAD',
-    hint: fr ? 'Tester l’arrêt et la reprise hors production en deux semaines.' : 'Test human control and restart outside production in two weeks.',
+    hint: fr ? 'Deux semaines d’essais dans un environnement isolé et autorisé, hors production.' : 'Two weeks of testing in an authorized, isolated environment outside production.',
     action: fr ? 'Voir l’Audit Flash' : 'Explore Audit Flash',
     topic: 'audit-flash',
     enquiry: fr ? 'Demander un devis' : 'Request a quote',

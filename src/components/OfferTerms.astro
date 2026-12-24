@@ -20,22 +20,21 @@ const fr = locale === 'fr';
 <style>
   .service-terms {
     padding: clamp(1.15rem, 2.4vw, 1.65rem);
-    background: #192c39;
-    border: 1px solid #334a58;
-    border-top: 3px solid #66d4b5;
+    background: var(--bg-raised);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
     border-radius: 8px;
     margin-top: 1.4rem;
     max-width: 38rem;
   }
-  .service-terms[data-offer="audit-flash"] { border-top-color: #efbd73; }
+  .service-terms[data-offer="audit-flash"] { border-top-color: var(--hold); }
   .service-rate { display: flex; gap: .4rem 1rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
-  .service-rate strong { color: #fff; font-size: 1.45rem; line-height: 1.2; }
-  .service-rate span { font: 600 .88rem var(--mono); color: #dae7ef; }
-  .service-terms p, .service-terms small { color: #c2d4df; line-height: 1.45; }
+  .service-rate strong { color: var(--ink); font-size: 1.45rem; line-height: 1.2; }
+  .service-rate span { font: 600 .88rem var(--mono); color: var(--ink-soft); }
+  .service-terms p, .service-terms small { color: var(--ink-soft); line-height: 1.45; }
   .service-terms p { margin: .6rem 0 1rem; font-size: .95rem; }
   .service-terms small { display: block; margin-top: .95rem; font-size: .88rem; }
-  .service-terms .btn { background: #66d4b5; color: #0c1a22; border-color: transparent; width: 100%; }
-  .service-terms .btn:hover { background: #8ce6ce; }
+  .service-terms .btn { width: 100%; }
   @media (min-width: 900px) {
     :global(.page-hero-inner.service-hero) {
       display: grid;

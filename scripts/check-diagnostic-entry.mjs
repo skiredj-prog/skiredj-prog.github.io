@@ -24,12 +24,15 @@ for(const c of cases){
 
   const prefix = c.locale === 'fr' ? '/' : '/en/';
   const flash = text(readFileSync('dist' + c.flash + 'index.html', 'utf8'));
-  const comparison = home.slice(home.indexOf('id="ml-offerings-title"'),home.indexOf('class="ml-short-journey'));
-  const cards = comparison.match(/<a class="service-card"[^>]+>/g) || [];
+  const comparisonStart = home.indexOf('id="ml-offerings-title"');
+  const comparisonEnd = home.indexOf('class="ml-short-journey');
+  assert(comparisonStart >= 0 && comparisonEnd > comparisonStart, c.locale + ': missing comparison section boundaries');
+  const comparison = home.slice(comparisonStart, comparisonEnd);
+  const cards = comparison.match(/<a class="service-card"[^>]+>[\s\S]*?<\/a>/g) || [];
   assert.equal(cards.length, 2, c.locale + ': expected two service cards after the example');
   for (const [index, route, amount, duration] of [[0,c.route,c.price,c.week], [1,c.flash,c.range,c.duration]]) {
     assert(cards[index].includes('href="'+route+'"'), c.locale + ': service card opens ' + route);
-    assert(comparison.includes(amount) && comparison.includes(duration), c.locale + ': price and duration missing for ' + route);
+    assert(cards[index].includes(amount) && cards[index].includes(duration), c.locale + ': price and duration missing for ' + route);
     for (const tag of ['header','footer']) {
       const area = home.slice(home.indexOf('<'+tag), home.indexOf('</'+tag+'>'));
       assert(area.includes('href="'+route+'"'), tag + ' must link to ' + route);

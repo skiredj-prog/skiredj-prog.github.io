@@ -86,7 +86,7 @@ Each step produces a record you can read and a decision to take. None commits yo
 | Step | What happens | What you receive |
 | --- | --- | --- |
 | **1. Discovery** | A first conversation, or the ten-question [free report](/en/ai-readiness/?start=1), to choose one precise situation. | A framed question and an indicative starting point, not a certification. |
-| **2a. [Leap Readiness](/en/offer/)** | One week on one scope: what leadership expects, against what the system actually does. | The gap map, the demonstrated maturity tier and the plan to reach the next one. |
+| **2a. [Leap Readiness](/en/offer/)** | One week on one scope: what leadership expects, against what the system actually does. | The gap map, the demonstrated maturity tier and a plan for the next tier, or a maintenance plan at tier 5. |
 | **2b. [Audit Flash](/en/audit-flash/)** | Two weeks to observe and test human authorization, interruption and restart outside production. | Test scenarios, evidence, gaps and prioritized fixes. |
 | **3. Prevent / Prepare** | Two methods: from requirements to candidate controls, from systems to verifiable evidence. | The gap matrix and the checks still to run. |
 | **4. Observation pilot** | Considered only if an integration is justified and authorised; it blocks no operation. | Decisions and records to review within a declared scope. |
