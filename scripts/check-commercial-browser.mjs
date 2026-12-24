@@ -239,7 +239,8 @@ try {
     const errors=[];
     page.on('pageerror',err=>errors.push(err.message));
     await page.goto('http://127.0.0.1:4173'+route,{waitUntil:'networkidle'});
-    assert(await page.locator('.cr-hero h1').isVisible(),locale+': credibility route hero not rendered');
+    assert(await page.locator('.cr-hero h2').isVisible(),locale+': credibility route hero not rendered');
+    assert.equal(await page.locator('h1').count(),1,locale+': credibility route must have a single h1');
     assert(await page.locator('.cr-panel').count()===4,locale+': expected 5.7.7 release, REG measurement, external 5.7.0 rerun and HOLD E1-A6 panels');
     assert(await page.locator('.cr-panel--hold').count()===1,locale+': HOLD E1-A6 panel missing');
     assert((await page.locator('.cr-panel--hold').innerText()).includes('f3bb683'),locale+': HOLD panel must name its own artifact commit, distinct from the Raft suite');

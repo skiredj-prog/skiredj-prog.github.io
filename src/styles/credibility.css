@@ -1,7 +1,7 @@
 .cr-root{background:#ffffff;color:#19252e;font-family:var(--sans);font-size:1rem;line-height:1.6;width:100%;overflow:hidden}
 .cr-root *{box-sizing:border-box}.cr-wrap{width:min(1120px,calc(100% - 2.7rem));margin:auto}.cr-hero,.cr-next{background:#0d171e;color:white;padding:clamp(4rem,8vw,6.5rem) 0}
 .cr-eyebrow{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.07em;color:#e0a44b;display:block;margin:0 0 1rem}
-.cr-hero h1,.cr-next h2{font-family:var(--serif);font-size:clamp(2.7rem,5.8vw,5.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.08;max-width:19ch;margin:0 0 1.25rem;color:white;font-size-adjust:.44}
+.cr-hero h2,.cr-next h2{font-family:var(--serif);font-size:clamp(2.7rem,5.8vw,5.2rem);font-weight:700;letter-spacing:-.04em;line-height:1.08;max-width:19ch;margin:0 0 1.25rem;color:white;font-size-adjust:.44}
 .cr-lead{font-size:clamp(1rem,1.7vw,1.2rem);color:#bac9d5;max-width:67ch;line-height:1.7}
 /* .prose p would otherwise paint these three in dark ink on the dark hero (light theme). */
 .cr-hero .cr-eyebrow{color:#e0a44b}.cr-hero .cr-lead{color:#bac9d5}.cr-hero .cr-micro{color:#9fb2be}
