@@ -1,0 +1,50 @@
+---
+import { url, type Locale } from '../data/site';
+import type { offersFor } from '../data/offers';
+interface Props { locale: Locale; offer: ReturnType<typeof offersFor>[number] }
+const { locale, offer } = Astro.props;
+const fr = locale === 'fr';
+---
+<div class="service-terms" data-offer={offer.slug}>
+  <div class="service-rate"><strong>{offer.price}</strong><span>{offer.duration}</span></div>
+  <p>{offer.priceNote}</p>
+  <a class="btn btn-primary" href={url(offer.contact)}>{offer.enquiry} <span aria-hidden="true">→</span></a>
+  {offer.topic === 'b03' && <small>{fr
+    ? 'Disponibilité sur demande. La restitution reste privée par défaut. Toute étude de cas, nominative ou anonymisée, nécessite votre accord écrit.'
+    : 'Ask about availability. Your findings stay private by default. We need your written permission to publish a named or anonymized case study.'}</small>}
+  {offer.topic === 'audit-flash' && <small>{fr
+    ? 'Nous fixons le forfait selon les flux et scénarios retenus, avant tout essai hors production.'
+    : 'We agree a fixed fee for the selected workflows and scenarios before any testing outside production.'}</small>}
+</div>
+
+<style>
+  .service-terms {
+    padding: clamp(1.15rem, 2.4vw, 1.65rem);
+    background: #192c39;
+    border: 1px solid #334a58;
+    border-top: 3px solid #66d4b5;
+    border-radius: 8px;
+    margin-top: 1.4rem;
+    max-width: 38rem;
+  }
+  .service-terms[data-offer="audit-flash"] { border-top-color: #efbd73; }
+  .service-rate { display: flex; gap: .4rem 1rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+  .service-rate strong { color: #fff; font-size: 1.45rem; line-height: 1.2; }
+  .service-rate span { font: 600 .88rem var(--mono); color: #dae7ef; }
+  .service-terms p, .service-terms small { color: #c2d4df; line-height: 1.45; }
+  .service-terms p { margin: .6rem 0 1rem; font-size: .95rem; }
+  .service-terms small { display: block; margin-top: .95rem; font-size: .88rem; }
+  .service-terms .btn { background: #66d4b5; color: #0c1a22; border-color: transparent; width: 100%; }
+  .service-terms .btn:hover { background: #8ce6ce; }
+  @media (min-width: 900px) {
+    :global(.page-hero-inner.service-hero) {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1fr);
+      column-gap: clamp(2rem, 5vw, 5rem);
+      align-content: start;
+      grid-template-rows: auto auto auto auto 1fr;
+    }
+    :global(.service-hero > :not(.service-terms)) { grid-column: 1; }
+    .service-terms { grid-column: 2; grid-row: 1 / 6; align-self: center; margin-top: 0; }
+  }
+</style>

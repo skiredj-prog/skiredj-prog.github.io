@@ -37,6 +37,9 @@ html:not(.js) .nav-item:focus-within > .nav-panel { display: block; }
 .nav-overview:hover { color: #5fcdae; text-decoration: underline; }
 .nav-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .nav-groups[data-cols="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 40rem; }
+@media (min-width: 1101px) {
+  .nav-groups[data-cols="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+}
 .nav-group-label { margin: 0 0 .5rem; padding-bottom: .5rem; border-bottom: 1px solid #22323f; color: #a8bcc6; font: 500 .75rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .nav-group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .25rem; }
 .nav-group a { display: grid; margin-inline: -.75rem; padding: .5rem .75rem; border-radius: 6px; text-decoration: none; }

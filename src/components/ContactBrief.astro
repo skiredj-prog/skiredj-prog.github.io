@@ -1,5 +1,5 @@
 ---
-import type { Locale } from '../data/site';
+import { url, type Locale } from '../data/site';
 import { personas } from '../data/business';
 import { portfolioTopics } from '../data/contact';
 interface Props { locale: Locale }
@@ -8,93 +8,195 @@ const fr=locale==='fr';
 const topics=portfolioTopics(locale);
 ---
 <section class="contact-brief" aria-labelledby="brief-title">
-  <div><p class="eyebrow">{fr?'Vous écrivez à Abdelaziz Skiredj':'You are writing to Abdelaziz Skiredj'}</p><h2 id="brief-title">{fr?'Qu’aimeriez-vous éclaircir ?':'What would you like to clarify?'}</h2><p>{fr?'Une idée encore floue, une question technique ou un résultat incertain : vous pouvez commencer avec vos mots. Quelques lignes suffisent.':'An idea still taking shape, a technical question or an uncertain outcome: start in your own words. A few lines are enough.'}</p><p class="contact-context" data-contact-context hidden role="status"></p></div>
-  <p class="section-note" data-conversion-choices>{fr?'Pour choisir votre point de départ :':'Choose your starting point:'} <a href={fr?'/parcours-ia/':'/en/ai-readiness/'}>{fr?'rapport gratuit sans inscription':'free report, no signup'}</a> {fr?'ou':'or'} <a href={fr?'/offre/':'/en/offer/'}>{fr?'Leap Readiness — 5 000 EUR, une semaine, un périmètre':'Leap Readiness — EUR 5,000, one week, one scope'}</a>. {fr?'Aucune certification ni accès à la production.':'No certification or production access.'}</p>
+  <div>
+    <p class="eyebrow">{fr?'Vous écrivez à Abdelaziz Skiredj':'You are writing to Abdelaziz Skiredj'}</p>
+    <h2 id="brief-title">{fr?'Parlons de votre situation':'Tell us about your situation'}</h2>
+    <p data-general class="section-note" data-conversion-choices>
+      <a href={url(fr?'/parcours-ia/':'/en/ai-readiness/')}>{fr?'Auto-évaluation gratuite':'Free self-assessment'}</a> ·
+      <a href={url(fr?'/offre/':'/en/offer/')}>Leap Readiness</a> ·
+      <a href={url(fr?'/audit-flash/':'/en/audit-flash/')}>Audit Flash</a>
+    </p>
+    <p class="contact-context" data-contact-context hidden role="status"></p>
+    <p>{fr?'Quelques mots suffisent. Évitez les données sensibles.':'A few words are enough. Leave out sensitive details.'}</p>
+  </div>
   <p class="contact-topic" data-contact-topic hidden><span>{fr?'À propos de':'About'} <a data-topic-link></a></span><button type="button" data-clear-topic>{fr?'Retirer ce contexte':'Remove this context'}</button></p>
   <form data-contact-brief data-locale={locale} data-topics={JSON.stringify(topics)} data-topic-site={Astro.site?.href}>
-    <label for="brief-action">{fr?'Qu’est-ce que vous aimeriez faire ou comprendre ?':'What would you like to do or understand?'} <span>{fr?'(requis)':'(required)'}</span></label>
+    <label for="brief-action">
+      <b data-general>{fr?'Qu’aimeriez-vous faire ou comprendre ?':'What would you like to do or understand?'}</b>
+      <b data-service-prompt hidden>{fr?'Quel flux vous préoccupe et que risquez-vous si l’action se répète ou se bloque ?':'Which workflow concerns you? What is at stake if the action repeats or gets stuck?'}</b>
+      <span>{fr?' (requis)':' (required)'}</span>
+    </label>
     <textarea id="brief-action" name="action" rows="3" required maxlength="1500" placeholder={fr?'« J’aimerais… », « Je n’arrive pas à savoir si… »':'“I’d like to…”, “I cannot establish whether…”'}></textarea>
+    <div data-test-access hidden>
+      <label for="brief-access">{fr?'Disposez-vous d’un environnement de test ?':'Do you have a test environment?'} <span>{fr?'(facultatif)':'(optional)'}</span></label>
+      <select id="brief-access" name="access" disabled>
+        <option value="">{fr?'À préciser':'To be confirmed'}</option>
+        <option value="ready">{fr?'Oui, un environnement isolé':'Yes, an isolated environment'}</option>
+        <option value="pending">{fr?'Accès à confirmer':'Access pending'}</option>
+        <option value="none">{fr?'Pas encore':'Not yet'}</option>
+      </select>
+    </div>
+    <div data-general>
     <label for="brief-context">{fr?'Où en êtes-vous ?':'Where are you starting from?'}</label>
     <select id="brief-context" name="context"><option value="decouvrir">{fr?'Je découvre le sujet / j’ai une question':'I’m discovering the subject / I have a question'}</option><option value="deleguer">{fr?'J’aimerais déléguer une tâche':'I’d like to delegate a task'}</option><option value="concevoir">{fr?'Je prépare l’utilisation d’un agent':'I’m preparing to use an agent'}</option><option value="examiner">{fr?'Une action a eu lieu et je cherche à comprendre':'An action happened and I want to understand'}</option><option value="etudier">{fr?'Je souhaite discuter les sources ou la technique':'I’d like to discuss sources or technical details'}</option><option value="autre">{fr?'Autre chose / je ne sais pas encore':'Something else / I’m not sure yet'}</option></select>
+    </div>
     <div data-profile-context hidden><label for="brief-profile">{fr?'Votre contexte':'Your context'} <span>{fr?'(modifiable, facultatif)':'(editable, optional)'}</span></label><select id="brief-profile" name="profile"><option value="">{fr?'Autre situation / ne pas préciser':'Another situation / leave unspecified'}</option>{personas[locale].map(p=><option value={p.id}>{p.profile} — {p.industry}</option>)}</select></div>
     <label for="brief-decision">{fr?'Qu’est-ce qui compte pour vous dans cette situation ?':'What matters to you in this situation?'} <span>{fr?'(facultatif)':'(optional)'}</span></label>
     <textarea id="brief-decision" name="decision" rows="2" maxlength="1500" placeholder={fr?'Une limite à garder, un doute, une échéance… Vous pouvez aussi laisser ce champ vide.':'A limit to keep, an uncertainty, a deadline… You can also leave this blank.'}></textarea>
     <button class="btn btn-primary" type="submit" disabled data-brief-submit>{fr?'Préparer mon e-mail':'Prepare my email'} <span aria-hidden="true">↗</span></button>
     <p class="section-note">{fr?'Le site ne reçoit pas vos réponses. Votre texte reste dans cet onglet si vous changez de langue. Vous décidez de l’envoi depuis votre messagerie.':'The site does not receive your answers. Your text stays in this tab when you change language. You decide when to send it from your email app.'}</p>
     <p data-brief-feedback role="status" hidden>{fr?'Votre brouillon est prêt. Relisez-le ci-dessous avant de l’ouvrir dans votre messagerie.':'Your draft is ready. Review it below before opening it in your email app.'}</p>
-    <div data-brief-fallback hidden><label for="brief-copy">{fr?'Votre brouillon':'Your draft'}</label><textarea id="brief-copy" readonly rows="8"></textarea><a class="btn btn-primary" data-brief-mailto href="mailto:skiredj@gmail.com">{fr?'Ouvrir dans ma messagerie':'Open in my email app'} ↗</a><p class="section-note">{fr?'Pas de messagerie configurée ? Copiez le brouillon et écrivez à skiredj@gmail.com.':'No email app configured? Copy the draft and write to skiredj@gmail.com.'}</p></div>
+    <div data-brief-fallback hidden><label for="brief-copy">{fr?'Votre brouillon':'Your draft'}</label><textarea id="brief-copy" rows="8"></textarea><a class="btn btn-primary" data-brief-mailto href="mailto:skiredj@gmail.com">{fr?'Ouvrir dans ma messagerie':'Open in my email app'} ↗</a><p class="section-note">{fr?'Pas de messagerie configurée ? Copiez le brouillon et écrivez à skiredj@gmail.com.':'No email app configured? Copy the draft and write to skiredj@gmail.com.'}</p></div>
     <noscript><p>{fr?'Écrivez directement à':'Write directly to'} <a href="mailto:skiredj@gmail.com">skiredj@gmail.com</a>.</p></noscript>
   </form>
 </section>
 <script>
-  document.querySelectorAll<HTMLFormElement>('[data-contact-brief]').forEach(form=>{
-    const context=form.querySelector<HTMLSelectElement>('[name=context]');
-    const actionField=form.querySelector<HTMLTextAreaElement>('[name=action]');
-    const decisionField=form.querySelector<HTMLTextAreaElement>('[name=decision]');
-    const profileField=form.querySelector<HTMLSelectElement>('[name=profile]');
-    const profileHolder=form.querySelector<HTMLElement>('[data-profile-context]');
-    const topicHolder=form.parentElement?.querySelector<HTMLElement>('[data-contact-topic]');
-    const topicLink=topicHolder?.querySelector<HTMLAnchorElement>('[data-topic-link]');
-    const topics: Record<string,{title:string;href:string}>=JSON.parse(form.dataset.topics||'{}');
-    const requestedTopic=new URLSearchParams(location.search).get('sujet');
-    let topicId=requestedTopic&&Object.hasOwn(topics,requestedTopic)?requestedTopic:null;
-    if(topicId&&topicHolder&&topicLink){topicHolder.hidden=false;topicLink.textContent=topics[topicId].title;topicLink.href=topics[topicId].href;}
-    const invalidateDraft=()=>{
-      const fallback=form.querySelector<HTMLElement>('[data-brief-fallback]'),feedback=form.querySelector<HTMLElement>('[data-brief-feedback]');
-      if(fallback)fallback.hidden=true;if(feedback)feedback.hidden=true;
-    };
-    topicHolder?.querySelector('[data-clear-topic]')?.addEventListener('click',()=>{
-      topicId=null;if(topicHolder)topicHolder.hidden=true;
-      const destination=new URL(location.href);destination.searchParams.delete('sujet');history.replaceState(null,'',destination);
-      invalidateDraft();actionField?.focus();
+  import type { ContactTopic } from '../data/contact';
+
+  document.querySelectorAll<HTMLFormElement>('[data-contact-brief]').forEach(form => {
+    const fr = form.dataset.locale === 'fr';
+    const section = form.closest('.contact-brief')!;
+    const action = form.querySelector<HTMLTextAreaElement>('[name=action]')!;
+    const decision = form.querySelector<HTMLTextAreaElement>('[name=decision]')!;
+    const context = form.querySelector<HTMLSelectElement>('[name=context]')!;
+    const profile = form.querySelector<HTMLSelectElement>('[name=profile]')!;
+    const profileHolder = form.querySelector<HTMLElement>('[data-profile-context]')!;
+    const access = form.querySelector<HTMLSelectElement>('[name=access]')!;
+    const topicHolder = section.querySelector<HTMLElement>('[data-contact-topic]')!;
+    const topicLink = section.querySelector<HTMLAnchorElement>('[data-topic-link]')!;
+    const topics: Record<string, ContactTopic> = JSON.parse(form.dataset.topics || '{}');
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('sujet');
+    let topicId = requested && Object.hasOwn(topics, requested) ? requested : null;
+    const draft = form.querySelector<HTMLTextAreaElement>('#brief-copy')!;
+    const mail = form.querySelector<HTMLAnchorElement>('[data-brief-mailto]')!;
+    const feedback = form.querySelector<HTMLElement>('[data-brief-feedback]')!;
+    const fallback = form.querySelector<HTMLElement>('[data-brief-fallback]')!;
+    const transferKey = 'tenir-contact-language-transfer';
+    const currentTopic = () => topicId ? topics[topicId] : null;
+    const selected = (field: HTMLSelectElement) => field.selectedOptions[0]?.textContent || '';
+
+    function showTopic() {
+      const topic = currentTopic();
+      const service = Boolean(topic?.subject);
+      if (topic) {
+        topicLink.textContent = topic.title;
+        topicLink.href = topic.href;
+      }
+      topicHolder.hidden = !topic;
+      section.querySelectorAll<HTMLElement>('[data-general]').forEach(el => el.hidden = service);
+      section.querySelectorAll<HTMLElement>('[data-service-prompt]').forEach(el => el.hidden = !service);
+      form.querySelector<HTMLElement>('[data-test-access]')!.hidden = topicId !== 'audit-flash';
+      context.disabled = service;
+      access.disabled = topicId !== 'audit-flash';
+    }
+    function invalidateDraft() {
+      fallback.hidden = feedback.hidden = true;
+      draft.value = '';
+      mail.href = 'mailto:skiredj@gmail.com';
+    }
+    function updateMail() {
+      const subject = currentTopic()?.subject || (fr ? 'Une question sur TENIR' : 'A question about TENIR');
+      mail.href = 'mailto:skiredj@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(draft.value);
+    }
+    function showDraft(value: string) {
+      draft.value = value;
+      updateMail();
+      feedback.textContent = fr
+        ? 'Relisez et modifiez ce brouillon avant de l’ouvrir dans votre messagerie.'
+        : 'Review and edit this draft before opening it in your email app.';
+      fallback.hidden = feedback.hidden = false;
+    }
+    showTopic();
+    section.querySelector('[data-clear-topic]')!.addEventListener('click', () => {
+      topicId = null;
+      access.value = '';
+      showTopic();
+      const destination = new URL(location.href);
+      destination.searchParams.delete('sujet');
+      history.replaceState(null, '', destination);
+      invalidateDraft();
+      action.focus();
     });
-    const profile=new URLSearchParams(location.search).get('profil');
-    const setProfile=(value:unknown)=>{if(profileField&&typeof value==='string'&&Array.from(profileField.options).some(o=>o.value===value)){profileField.value=value;if(profileHolder)profileHolder.hidden=false;}};
-    if(profile)setProfile(profile);
-    const transferKey='tenir-contact-language-transfer';
-    const situation=new URLSearchParams(location.search).get('situation');
-    const allowed=new Set(['decouvrir','deleguer','concevoir','examiner','etudier']);
-    if(situation&&allowed.has(situation)&&context){context.value=situation;const note=form.parentElement?.querySelector<HTMLElement>('[data-contact-context]');if(note){note.hidden=false;note.textContent=form.dataset.locale==='fr'?'Votre point de départ est repris ci-dessous. Vous pouvez le changer.':'Your starting point is carried over below. You can change it.';}}
-    const submit=form.querySelector<HTMLButtonElement>('[data-brief-submit]');
-    if(submit)submit.disabled=false;
-    try{
-      const raw=sessionStorage.getItem(transferKey);
-      if(raw){sessionStorage.removeItem(transferKey);const draft=JSON.parse(raw);if(draft.target===location.pathname&&(draft.topic??null)===topicId&&Date.now()-draft.time<120000){if(actionField&&typeof draft.action==='string')actionField.value=draft.action.slice(0,1500);if(decisionField&&typeof draft.decision==='string')decisionField.value=draft.decision.slice(0,1500);if(context&&Array.from(context.options).some(o=>o.value===draft.context))context.value=draft.context;setProfile(draft.profile);}}
-    }catch(e){}
-    document.querySelectorAll<HTMLAnchorElement>('.lang a,.nav-mobile-tools a').forEach(link=>link.addEventListener('click',event=>{
-      const destination=new URL(link.href);
-      if(topicId)destination.searchParams.set('sujet',topicId);else destination.searchParams.delete('sujet');
-      if(destination.pathname===location.pathname){event.preventDefault();return;}
-      if(context)destination.searchParams.set('situation',context.value);
-      if(profileHolder?.hidden===false){if(profileField?.value)destination.searchParams.set('profil',profileField.value);else destination.searchParams.delete('profil');}
-      link.href=destination.href;
-      if(!actionField?.value&&!decisionField?.value&&profileHolder?.hidden!==false)return;
-      try{sessionStorage.setItem(transferKey,JSON.stringify({action:actionField?.value||'',decision:decisionField?.value||'',context:context?.value,profile:profileHolder?.hidden?undefined:profileField?.value,topic:topicId,time:Date.now(),target:destination.pathname}));}
-      catch(e){event.preventDefault();const feedback=form.querySelector<HTMLElement>('[data-brief-feedback]');if(feedback){feedback.hidden=false;feedback.textContent=form.dataset.locale==='fr'?'Le changement de langue ne peut pas conserver votre texte dans ce navigateur. Copiez-le avant de changer de langue.':'This browser cannot carry your text across the language change. Copy it before switching language.';}}
+
+    function restoreChoice(field: HTMLSelectElement, value: unknown) {
+      if (typeof value === 'string' && [...field.options].some(option => option.value === value)) {
+        field.value = value;
+        if (field === profile) profileHolder.hidden = false;
+      }
+    }
+    restoreChoice(profile, params.get('profil'));
+    const situation = params.get('situation');
+    if (situation && !context.disabled && ['decouvrir','deleguer','concevoir','examiner','etudier'].includes(situation)) {
+      restoreChoice(context, situation);
+      const note = section.querySelector<HTMLElement>('[data-contact-context]')!;
+      note.hidden = false;
+      note.textContent = fr ? 'Votre point de départ est repris ci-dessous. Vous pouvez le changer.' : 'Your starting point is carried over below. You can change it.';
+    }
+
+    // Free text only travels in this tab, for a single language change.
+    try {
+      const raw = sessionStorage.getItem(transferKey);
+      if (raw) {
+        sessionStorage.removeItem(transferKey);
+        const saved = JSON.parse(raw);
+        if (saved.target === location.pathname && (saved.topic ?? null) === topicId && Date.now() - saved.time < 120000) {
+          if (typeof saved.action === 'string') action.value = saved.action.slice(0, action.maxLength);
+          if (typeof saved.decision === 'string') decision.value = saved.decision.slice(0, decision.maxLength);
+          restoreChoice(context, saved.context);
+          restoreChoice(profile, saved.profile);
+          if (!access.disabled) restoreChoice(access, saved.access);
+          if (typeof saved.message === 'string') showDraft(saved.message);
+        }
+      }
+    } catch { /* A fresh enquiry still works if storage is disabled. */ }
+    document.querySelectorAll<HTMLAnchorElement>('.lang a,.nav-mobile-tools a').forEach(link => link.addEventListener('click', event => {
+      const destination = new URL(link.href);
+      if (destination.pathname === location.pathname) { event.preventDefault(); return; }
+      if (topicId) destination.searchParams.set('sujet', topicId);
+      else destination.searchParams.delete('sujet');
+      if (!context.disabled) destination.searchParams.set('situation', context.value);
+      if (profile.value) destination.searchParams.set('profil', profile.value);
+      else destination.searchParams.delete('profil');
+      link.href = destination.href;
+      if (!action.value && !decision.value && !access.value && profileHolder.hidden) return;
+      try {
+        sessionStorage.setItem(transferKey, JSON.stringify({
+          action: action.value, decision: decision.value, context: context.value,
+          profile: profileHolder.hidden ? undefined : profile.value, access: access.value,
+          message: fallback.hidden ? undefined : draft.value,
+          topic: topicId, time: Date.now(), target: destination.pathname,
+        }));
+      } catch {
+        event.preventDefault();
+        feedback.hidden = false;
+        feedback.textContent = fr ? 'Copiez votre texte avant de changer de langue. Ce navigateur ne peut pas le conserver.' : 'Copy your text before changing languages. This browser cannot keep it.';
+      }
     }));
-    form.addEventListener('input',event=>{
-      const field=event.target as HTMLInputElement;
-      if(!['action','context','decision','profile'].includes(field.name))return;
+
+    form.querySelector<HTMLButtonElement>('[data-brief-submit]')!.disabled = false;
+    form.addEventListener('input', event => {
+      if (event.target === draft) { updateMail(); return; }
+      if (event.target === action) action.setCustomValidity('');
       invalidateDraft();
     });
-    form.addEventListener('submit',event=>{
+    form.addEventListener('submit', event => {
       event.preventDefault();
-      if(!form.reportValidity())return;
-      const data=new FormData(form),fr=form.dataset.locale==='fr';
-      const action=String(data.get('action')||'').trim();
-      if(!action){const field=form.querySelector<HTMLTextAreaElement>('[name=action]');field?.setCustomValidity(fr?'Quelques mots sur votre question suffisent.':'A few words about your question are enough.');field?.reportValidity();return;}
-      const contextLabel=context?.selectedOptions[0]?.textContent||'';
-      const extra=String(data.get('decision')||'').trim();
-      const profileLabel=profileField?.value?profileField.selectedOptions[0]?.textContent||'':'';
-      const topic=topicId?topics[topicId]:null;
-      const topicReference=topic?`\n\n${fr?'Page consultée':'Page viewed'} : ${topic.title}\n${new URL(topic.href,form.dataset.topicSite||location.origin).href}`:'';
-      const body=fr?`Bonjour Abdelaziz,\n\n${action}${topicReference}\n\nMon point de départ : ${contextLabel}${profileLabel?`\nContexte : ${profileLabel}`:''}${extra?`\n\nCe qui compte pour moi :\n${extra}`:''}\n\nMerci.`:`Hello Abdelaziz,\n\n${action}${topicReference}\n\nMy starting point: ${contextLabel}${profileLabel?`\nContext: ${profileLabel}`:''}${extra?`\n\nWhat matters to me:\n${extra}`:''}\n\nThank you.`;
-      const fallback=form.querySelector<HTMLElement>('[data-brief-fallback]'),feedback=form.querySelector<HTMLElement>('[data-brief-feedback]'),copy=form.querySelector<HTMLTextAreaElement>('#brief-copy');
-      if(copy)copy.value=body;if(fallback)fallback.hidden=false;if(feedback)feedback.hidden=false;
-      const mailto=form.querySelector<HTMLAnchorElement>('[data-brief-mailto]');
-      if(mailto)mailto.href=`mailto:skiredj@gmail.com?subject=${encodeURIComponent(fr?'Une question sur TENIR':'A question about TENIR')}&body=${encodeURIComponent(body)}`;
-      copy?.focus();
+      if (!action.value.trim()) {
+        action.setCustomValidity(fr ? 'Quelques mots sur votre question suffisent.' : 'A few words about your question are enough.');
+        action.reportValidity();
+        return;
+      }
+      const topic = currentTopic();
+      const lines = [fr ? 'Bonjour Abdelaziz,' : 'Hello Abdelaziz,', '', action.value.trim()];
+      if (topic) lines.push('', topic.title, new URL(topic.href, form.dataset.topicSite || location.origin).href);
+      if (!context.disabled) lines.push('', (fr ? 'Mon point de départ · ' : 'My starting point · ') + selected(context));
+      if (profile.value) lines.push((fr ? 'Contexte · ' : 'Context · ') + selected(profile));
+      if (!access.disabled && access.value) lines.push((fr ? 'Environnement de test · ' : 'Test environment · ') + selected(access));
+      if (decision.value.trim()) lines.push('', decision.value.trim());
+      lines.push('', fr ? 'Merci.' : 'Thank you.');
+      showDraft(lines.join('\n'));
+      draft.focus();
     });
-    form.querySelector<HTMLTextAreaElement>('[name=action]')?.addEventListener('input',event=>(event.target as HTMLTextAreaElement).setCustomValidity(''));
   });
 </script>

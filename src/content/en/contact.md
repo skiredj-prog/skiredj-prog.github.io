@@ -1,8 +1,8 @@
 ---
 title: Contact
 kicker: Contact · first conversation
-description: Discuss an agent action with Abdelaziz Skiredj, scope Leap Readiness or ask a question about TENIR.
-lede: A question, an idea to explore or something that remains unclear? You can write to us from there.
+description: Contact TENIR Labs about Leap Readiness, Audit Flash or a question about AI agents.
+lede: Describe the workflow or decision you have in mind. You can review your message before sending it from your own email app.
 sources: CITATION.cff; KB2, prior rendering line, for the genesis crossing only; Cercle Inverse v1.1; Independent architecture v2 of 2 October 2026
 ---
 

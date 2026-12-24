@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
-const browser = await chromium.launch({ headless:true });
+const browser = await chromium.launch({ headless:true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH });
+const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2);
 try {
   for (const locale of ['fr','en']) {
     const prefix = locale==='fr'?'':'/en';
@@ -11,16 +12,16 @@ try {
       const errors=[];
       page.on('pageerror', e=>errors.push(e.message));
       await page.goto('http://127.0.0.1:4173'+prefix+'/', {waitUntil:'networkidle'});
-      const cards=page.locator('.ml-card');
-      assert.equal(await cards.count(),3,locale+' / '+width+': expected three primary offers');
+      const cards=page.locator('.service-card');
+      assert.equal(await cards.count(),2,locale+' / '+width+': expected two paid services');
       assert(await page.locator('.ml-offerings').isVisible(),locale+' / '+width+': marketing offers hidden');
-      const grid=await page.locator('.ml-cards').evaluate(el=>({
+      const grid=await page.locator('.service-grid').evaluate(el=>({
         columns:getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length,
         width:el.getBoundingClientRect().width
       }));
       if(width<=390)assert.equal(grid.columns,1,locale+' / '+width+': narrow grid must stack');
       if(width===768)assert.equal(grid.columns,2,locale+': tablet grid must use two columns');
-      if(width===1280)assert.equal(grid.columns,3,locale+': desktop grid should use three offer columns');
+      if(width>=1280)assert.equal(grid.columns,2,locale+': desktop grid should use two offer columns');
       const dims=await page.evaluate(()=>({
         scroll:document.documentElement.scrollWidth,
         viewport:document.documentElement.clientWidth
@@ -28,7 +29,7 @@ try {
       assert(dims.scroll<=dims.viewport+2,locale+'/'+width+': page horizontal overflow ('+(dims.scroll-dims.viewport)+'px)');
       assert(await page.locator('#market-heading').isVisible(),locale+'/'+width+': main marketing message hidden');
       assert(await page.locator('.ml-demo-panel iframe').count()===1,locale+'/'+width+': interactive demo missing');
-      assert(await page.locator('.ml-hero .ml-btn-primary').count()===1,locale+'/'+width+': direct diagnostic CTA missing');
+      assert(await page.locator('.ml-hero .ml-btn-primary').count()===1,locale+'/'+width+': free assessment CTA missing');
       // Acceptance: landing-page visitors can start the free report without scrolling,
       // at the observed 1710x900 desktop viewport and across responsive widths.
       const heroCta=await page.locator('.ml-hero .ml-btn-primary').boundingBox();
@@ -37,24 +38,88 @@ try {
       const heroDemo=await page.locator('.ml-hero .ml-btn-outline').boundingBox();
       assert(heroDemo && heroDemo.y+heroDemo.height<=height-16,
         locale+'/'+width+': the secondary demo action must be above the fold');
-      const offerCard=page.locator('.ml-card').first();
-      await offerCard.click();
-      await page.waitForURL(locale==='fr'?'**/offre/':'**/offer/');
-      assert(await page.locator('h1').first().isVisible(),locale+': offer page heading missing');
-      assert(await page.locator('main').isVisible(),locale+': offer page body missing');
-      // The free report is the permanent header call to action: in the bar, or at the top of the menu on narrow screens.
-      const freeReport=page.locator('.site-header a[href="'+(locale==='fr'?'/parcours-ia/?start=1':'/en/ai-readiness/?start=1')+'"]');
-      assert.equal(await freeReport.count(),2,locale+': header must link to the free report (bar and menu)');
-      if(width<=1100)await page.locator('[data-menu-toggle]').click();
-      assert.equal(await freeReport.filter({visible:true}).count(),1,locale+'/'+width+': exactly one free-report link must be visible in the header');
-      assert.equal(await page.locator('.site-nav [data-nav-trigger]').count(),4,locale+': header must expose the four sections');
+      const origin='http://127.0.0.1:4173';
+      const fr=locale==='fr';
+      const leap=fr?'/offre/':'/en/offer/';
+      const flash=prefix+'/audit-flash/';
+      const intake=(await cards.first().innerText()).includes('B03');
+      for(const [path, topic, name] of [[leap,intake?'b03':'diagnostic','Leap Readiness'],[flash,'audit-flash','Audit Flash']]){
+        if(path===flash)await page.goto(origin+prefix+'/',{waitUntil:'domcontentloaded'});
+        await page.locator('.service-card[href="'+path+'"]').click();
+        await page.waitForURL(origin+path);
+        assert.equal(await page.locator('h1').innerText(),name);
+        assert(await page.locator('.service-terms').isVisible());
+        const cta=page.locator('.service-terms a');
+        const target=prefix+'/contact/?sujet='+topic;
+        assert.equal(await cta.getAttribute('href'),target);
+        assert.equal(await page.locator('.cta-band .btn-primary').getAttribute('href'),target);
+        assert.equal(await page.locator('.site-header .nav-panel a[aria-current="page"]').getAttribute('href'),path);
+        assert(await fits(page),locale+'/'+width+': service overflow on '+path);
+        // The free assessment remains available on both service pages.
+        const freeReport=page.locator('.site-header a[href="'+(fr?'/parcours-ia/?start=1':'/en/ai-readiness/?start=1')+'"]');
+        assert.equal(await freeReport.count(),2);
+        if(width<=1100)await page.locator('[data-menu-toggle]').click();
+        assert.equal(await freeReport.filter({visible:true}).count(),1);
+        assert.equal(await page.locator('.site-nav [data-nav-trigger]').count(),4);
+        if(width<=1100)await page.locator('[data-menu-toggle]').click();
 
-      const offerWidth=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
-      assert(offerWidth.scroll<=offerWidth.viewport+2,locale+'/'+width+': offer page horizontal overflow ('+(offerWidth.scroll-offerWidth.viewport)+'px)');
-      assert.equal(errors.length,0,locale+'/'+width+': browser JavaScript error: '+errors.join(', '));
+        await cta.click();
+        await page.waitForURL(origin+target);
+        await page.locator('[data-topic-link]').waitFor({state:'visible'});
+        assert.equal(await page.locator('[data-topic-link]').getAttribute('href'),path);
+        assert.equal(await page.locator('#brief-access').isVisible(),path===flash);
+        if(path===flash)await page.locator('#brief-access').selectOption('ready');
+        const example='Test & contrôle privé';
+        await page.locator('#brief-action').fill(example);
+        await page.locator('[data-brief-submit]').click();
+        const draft=page.locator('#brief-copy');
+        await draft.waitFor({state:'visible'});
+        const mail=async()=>new URL(await page.locator('[data-brief-mailto]').getAttribute('href'));
+        const email=await mail();
+        assert.equal(email.pathname,'skiredj@gmail.com');
+        assert(email.searchParams.get('subject').startsWith(name));
+        if(topic==='b03')assert(email.searchParams.get('subject').includes('B03'));
+        assert(email.searchParams.get('body').includes(example));
+        assert(email.searchParams.get('body').includes('https://tenirlabs.cc'+path));
+        if(path===flash)assert(email.searchParams.get('body').includes(fr?'isolé':'isolated'));
+        await draft.fill(example+' + edit');
+        assert.equal((await mail()).searchParams.get('body'),example+' + edit');
+        assert(await fits(page),locale+'/'+width+': contact page overflow');
+        assert.equal(page.url(),origin+target);
+        if (width === 390 || width === 1280) {
+          if(width===390)await page.locator('[data-menu-toggle]').click();
+          const language=width===390?'.nav-mobile-lang':'.lang a[lang="'+(fr?'en':'fr')+'"]';
+          await page.locator(language).click();
+          await page.waitForURL(origin+(fr?'/en':'')+'/contact/?sujet='+topic);
+          await draft.waitFor({state:'visible'});
+          assert.equal(await draft.inputValue(),example+' + edit');
+          assert.equal(await page.locator('#brief-action').inputValue(),example);
+          if(path===flash)assert.equal(await page.locator('#brief-access').inputValue(),'ready');
+        }
+        await page.locator('[data-clear-topic]').click();
+        assert(!new URL(page.url()).searchParams.has('sujet'));
+        assert(await draft.isHidden());
+        assert(await page.locator('#brief-access').isHidden());
+        await page.locator('[data-brief-submit]').click();
+        assert(!(await mail()).searchParams.get('subject').includes(name));
+      }
+      assert.deepEqual(errors,[],locale+'/'+width+': browser errors');
       await page.close();
-      console.log('Chromium '+locale.toUpperCase()+' '+width+'px: the offer, its method and its software, responsive layout and linked offer PASS.');
+      console.log('Chromium '+locale.toUpperCase()+' '+width+'px: both services and enquiry drafts PASS.');
     }
+  }
+
+  for(const prefix of ['', '/en']){
+    const page=await browser.newPage();
+    const contact='http://127.0.0.1:4173'+prefix+'/contact/?sujet=';
+    await page.goto(contact+'diagnostic');
+    assert.equal(await page.locator('[data-topic-link]').getAttribute('href'),prefix?'/en/offer/':'/offre/');
+    await page.goto(contact+'gov');
+    assert.equal(await page.locator('[data-topic-link]').getAttribute('href'),prefix+'/portfolio/gov/');
+    await page.goto(contact+'unknown');
+    assert(await page.locator('[data-contact-topic]').isHidden());
+    assert(await page.locator('#brief-context').isVisible());
+    await page.close();
   }
 
   // One click from the header opens question 1: no intro page in between.
@@ -106,6 +171,8 @@ try {
       assert.equal(await page.locator('.pa-dimension').count(),6,locale+': missing six assessment dimensions');
       assert.equal(await page.locator('#pa-priorities li').count(),3,locale+': expected exactly three practical priorities');
       assert(await page.locator('#pa-report-summary').innerText(),locale+': narrative must be substantive');
+      const destination=profile==='weak'?(locale==='fr'?'/offre/':'/en/offer/'):(locale==='fr'?'/audit-flash/':'/en/audit-flash/');
+      assert.equal(await page.locator('#pa-learn').getAttribute('href'),destination);
       const mail=await page.locator('#pa-talk').getAttribute('href');
       assert(mail.startsWith('mailto:skiredj@gmail.com'),locale+': explicit share-by-email action missing');
       const download=page.waitForEvent('download');

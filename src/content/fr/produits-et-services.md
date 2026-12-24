@@ -1,8 +1,8 @@
 ---
 title: Approche & Méthode
 kicker: TENIR Labs · comment nous travaillons
-description: "Comment TENIR Labs travaille, de la découverte au pilote : l’offre Leap Readiness, méthodes Prevent et Prepare, pilote d’observation, et ce que TENIR, REG, REG+ et TENIR-Gov ne prétendent pas faire."
-lede: "De la découverte au pilote, chaque étape produit une pièce lisible et une décision à prendre : continuer, ajuster ou s’arrêter. Le point de départ reste une situation précise."
+description: Comparez Leap Readiness et Audit Flash, puis découvrez les méthodes REG Prevent et Prepare et le pilote d’observation.
+lede: Commencez par la décision à prendre. Situez la maturité d’un flux à partir de vos pièces ou testez l’arrêt et la reprise hors production.
 sources: REG v0.1 Working Draft — 21 octobre 2026
 ---
 
@@ -86,24 +86,20 @@ Chaque étape produit une pièce que vous pouvez relire et une décision à pren
 | Étape | Ce qui se passe | Ce que vous obtenez |
 | --- | --- | --- |
 | **1. Découverte** | Un premier échange, ou le [rapport gratuit](/parcours-ia/?start=1) en dix questions, pour choisir une situation précise. | Une question cadrée et un point de départ indicatif, pas une certification. |
-| **2. [Leap Readiness](/offre/)** | Une semaine sur un périmètre : ce que la direction attend, face à ce que le système fait réellement. | La carte des écarts, le palier de maturité démontré et le plan pour atteindre le suivant. |
+| **2a. [Leap Readiness](/offre/)** | Une semaine sur un périmètre : ce que la direction attend, face à ce que le système fait réellement. | La carte des écarts, le palier de maturité démontré et le plan pour atteindre le suivant. |
+| **2b. [Audit Flash](/audit-flash/)** | Deux semaines pour observer puis tester la validation humaine, l’arrêt et la reprise hors production. | Les scénarios, les preuves, les écarts et les corrections prioritaires. |
 | **3. Prevent / Prepare** | Deux méthodes : des exigences vers des contrôles candidats, des systèmes vers des pièces vérifiables. | La matrice des écarts et les vérifications à mener. |
 | **4. Pilote d'observation** | Étudié seulement si une intégration est justifiée et autorisée ; il ne bloque aucune opération. | Des décisions et des traces à examiner dans un périmètre déclaré. |
 | **5. ENFORCE** | Étape ultérieure, après validation des invariants, des modes de défaillance et des garanties. | Un contrôle bloquant dans un périmètre défini ; jamais automatique. |
 
-## Commencer par Leap Readiness
+## Quelle mission choisir ?
 
-Vous portez une décision : donner plus d'autonomie à un agent, passer en production, faire approuver un projet. Le point de départ est un périmètre précis : une décision ou un flux.
+Un agent a envoyé un paiement et la confirmation manque. Ce cas fictif soulève deux questions.
 
-**En une semaine, pour 5 000 EUR :** la carte des écarts entre ce que la direction attend et ce que le système fait réellement, le palier de maturité démontré, le plan pour atteindre le palier suivant, des projections en trois scénarios et une note de direction d'une page.
+- **Qui peut décider de relancer ?** Avec [Leap Readiness](/offre/), nous confrontons vos règles aux pièces disponibles. Vous obtenez la carte des écarts, un plan d’action, trois projections de coût et une note pour votre comité.
+- **Peut-on bloquer une deuxième tentative ?** Avec [Audit Flash](/audit-flash/), nous simulons l’incident hors production et vérifions qui peut interrompre puis autoriser la reprise.
 
-| Vous apportez | Nous examinons ensemble | Vous recevez |
-| --- | --- | --- |
-| Le périmètre, les documents, les exports disponibles et les personnes qui font tourner le système | Ce que la direction attend, ce qui est écrit, ce que le système fait et ce que personne n'a admis | Quatre documents sur votre périmètre, utilisables tels quels |
-
-C'est un **travail sur pièces**, pas un logiciel à installer : documents, exports et entretiens, sans accès en production. Aucun document sensible n'est requis pour prendre contact.
-
-[Voir l'offre Leap Readiness →](/offre/)
+Vous pouvez choisir directement l’une ou l’autre mission, sans auto-évaluation préalable.
 
 ## Cinq rôles distincts, une même question : que peut-on autoriser et prouver ?
 
@@ -152,7 +148,7 @@ Cette architecture est **une vue logique cible**, non une preuve d'intégration 
 - [Les accompagnements](/portfolio/products/#pf-available-title) — périmètres, déroulement et livrables.
 - [Les démonstrations](/portfolio/demos/) — ce que vous pouvez explorer et ce que chaque exemple permet d'observer.
 
-## Après la semaine : des étapes facultatives
+## Après Leap Readiness
 
 Si la question concerne l'IA, l'examen peut porter sur sa présence réelle dans les outils, les données traitées, les décisions ou actions influencées et les protections disponibles. Un usage déclaré et un usage observé restent distingués.
 

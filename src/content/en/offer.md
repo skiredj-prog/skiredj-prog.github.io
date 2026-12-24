@@ -1,30 +1,18 @@
 ---
 title: Leap Readiness
-kicker: The offer · EUR 5,000 · one week · one scope
-description: In one week, on one scope, the map of gaps between what leadership expects and what your AI agents actually do, the demonstrated maturity tier and the plan to reach the next one. EUR 5,000.
-lede: Know where you stand, on evidence, before you let an AI agent do more.
-sources: offer definition of 17 November 2026; first engagements to come, no client results published
+kicker: Workflow maturity · One week
+description: Assess one workflow in a week. Receive a gap map, an action plan, cost scenarios and an executive brief for EUR 5,000.
+lede: Before giving an agent more authority, compare what you expect with what your records, exports and team can demonstrate.
+sources: Leap Readiness · TENIR Labs evidence review method
 ---
-
-<div class="table-scroll">
-<table class="fit">
-  <tbody>
-    <tr><th scope="row">Price</th><td>EUR 5,000</td></tr>
-    <tr><th scope="row">Duration</th><td>One week</td></tr>
-    <tr><th scope="row">Scope</th><td>One decision or one flow, chosen with you at scoping</td></tr>
-    <tr><th scope="row">Access requested</th><td>Documents, exports and interviews. No access that could trigger an action in production.</td></tr>
-  </tbody>
-</table>
-</div>
-
-<div class="actions">
-  <a class="btn" href="/en/contact/?sujet=diagnostic">Scope Leap Readiness</a>
-  <a class="text-link" href="/en/ai-readiness/?start=1">First, take the free self-assessment →</a>
-</div>
 
 ## What you receive
 
-<p>Four documents, all on your scope and usable as they are.</p>
+Choose one decision or workflow. We review documents and exports and interview the people who run it. The review requires no production access.
+
+**Fictional example.** A payment goes out without confirmation. Which records show its status? Who can authorize a retry? We identify what you can demonstrate and where evidence is missing. To test interruption and restart in a test environment, you can go straight to [Audit Flash](/en/audit-flash/).
+
+You receive four documents.
 
 <div class="table-scroll">
 <table class="fit">
@@ -111,8 +99,3 @@ sources: offer definition of 17 November 2026; first engagements to come, no cli
 <p>Not a certification, not a legal opinion, not a compliance opinion. The week does not touch your production. Decisions remain with your own owners.</p>
 
 <p>The offer is new: no engagement results are published yet. What the site demonstrates today is described under <a href="/en/credibility/">Credibility</a>.</p>
-
-<div class="actions">
-  <a class="btn" href="/en/contact/?sujet=diagnostic">Scope Leap Readiness</a>
-  <a class="text-link" href="/en/ai-readiness/?start=1">Take the free self-assessment →</a>
-</div>

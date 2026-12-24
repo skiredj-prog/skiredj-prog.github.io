@@ -30,7 +30,8 @@ for(const lang of ['fr','en']){
   assert(!products.includes('pf-local-nav'),`${lang}: second tab bar must not come back on Products`);
   // The situation chooser opens the page, ahead of any product list.
   assert(products.indexOf('class="pm-2x2"') < products.indexOf('pf-available-title'),`${lang}: the situation chooser must come before the offers`);
-  assert.equal((products.match(/class="pf-offer"/g)||[]).length,3,`${lang}: expected three offers available today`);
+  assert.equal((products.match(/class="pf-offer"/g)||[]).length,2,`${lang}: expected two software profiles`);
+  assert.equal((products.match(/class="service-card"/g)||[]).length,2,`${lang}: expected both paid services`);
   assert.equal((products.match(/class="pf-row"/g)||[]).length,7,`${lang}: expected seven pilot and prototype rows`);
   // Engineering gates stay on the profiles, not on the hub.
   for(const gate of ['READY WITH CONDITIONS','PR #13'])assert(!products.includes(gate),`${lang}: engineering detail on the Products hub: ${gate}`);
@@ -75,10 +76,13 @@ for(const lang of ['fr','en']){
   }
   // The offer has its own page; the hub links to it, never to a portfolio profile.
   const offerRoute=lang==='fr'?'/offre/':'/en/offer/';
+  const auditRoute=lang==='fr'?'/audit-flash/':'/en/audit-flash/';
+  assert(!matrix.includes(auditRoute),`${lang}: Audit Flash must stay outside the product grid`);
   assert(!matrix.includes(offerRoute),`${lang}: the offer must not sit inside the product grid`);
   // The header menu links to the offer on every page: look in the page body only.
   const productsBody=matrixPage.slice(matrixPage.indexOf('<main'),matrixPage.indexOf('</main>'));
   assert(productsBody.includes(`href="${offerRoute}"`),`${lang}: Products must link to the offer`);
+  assert(productsBody.includes(`href="${auditRoute}"`),`${lang}: Products must link to Audit Flash`);
   assert(!matrixPage.includes('portfolio/diagnostic/'),`${lang}: Products still links to the retired diagnostic profile`);
   for(const id of mappedProducts){
     assert(matrixPage.includes(`href="${lang==='fr'?'/':'/en/'}portfolio/${id}/"`),`${lang}: ${id} not placed in the matrix`);

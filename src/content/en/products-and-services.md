@@ -1,8 +1,8 @@
 ---
 title: Approach & Method
 kicker: TENIR Labs · how we work
-description: "How TENIR Labs works, from discovery to pilot: the Leap Readiness offer, the Prevent and Prepare methods, an observation pilot, and what TENIR, REG, REG+ and TENIR-Gov do not claim to do."
-lede: "From discovery to pilot, each step produces a readable record and a decision to take: continue, adjust or stop. The starting point is always one precise situation."
+description: Compare Leap Readiness and Audit Flash, explore REG Prevent and Prepare, and learn how an observation pilot works.
+lede: Start with the decision you face. Assess workflow maturity using your records or test human intervention and restart outside production.
 sources: REG v0.1 Working Draft — October 21, 2026
 ---
 
@@ -86,24 +86,20 @@ Each step produces a record you can read and a decision to take. None commits yo
 | Step | What happens | What you receive |
 | --- | --- | --- |
 | **1. Discovery** | A first conversation, or the ten-question [free report](/en/ai-readiness/?start=1), to choose one precise situation. | A framed question and an indicative starting point, not a certification. |
-| **2. [Leap Readiness](/en/offer/)** | One week on one scope: what leadership expects, against what the system actually does. | The gap map, the demonstrated maturity tier and the plan to reach the next one. |
+| **2a. [Leap Readiness](/en/offer/)** | One week on one scope: what leadership expects, against what the system actually does. | The gap map, the demonstrated maturity tier and the plan to reach the next one. |
+| **2b. [Audit Flash](/en/audit-flash/)** | Two weeks to observe and test human authorization, interruption and restart outside production. | Test scenarios, evidence, gaps and prioritized fixes. |
 | **3. Prevent / Prepare** | Two methods: from requirements to candidate controls, from systems to verifiable evidence. | The gap matrix and the checks still to run. |
 | **4. Observation pilot** | Considered only if an integration is justified and authorised; it blocks no operation. | Decisions and records to review within a declared scope. |
 | **5. ENFORCE** | A later step, after the invariants, failure modes and guarantees have been validated. | A blocking control within a defined scope; never automatic. |
 
-## Start with Leap Readiness
+## Which service fits?
 
-You carry a decision: giving an agent more autonomy, going to production, getting a project approved. The starting point is one precise scope: one decision or one flow.
+An agent sends a payment and receives no confirmation. This fictional example raises two questions.
 
-**In one week, for EUR 5,000:** the map of gaps between what leadership expects and what the system actually does, the demonstrated maturity tier, the plan to reach the next tier, projections in three scenarios and a one-page leadership note.
+- **Who may authorize a retry?** With [Leap Readiness](/en/offer/), we compare your rules with the available evidence. You receive a gap map, an action plan, three cost scenarios and a brief for your committee.
+- **Can someone block a second attempt?** With [Audit Flash](/en/audit-flash/), we simulate the incident outside production and check who can stop the workflow and authorize a restart.
 
-| You bring | We examine together | You receive |
-| --- | --- | --- |
-| The scope, the documents, the available exports and the people who run the system | What leadership expects, what is written, what the system does and what no one has admitted | Four documents on your scope, usable as they are |
-
-This is **work on evidence**, not software to install: documents, exports and interviews, with no production access. No sensitive document is required to make contact.
-
-[See the Leap Readiness offer →](/en/offer/)
+You can start with either service and skip the self-assessment.
 
 ## Five distinct roles, one question: what can be authorized and evidenced?
 
@@ -152,7 +148,7 @@ This is a **target logical view**, not evidence of a live integration. Read the 
 - [Services](/en/portfolio/products/#pf-available-title) — scope, process and deliverables.
 - [Demonstrations](/en/portfolio/demos/) — what you can explore and what each example lets you observe.
 
-## After the week: optional next steps
+## After Leap Readiness
 
 When the question concerns AI, the review may cover its actual presence in tools, the data it processes, the decisions or actions it influences and the safeguards available. Reported use and observed use remain distinct.
 
