@@ -148,6 +148,18 @@ export const tenirGovNonClaims: NonClaim[] = [
       en: "FM-20 is open and unresolved; Raft restricted to development loopback.",
     },
   },
+  {
+    id: "TG-NC-2",
+    product: "tenir-gov",
+    statement: {
+      fr: "TENIR Labs ne revendique pas le DOI 10.5281/zenodo.10823456, qui ne désigne aucun de ses travaux.",
+      en: "TENIR Labs does not claim the DOI 10.5281/zenodo.10823456, which identifies none of its work.",
+    },
+    reason: {
+      fr: "Il a été indiqué par erreur dans l’ancien dépôt tenir-gov. Il appartient à un article brésilien de 2024 sur la formation d’infirmiers aux dossiers informatisés d’un hôpital. Le DOI toutes versions de TENIR-Gov est 10.5281/zenodo.21264802.",
+      en: "It was given by mistake in the older tenir-gov repository. It belongs to a 2024 Brazilian article on training nurses to keep a hospital’s computerised records. The all-versions DOI of TENIR-Gov is 10.5281/zenodo.21264802.",
+    },
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────

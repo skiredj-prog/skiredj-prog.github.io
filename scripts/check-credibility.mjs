@@ -31,4 +31,8 @@ for(const stale of ['REG+ · v5.6.0','Version: 5.6.0 · 726 tests','C3 crash-sto
   assert(!s.includes(stale),'legacy 5.6 claim wrongly presented as 5.7.0: '+stale);
 }
 assert(existsSync('dist/embeds/interactive-architecture.html'),'historical 5.6 artifact removed');
+// Each drawing can be opened on its own, so it states which version it describes.
+for(const [file,version] of [['interactive-architecture-v5.7.0.html','5.7.0'],['interactive-architecture.html','5.6.0']]){
+  assert(readFileSync('dist/embeds/'+file,'utf8').includes(`This walkthrough describes version ${version} and has not been redone for later releases.`),file+': version notice missing');
+}
 console.log('PASS: bilingual v5.7.7 Credibility Journey, 5.7.0 results kept apart, evidence provenance, caveats, interactive simulators, historical 5.6 archive');

@@ -20,7 +20,8 @@ Trois classes :
 | [Consignes de travail](../CLAUDE.md) (EN) | Étapes à suivre avant de modifier une page |
 | [Profil d’interface](../.ux-profile.md) (EN) | Voix, accessibilité, couleurs et formulations interdites |
 | [Contrôles de publication](SITE_RELEASE_GATES.md) (EN) | Vérifications avant et après une mise en ligne, retour arrière |
-| [Registre des actifs](maintenance/ASSET_REGISTRY.md) (EN) | Versions, sources et limites de chaque produit affiché |
+| [Registre des actifs](maintenance/ASSET_REGISTRY.md) (EN) | Versions, sources, limites et écarts ouverts de chaque produit affiché |
+| [Offres payantes](releases/website-offers.md) (EN) | Où changer le prix, la durée et les places de Leap Readiness et de l’Audit Flash |
 | [Magazine](../src/data/magazine/README.md) | Textes sources, routes et génération des PDF |
 
 ## Référence

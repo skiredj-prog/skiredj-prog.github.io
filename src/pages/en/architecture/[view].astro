@@ -1,5 +1,6 @@
 ---
 import ArtifactFrame from "../../../components/ArtifactFrame.astro";
+import { projectStatus } from "../../../data/project-status";
 
 export function getStaticPaths() {
   return [
@@ -54,6 +55,9 @@ const { title, description, kicker, lede, sources, src } = Astro.props;
   src={src}
   openLabel="Open the artifact alone"
 >
+  <p>
+    This artifact predates TENIR-Gov {projectStatus.tenirGov.latest.version}, the current version, and has not been redone since. The state of the current version is on the <a href="/en/status/">Status</a> page.
+  </p>
   {
     view === "demo" && (
       <div class="callout callout-limit">

@@ -3,7 +3,7 @@ title: Concepts
 kicker: Core · continuity under KB3
 description: Definitions, algebra, and gates of TENIR 2.0 carried from the prior rendering line, rendered under KB3, with the vocabulary gaps of the runtime and the manuscript.
 lede: The entry narrative is not the object of the diagnosis. Reconstruct the unit under pressure, fix the scale, formulate TAU, and only then synthesise.
-sources: KB3, maintained rendering target; KB2, prior rendering line (30 March 2026); Casablanca 2026 introduction; manuscript v7.1; RFC-2
+sources: KB3, maintained rendering target; KB2, prior rendering line (30 March 2026); Casablanca 2026 introduction; manuscript v7.2; RFC-2
 ---
 
 <div class="callout callout-note">
@@ -49,7 +49,7 @@ sources: KB3, maintained rendering target; KB2, prior rendering line (30 March 2
 </dl>
 
 <div class="callout callout-limit">
-  <p><strong>Name gap.</strong> Manuscript v7.1, in <a href="https://github.com/skiredj-prog/reg-conformance/blob/main/manuscript/v7.1.md">reg-conformance</a>, defines TAU as Autonomous Unit, the decision-making unit capable of acting, and explicitly declines other expansions of the acronym. An R5 hardening note said instead: TAU is identity, TENIR is fidelity to that identity under pressure. The prior rendering line fixes the bundle of admissible identity. KB3 does not restate TAU and does not close the gap. The manuscript is a later technical specialisation. This page does not raise it to a sovereign definition, and it does not invent a machine-contract name.</p>
+  <p><strong>Name gap.</strong> Manuscript v7.2, in <a href="https://github.com/skiredj-prog/reg-conformance/blob/main/manuscript/v7.2.md">reg-conformance</a>, defines TAU as Autonomous Unit, the decision-making unit capable of acting, and explicitly declines other expansions of the acronym. An R5 hardening note said instead: TAU is identity, TENIR is fidelity to that identity under pressure. The prior rendering line fixes the bundle of admissible identity. KB3 does not restate TAU and does not close the gap. The manuscript is a later technical specialisation. This page does not raise it to a sovereign definition, and it does not invent a machine-contract name.</p>
 </div>
 
 ## Algebra

@@ -834,6 +834,15 @@
       "historic_asset_id": null,
       "finding": "Historical architecture v0.1 proposed, later site references v0.4.",
       "close_when": "Pin normative lineage with versioned artifact/ratification evidence."
+    },
+    {
+      "id": "ARCHITECTURE-DRAWINGS",
+      "severity": "P2",
+      "status": "OPEN",
+      "canonical_asset_id": "gov",
+      "historic_asset_id": null,
+      "finding": "The two interactive architecture drawings describe TENIR-Gov 5.7.0 and 5.6.0, not the current 5.7.7. Each states its own version since 2026-12-24.",
+      "close_when": "A drawing reviewed against the current release replaces both, or both are withdrawn."
     }
   ],
   "dependency_semantics": "dependencies are navigation/context references only, NOT runtime or build-time prerequisites"
