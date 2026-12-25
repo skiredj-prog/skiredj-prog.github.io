@@ -1,6 +1,6 @@
 # TENIR Labs — Operational asset register and release integrity
 
-**Baseline:** 2026-10-25 (site main after PR #31); updated on 2026-12-24 for TENIR-Gov v5.7.7  
+**Baseline:** 2026-10-25 (site main after PR #31); updated on 2026-12-24 for TENIR-Gov v5.7.7 and on 2026-12-25 for REG Conformance v0.7.1  
 **Machine registry:** [`data/asset-registry.v1.json`](../../data/asset-registry.v1.json)  
 **Validator:** [`scripts/check-asset-registry.mjs`](../../scripts/check-asset-registry.mjs)  
 **Evidence class:** editorial/source custody and release-identity controls, **not** technical conformance.
@@ -9,7 +9,7 @@
 
 The website had product names that were underlinked, differently versioned or confused with conceptual working drafts. A historical consolidation from 2026-10-24 also contains X-Ray **v0.5.1**, while the current page reports **v0.2**. Automatic replacement would invent lineage.
 
-The registry follows **16 canonical page entries** in both French and English, plus noncanonical historical/staged items. Its URL, status and version assertions fail CI if the pages diverge. Release references for TENIR-Gov v5.7.7 and REG Conformance v0.6.1 additionally pin the exact public Git tag target SHA; the CI rechecks GitHub's public tag refs on changes and weekly. An annotated tag, such as v5.7.7, also pins its tag object, so a tag created again on the same commit is detected.
+The registry follows **16 canonical page entries** in both French and English, plus noncanonical historical/staged items. Its URL, status and version assertions fail CI if the pages diverge. Release references for TENIR-Gov v5.7.7 and REG Conformance v0.7.1 additionally pin the exact public Git tag target SHA; the CI rechecks GitHub's public tag refs on changes and weekly. An annotated tag, such as v5.7.7, also pins its tag object, so a tag created again on the same commit is detected.
 
 **Never copy the historical zip into the public repo**: it holds old source/build snapshots, not a verified public release. Only its filename, SHA-256, item metadata and documented conflicts are retained here.
 
@@ -55,7 +55,7 @@ GitHub Actions applies these checks on PRs, pushes to `main`, every Monday and m
 - **REG-ARCH:** historical proposal v0.1 and later design references v0.4 must be versioned independently.
 - **Architecture drawings:** the two interactive drawings describe TENIR-Gov 5.7.0 and 5.6.0, not the current release. Each says so in its header. Redraw one for the current release, or withdraw both.
 
-**Additional exclusions:** the offline Workbench signed candidate remains held in private `tenir-reg-demo` PR #4 (stacked on private PR #3). A distinct hosted web demo is published at `https://tenirlabs.cc/tenir-reg-demo/index.html` and tracked as `reg-demo`. A *public explanatory page* at `/portfolio/workbench/` and `/en/portfolio/workbench/` can describe its capabilities and evidence limitations without redistributing the archive. The historical draft site PR #27 is superseded by a branch reconciled with the post-PMO/post-commercial homepage. **Do not infer the ZIP is deployed, independently authenticated or publicly downloadable.** The live banking scenario has its own synthetic-only claims. REG Conformance v0.6.1's 46/46 PASS is restricted to Raft single-host loopback; no C3 or physical multi-host claim. G3.1 experimental PR #72 cannot be promoted into a published TENIR-Gov release by a website metadata change.
+**Additional exclusions:** the offline Workbench signed candidate remains held in private `tenir-reg-demo` PR #4 (stacked on private PR #3). A distinct hosted web demo is published at `https://tenirlabs.cc/tenir-reg-demo/index.html` and tracked as `reg-demo`. A *public explanatory page* at `/portfolio/workbench/` and `/en/portfolio/workbench/` can describe its capabilities and evidence limitations without redistributing the archive. The historical draft site PR #27 is superseded by a branch reconciled with the post-PMO/post-commercial homepage. **Do not infer the ZIP is deployed, independently authenticated or publicly downloadable.** The live banking scenario has its own synthetic-only claims. REG Conformance v0.6.1's 46/46 PASS is restricted to TENIR-Gov v5.6.1 on Raft single-host loopback and does not carry over to v0.7.1; no C3 or physical multi-host claim. G3.1 experimental PR #72 cannot be promoted into a published TENIR-Gov release by a website metadata change.
 
 ## Release-gate rule
 

@@ -70,7 +70,7 @@ export const primaryNav: Record<Locale, PrimaryItem[]> = {
           ],
         },
         {
-          label: "En pilote", links: [
+          label: "Ouvert à un pilote", links: [
             { slug: "portfolio/prevent", href: "/portfolio/prevent/", label: "REG Prevent", hint: "Une exigence à appliquer. Quelles conditions vérifier\u00a0?" },
             { slug: "portfolio/prepare", href: "/portfolio/prepare/", label: "REG Prepare", hint: "Que pouvons-nous réellement démontrer\u00a0?" },
           ],
@@ -178,7 +178,7 @@ export const primaryNav: Record<Locale, PrimaryItem[]> = {
           ],
         },
         {
-          label: "In pilot", links: [
+          label: "Open to pilots", links: [
             { slug: "portfolio/prevent", href: "/en/portfolio/prevent/", label: "REG Prevent", hint: "A requirement to apply. What needs to be checked?" },
             { slug: "portfolio/prepare", href: "/en/portfolio/prepare/", label: "REG Prepare", hint: "What can we actually demonstrate?" },
           ],
