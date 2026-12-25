@@ -1,6 +1,6 @@
 {
   "schema_version": "tenir-labs-asset-registry/v1",
-  "updated_on": "2026-12-24",
+  "updated_on": "2026-12-25",
   "purpose": "Deterministic maintenance contract for public portfolio, not normative accreditation or publication approval",
   "historical_input": {
     "filename": "Tenirlabs-Products-consolidation-20261024.zip",
@@ -289,12 +289,12 @@
         "fr": {
           "route": "/portfolio/xray/",
           "title": "AI Exposure X-Ray",
-          "status": "Prototype X-Ray v0.2 · évaluation interne favorable · non qualifié production"
+          "status": "Prototype X-Ray v0.2 · non publié · non qualifié production"
         },
         "en": {
           "route": "/en/portfolio/xray/",
           "title": "AI Exposure X-Ray",
-          "status": "X-Ray v0.2 prototype · favorable internal assessment · not production-qualified"
+          "status": "X-Ray v0.2 prototype · not published · not production-qualified"
         },
         "claimed_version": "v0.2",
         "version_basis": "site/project-reported prototype; distinct historical v0.5.1 unresolved"
@@ -310,7 +310,7 @@
       "public_artifact_url": null,
       "public_access": "example",
       "claims_scope": [
-        "Editorial examples on site; internal prototype assessment reported"
+        "Editorial examples on site; unpublished prototype"
       ],
       "non_claims": [
         "Editorial examples are not a verified deployed X-Ray engine",
@@ -422,46 +422,49 @@
       "site": {
         "fr": {
           "route": "/portfolio/conformance/",
-          "title": "REG Conformance v0.6.1",
-          "status": "Release v0.6.1 publiée · 46/46 PASS · profil Raft loopback mono-hôte"
+          "title": "REG Conformance v0.7.1",
+          "status": "Suite open source · tag v0.7.1 · sans certification"
         },
         "en": {
           "route": "/en/portfolio/conformance/",
-          "title": "REG Conformance v0.6.1",
-          "status": "v0.6.1 released · 46/46 PASS · single-host loopback Raft profile"
+          "title": "REG Conformance v0.7.1",
+          "status": "Open-source suite · tag v0.7.1 · no certification"
         },
-        "claimed_version": "v0.6.1",
-        "version_basis": "verified public GitHub release tag"
+        "claimed_version": "v0.7.1",
+        "version_basis": "verified public annotated tag; no GitHub release (the latest one is v0.6.1)"
       },
       "version_embedded": null,
       "source_ref": {
         "kind": "release_tag",
         "repository": "skiredj-prog/reg-conformance",
-        "ref": "v0.6.1",
-        "url": "https://github.com/skiredj-prog/reg-conformance/releases/tag/v0.6.1",
-        "verified_via": "GitHub release API 2026-10-25",
-        "commit_sha": "05cb6f83d70388fcc738456bb4d5778d7859f0b1"
+        "ref": "v0.7.1",
+        "url": "https://github.com/skiredj-prog/reg-conformance/releases/tag/v0.7.1",
+        "verified_via": "GitHub tag API 2026-12-25",
+        "tag_object_sha": "6620855d4892f5e9d96cbe343a6d0ed82fe3869b",
+        "commit_sha": "e44c7d5c46d216207400843ab4e063e1d4a587f6"
       },
       "build_ref": {
         "kind": "external_git_release",
         "repository": "skiredj-prog/reg-conformance",
-        "ref": "v0.6.1"
+        "ref": "v0.7.1"
       },
       "test_ref": {
         "status": "release_attested_not_reexecuted_here",
         "url": "https://github.com/skiredj-prog/reg-conformance/releases/tag/v0.6.1",
         "reported_passed": 46,
         "reported_total": 46,
-        "profile": "Raft single-host loopback"
+        "profile": "Raft single-host loopback",
+        "applies_to": "REG Conformance v0.6.1 with TENIR-Gov v5.6.1, not v0.7.1"
       },
       "release_gate": {
         "state": "released_scoped_software",
         "conditions": []
       },
-      "public_artifact_url": "https://github.com/skiredj-prog/reg-conformance/releases/tag/v0.6.1",
+      "public_artifact_url": "https://github.com/skiredj-prog/reg-conformance/releases/tag/v0.7.1",
       "public_access": "release",
       "claims_scope": [
-        "Release reports signed badge and 46/46 PASS limited to Raft single-host loopback"
+        "Open-source test suite at tag v0.7.1; a result applies to one version and one commit",
+        "46/46 PASS belongs to v0.6.1 with TENIR-Gov v5.6.1, limited to Raft single-host loopback"
       ],
       "non_claims": [
         "No C3 guarantee or physical multi-host validation",

@@ -236,18 +236,26 @@ async function selfTest(){
   // Remote tag check, against a fixture instead of the GitHub API.
   const gov=data.assets.find(a=>a.asset_id==='gov').source_ref;
   const conformance=data.assets.find(a=>a.asset_id==='conformance').source_ref;
+  // Both published tags are annotated. The v0.6.1 tag of REG Conformance is lightweight and keeps that case covered.
+  const light=structuredClone(data);
+  const lightRef=light.assets.find(a=>a.asset_id==='conformance').source_ref;
+  Object.assign(lightRef,{ref:'v0.6.1',commit_sha:'05cb6f83d70388fcc738456bb4d5778d7859f0b1'});
+  delete lightRef.tag_object_sha;
   const other='0'.repeat(40);
   const published=()=>({
     ['ref/tags/'+gov.ref]:{type:'tag',sha:gov.tag_object_sha},
     ['tags/'+gov.tag_object_sha]:{type:'commit',sha:gov.commit_sha},
     ['tags/'+other]:{type:'commit',sha:gov.commit_sha},
-    ['ref/tags/'+conformance.ref]:{type:'commit',sha:conformance.commit_sha},
+    ['ref/tags/'+conformance.ref]:{type:'tag',sha:conformance.tag_object_sha},
+    ['tags/'+conformance.tag_object_sha]:{type:'commit',sha:conformance.commit_sha},
+    ['ref/tags/'+lightRef.ref]:{type:'commit',sha:lightRef.commit_sha},
   });
   const remote=(changes={},registry=data)=>validateRemote(registry,async(_repository,route)=>({...published(),...changes})[route]);
-  assert.deepEqual(await remote(),[],'pinned annotated and lightweight tags should validate');
+  assert.deepEqual(await remote(),[],'pinned annotated tags should validate');
+  assert.deepEqual(await remote({},light),[],'a pinned lightweight tag should validate');
   assert((await remote({['ref/tags/'+gov.ref]:{type:'tag',sha:other}})).some(x=>x.includes('tag object')),'must detect a re-created annotated tag');
   assert((await remote({['tags/'+gov.tag_object_sha]:{type:'commit',sha:other}})).some(x=>x.includes('pinned commit')),'must detect a moved annotated tag');
-  assert((await remote({['ref/tags/'+conformance.ref]:{type:'commit',sha:other}})).some(x=>x.includes('pinned commit')),'must detect a moved lightweight tag');
+  assert((await remote({['ref/tags/'+lightRef.ref]:{type:'commit',sha:other}},light)).some(x=>x.includes('pinned commit')),'must detect a moved lightweight tag');
   assert((await remote({['ref/tags/'+gov.ref]:{type:'commit',sha:gov.commit_sha}})).some(x=>x.includes('lightweight')),'must detect an annotated tag replaced by a lightweight one');
   const unpinned=structuredClone(data);
   delete unpinned.assets.find(a=>a.asset_id==='gov').source_ref.tag_object_sha;

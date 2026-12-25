@@ -8,7 +8,7 @@ for (const locale of ['fr','en']) {
   for (const [key,label] of [
     ['explorer','REG Explorer v0.2'],
     ['mediation','REG Mediation'],
-    ['conformance','REG Conformance v0.6.1'],
+    ['conformance','REG Conformance v0.7.1'],
     ['discovery','REG Discovery'],
     ['gov','TENIR-Gov v5.7.7']
   ]) {
@@ -16,8 +16,10 @@ for (const locale of ['fr','en']) {
     assert(productHub.includes(`portfolio/${key}/`),`${locale}: missing product detail route: ${key}`);
   }
   const rel=page(locale,'conformance');
+  assert(rel.includes('https://github.com/skiredj-prog/reg-conformance/releases/tag/v0.7.1'),`${locale}: current conformance tag link missing`);
   assert(rel.includes('https://github.com/skiredj-prog/reg-conformance/releases/tag/v0.6.1'),`${locale}: released conformance link missing`);
-  assert(rel.includes('46/46'),`${locale}: profile tests missing`);
+  // The 46/46 result belongs to v0.6.1 and TENIR-Gov v5.6.1, not to the version on display.
+  assert(/v0\.6\.1[^<]*46\/46[^<]*TENIR-Gov v5\.6\.1/.test(rel),`${locale}: 46/46 must name its version and its subject`);
   assert(/C3/.test(rel),`${locale}: C3 limitation missing`);
   assert(/loopback/.test(rel),`${locale}: Raft qualification boundary missing`);
   const exploration=page(locale,'explorer');

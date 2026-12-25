@@ -22,7 +22,7 @@ const item = (id:string) => portfolio[locale][id];
 const shortStatus = (id:string) => hubStatus(item(id).status);
 const available = ['gov','conformance'].map(item);
 const tiers = [
-  {id:'pilot',label:fr?'En pilote':'In pilot',note:fr?'Démarche cadrée par un document de travail, à tester sur un cas réel avec vous.':'An approach framed by a working draft, to be tested with you on a real case.',entries:['prevent','prepare'].map(item)},
+  {id:'pilot',label:fr?'Ouvert à un pilote':'Open to pilots',note:fr?'Démarche cadrée par un document de travail, à tester sur un cas réel avec vous.':'An approach framed by a working draft, to be tested with you on a real case.',entries:['prevent','prepare'].map(item)},
   {id:'prototype',label:fr?'En prototype':'In prototype',note:fr?'Explorations en cours. Aucune n’est qualifiée pour la production.':'Explorations in progress. None is qualified for production.',entries:['explorer','discovery','mediation','xray','translation'].map(item)},
 ];
 const foundations = ['reg-arch','technical'].map(item);
