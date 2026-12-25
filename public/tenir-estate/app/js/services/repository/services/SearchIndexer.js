@@ -26,12 +26,14 @@ var SearchIndexer = (function() {
     });
     lastInfo.indexed = Object.keys(raw).length;
   }
+  // A version number such as 5.7.7 (or v5.7.7) is one term; everything else is split into words.
+  const TOKEN = /v?\d+(?:\.\d+)+|[a-z0-9À-￿+_-]+/g, VERSION = /^v?(\d+(?:\.\d+)+)$/;
   function terms(query) {
-    const all = fold(query || '').split(/[^a-z0-9À-￿+_-]+/).filter(t => t.length > 1);
+    const all = (fold(query || '').match(TOKEN) || []).map(t => t.replace(VERSION, '$1').replace(/^[-_]+/, '')).filter(t => t.length > 1);
     const kept = all.filter(t => !STOP.has(t));
     return (kept.length ? kept : all).map(t => (t.length > 4 && t.endsWith('s')) ? t.slice(0, -1) : t);
   }
-  function rx(t) { return new RegExp('(^|[^a-z0-9])' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'); }
+  function rx(t) { return new RegExp('(^|[^a-z0-9])' + (VERSION.test(t) ? 'v?' : '') + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'); }
   function count(re, s, cap) { let n = 0; re.lastIndex = 0; while (n < cap && re.exec(s)) n++; return n; }
 
   function snippet(d, res, n) {
@@ -42,7 +44,7 @@ var SearchIndexer = (function() {
     const a = Math.max(0, pos - 90), b = Math.min(src.length, pos + 230);
     let html = esc(src.slice(a, b)), fpiece = fold(esc(src.slice(a, b)));
     const marks = [];
-    res.forEach(re => { re.lastIndex = 0; let m; while ((m = re.exec(fpiece))) { const s = m.index + m[1].length; if (fpiece[s - 1] === '&') continue; let e = s; while (e < fpiece.length && /[a-z0-9À-￿_-]/.test(fpiece[e])) e++; marks.push([s, e]); } });
+    res.forEach(re => { re.lastIndex = 0; let m; while ((m = re.exec(fpiece))) { const s = m.index + m[1].length; if (fpiece[s - 1] === '&') continue; let e = m.index + m[0].length; while (e < fpiece.length && /[a-z0-9À-￿_-]/.test(fpiece[e])) e++; marks.push([s, e]); } });
     marks.sort((p, q) => q[0] - p[0]);
     let last = Infinity;
     marks.forEach(([s, e]) => { if (e <= last) { html = html.slice(0, s) + '<mark>' + html.slice(s, e) + '</mark>' + html.slice(e); last = s; } });

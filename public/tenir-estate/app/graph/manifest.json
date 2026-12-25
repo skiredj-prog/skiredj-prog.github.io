@@ -3,7 +3,7 @@
  "version": "1.0.0",
  "schema": "3",
  "created": "2026-07-22T14:00:00Z",
- "modified": "2026-11-23T00:00:00Z",
+ "modified": "2026-12-24T00:00:00Z",
  "sources": [
   {
    "type": "ontology",
@@ -18,5 +18,5 @@
  ],
  "storage": "json",
  "platform": "Tenir-Estate",
- "release": "public-2026-11-23"
+ "release": "public-2026-12-24"
 }

@@ -1436,6 +1436,174 @@
    "from": "estate.claude_syllabus_architecte_stratege_tenir",
    "to": "concept.reverse_cycle",
    "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_exclusions_concept.tenir",
+   "from": "reference.tenir_gov_577_exclusions",
+   "to": "concept.tenir",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_exclusions_concept.tenir_gov",
+   "from": "reference.tenir_gov_577_exclusions",
+   "to": "concept.tenir_gov",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_exclusions_concept.hold",
+   "from": "reference.tenir_gov_577_exclusions",
+   "to": "concept.hold",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_scope_concept.tenir",
+   "from": "reference.tenir_gov_577_scope",
+   "to": "concept.tenir",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_scope_concept.reg",
+   "from": "reference.tenir_gov_577_scope",
+   "to": "concept.reg",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_scope_concept.tenir_gov",
+   "from": "reference.tenir_gov_577_scope",
+   "to": "concept.tenir_gov",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_scope_concept.evidence",
+   "from": "reference.tenir_gov_577_scope",
+   "to": "concept.evidence",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_scope_concept.conformance",
+   "from": "reference.tenir_gov_577_scope",
+   "to": "concept.conformance",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.tenir",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.tenir",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.tau",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.tau",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.pressure",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.pressure",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.capacity",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.capacity",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.tenir_gov",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.tenir_gov",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.hold",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.hold",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.reconciliation",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.reconciliation",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.fail_closed",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.fail_closed",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.evidence",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.evidence",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_guide_concept.velocity",
+   "from": "reference.tenir_gov_577_guide",
+   "to": "concept.velocity",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_caller_contract_concept.tenir",
+   "from": "reference.tenir_gov_577_caller_contract",
+   "to": "concept.tenir",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_caller_contract_concept.tau",
+   "from": "reference.tenir_gov_577_caller_contract",
+   "to": "concept.tau",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_caller_contract_concept.pressure",
+   "from": "reference.tenir_gov_577_caller_contract",
+   "to": "concept.pressure",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_caller_contract_concept.capacity",
+   "from": "reference.tenir_gov_577_caller_contract",
+   "to": "concept.capacity",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_caller_contract_concept.reg",
+   "from": "reference.tenir_gov_577_caller_contract",
+   "to": "concept.reg",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_caller_contract_concept.tenir_gov",
+   "from": "reference.tenir_gov_577_caller_contract",
+   "to": "concept.tenir_gov",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.tenir_gov_577_caller_contract_concept.hold",
+   "from": "reference.tenir_gov_577_caller_contract",
+   "to": "concept.hold",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.reg_glossary_v1_concept.tenir",
+   "from": "reference.reg_glossary_v1",
+   "to": "concept.tenir",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.reg_glossary_v1_concept.reg",
+   "from": "reference.reg_glossary_v1",
+   "to": "concept.reg",
+   "type": "mentions"
+  },
+  {
+   "id": "e_reference.reg_glossary_v1_concept.evidence",
+   "from": "reference.reg_glossary_v1",
+   "to": "concept.evidence",
+   "type": "mentions"
   }
  ]
 }

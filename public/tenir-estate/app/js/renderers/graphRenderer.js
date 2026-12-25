@@ -79,6 +79,9 @@ var graphRenderer = (function(){
       const a = rank(p), b = rank(q);
       return a[0] - b[0] || a[1] - b[1] || (a[2] < b[2] ? 1 : a[2] > b[2] ? -1 : 0);
     });
+    // A piece can carry two links to the same concept (a mention and a curated relation): draw it once, strongest link kept.
+    const drawn = new Set();
+    ev = ev.filter(e => !drawn.has(e.from) && drawn.add(e.from));
     const total = ev.length;
     if (pinArtifact) ev = ev.filter(e => e.from === pinArtifact).concat(ev.filter(e => e.from !== pinArtifact));
     ev = ev.slice(0, MAX_EVIDENCE);

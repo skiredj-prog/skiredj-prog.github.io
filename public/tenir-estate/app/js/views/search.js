@@ -9,10 +9,14 @@ var searchView = (function(){
       if (!q) { resultsDiv.innerHTML=''; return; }
       const results = searchService.search(graph, q);
       const info = SearchIndexer.info();
+      if (!info.terms.length) {
+        resultsDiv.innerHTML = '<div class="detail-empty" style="margin-top:0">Type at least one word of two letters or more, or a version number such as 5.7.7.</div>';
+        return;
+      }
       if (!results.length) {
         resultsDiv.innerHTML = '<div class="detail-empty" style="margin-top:0">No artifact or concept contains ' +
           info.terms.map(t => '“' + esc(t) + '”').join(' or ') + '.' +
-          (info.indexed ? '' : '<br><br>The full-text index (graph/search_index.js) is not loaded: only titles and excerpts were searched. Run build_search_index.py.') + '</div>';
+          (info.indexed ? '' : '<br><br>The full-text index (graph/search_index.js) is not loaded: only titles and excerpts were searched. Reload the page to load it.') + '</div>';
         return;
       }
       const head = '<div class="r-count">' + results.length + (results.length === 60 ? '+' : '') + ' result' + (results.length === 1 ? '' : 's') +
@@ -22,7 +26,7 @@ var searchView = (function(){
         const family = (r.tags || []).find(t => /^\d\d_/.test(t));
         const kind = r.type === 'concept' ? 'CONCEPT' : (family ? family.replace(/_/g, ' ') : 'ARTIFACT');
         const url = r.properties && r.properties.url;
-        const open = url ? '<a class="r-open" href="' + encodeURI(url).replace(/#/g, '%23') + '" target="_blank" rel="noopener">open ↗</a>' : '';
+        const open = url ? '<a class="r-open" href="' + graph.href(url) + '" target="_blank" rel="noopener">open ↗</a>' : '';
         const snippet = hit.snippet || (r.type === 'concept' ? 'concept node — see Explore Ontology' : 'no text indexed');
         return '<div class="result" role="button" tabindex="0" data-id="'+esc(r.id)+'"><span class="r-title">'+esc(r.label)+'</span><span class="r-group">'+esc(kind)+'</span>'+open+
           '<div class="r-snippet">'+snippet+'</div></div>';
