@@ -1,4 +1,5 @@
 import { offersFor } from './offers';
+import { missionsFor, missionsPage } from './missions';
 import { portfolio, portfolioHubs, profilePath } from './portfolio';
 import { url, type Locale } from './site';
 
@@ -6,6 +7,8 @@ export interface ContactTopic {
   title: string;
   href: string;
   subject?: string;
+  /** Replaces the default question asked for a service. */
+  prompt?: string;
 }
 
 // Public page context only. Contact text is never put in a URL.
@@ -28,6 +31,14 @@ export function portfolioTopics(locale: Locale) {
     href: url(flash.href),
     subject: fr ? 'Audit Flash · Demande de devis' : 'Audit Flash · Quote request',
   };
+  for (const mission of missionsFor(locale)) {
+    topics[mission.id] = {
+      title: mission.name,
+      href: url(missionsPage[locale].href) + '#' + mission.id,
+      subject: mission.name + ' · ' + mission.enquiry,
+      prompt: mission.prompt,
+    };
+  }
   return topics;
 }
 

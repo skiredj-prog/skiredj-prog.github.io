@@ -1,4 +1,5 @@
 ---
+import MissionList from "../../components/MissionList.astro";
 import Base from "../../layouts/Base.astro";
 import ResponsibilityVisuals from "../../components/ResponsibilityVisuals.astro";
 import SectorGovernanceMap from "../../components/SectorGovernanceMap.astro";
@@ -31,6 +32,7 @@ const { Content, frontmatter } = mod;
 
 <Base locale="en" slug={slug!} {...frontmatter}>
   <Content />
+  {slug === 'services' && <MissionList locale="en" />}
   {slug === 'actors' && <ResponsibilityVisuals kind="actors" locale="en" />}
   {slug === 'cases' && <><ExecutionBoundaryVideo locale="en" /><ResponsibilityVisuals kind="cases" locale="en" /><SectorGovernanceMap sector={sectorCasesEn['banque-assurance']} locale="en" /><SectorGovernanceMap sector={sectorCasesEn['transport-mobilite']} locale="en" /></>}
 </Base>

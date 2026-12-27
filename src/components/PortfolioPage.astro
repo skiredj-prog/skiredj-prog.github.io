@@ -1,6 +1,7 @@
 ---
 import '../styles/portfolio.css';
 import OfferCards from './OfferCards.astro';
+import { missionsPage } from '../data/missions';
 import PortfolioMatrix from './PortfolioMatrix.astro';
 import { portfolioAccess } from '../data/portfolioAccess';
 import { portfolio, portfolioHubs, hubStatus, profilePath, type PortfolioLocale } from '../data/portfolio';
@@ -71,8 +72,9 @@ const actionNote = entry?.nextHref === '/contact/' || entry?.nextHref === '/en/c
     {page==='products'&&<>
       <PortfolioMatrix locale={locale} />
       <section class="pf-tier pf-tier-available" aria-labelledby="pf-available-title">
-        <header class="pf-tier-head"><h2 id="pf-available-title">{fr?'Prestations':'Services'}</h2><p>{fr?'Deux missions indépendantes, selon la décision à prendre.':'Choose either service based on the decision you need to make.'}</p></header>
+        <header class="pf-tier-head"><h2 id="pf-available-title">{fr?'Prestations':'Services'}</h2><p>{fr?'Deux points d’entrée indépendants, puis cinq missions sur devis.':'Two independent starting points, then five quoted services.'}</p></header>
         <OfferCards locale={locale} />
+        <p class="pf-when"><a href={url(missionsPage[locale].href)}>{fr ? 'Voir les cinq autres missions : atelier, conseil et essais' : 'See five more services: workshop, advisory and testing'} <span aria-hidden="true">→</span></a></p>
         <p class="pf-when">
           {fr ? 'Quand utiliser Leap Readiness ?' : 'When to use Leap Readiness'}
           {stagesFor(locale,'diagnostic').map(stage => <> · <a href={url(stagesPage+'#'+stage.id)}>{stage.name}</a></>)}

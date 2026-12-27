@@ -6,6 +6,7 @@
 // "Approche & Méthode" keeps its page and now sits under Produits, with how we work.
 import type { Locale, NavItem } from "./site";
 import { offersFor } from "./offers";
+import { missionsPage } from "./missions";
 
 export type Section = "comprendre" | "produits" | "demos" | "credibilite";
 
@@ -61,7 +62,7 @@ export const primaryNav: Record<Locale, PrimaryItem[]> = {
       overview: "Tous les produits",
       groups: [
         {
-          label: "Prestations", links: offersFor("fr"),
+          label: "Prestations", links: [...offersFor("fr"), missionsPage.fr],
         },
         {
           label: "Logiciels publiés", links: [
@@ -169,7 +170,7 @@ export const primaryNav: Record<Locale, PrimaryItem[]> = {
       overview: "All products",
       groups: [
         {
-          label: "Services", links: offersFor("en"),
+          label: "Services", links: [...offersFor("en"), missionsPage.en],
         },
         {
           label: "Published software", links: [
@@ -273,6 +274,7 @@ const sectionBySlug: Record<string, Section> = {
   souverainete: "comprendre", sovereignty: "comprendre",
   // Produits: offers, services and how an engagement runs.
   offre: "produits", offer: "produits", "audit-flash": "produits",
+  missions: "produits", services: "produits",
   "produits-et-services": "produits", "products-and-services": "produits",
   "processus-et-roles": "produits",
   "parcours/activite": "produits", "start/business": "produits",
@@ -435,6 +437,7 @@ export const footerGroups: Record<Locale, FooterGroup[]> = {
       id: "produits", label: "Produits", links: [
         { slug: "portfolio/products", href: "/portfolio/products/", label: "Tous les produits" },
         ...offersFor("fr"),
+        missionsPage.fr,
         { slug: "portfolio/gov", href: "/portfolio/gov/", label: "TENIR-Gov" },
         { slug: "portfolio/conformance", href: "/portfolio/conformance/", label: "REG Conformance" },
         { slug: "portfolio/prevent", href: "/portfolio/prevent/", label: "REG Prevent" },
@@ -504,6 +507,7 @@ export const footerGroups: Record<Locale, FooterGroup[]> = {
       id: "produits", label: "Products", links: [
         { slug: "portfolio/products", href: "/en/portfolio/products/", label: "All products" },
         ...offersFor("en"),
+        missionsPage.en,
         { slug: "portfolio/gov", href: "/en/portfolio/gov/", label: "TENIR-Gov" },
         { slug: "portfolio/conformance", href: "/en/portfolio/conformance/", label: "REG Conformance" },
         { slug: "portfolio/prevent", href: "/en/portfolio/prevent/", label: "REG Prevent" },
