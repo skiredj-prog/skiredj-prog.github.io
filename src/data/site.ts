@@ -229,6 +229,7 @@ const frToEn: Record<string, string> = {
   "demonstrations/journal": "/en/demos/log/",
   offre: "/en/offer/",
   "audit-flash": "/en/audit-flash/",
+  missions: "/en/services/",
   "offre/exemple": "/en/offer/example/",
   souverainete: "/en/sovereignty/",
   "produits-et-services": "/en/products-and-services/",

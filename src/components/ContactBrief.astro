@@ -75,6 +75,8 @@ const topics=portfolioTopics(locale);
     const fallback = form.querySelector<HTMLElement>('[data-brief-fallback]')!;
     const longNote = form.querySelector<HTMLElement>('[data-brief-long]')!;
     const transferKey = 'tenir-contact-language-transfer';
+    const servicePrompt = form.querySelector<HTMLElement>('[data-service-prompt]')!;
+    const defaultPrompt = servicePrompt.textContent;
     const currentTopic = () => topicId ? topics[topicId] : null;
     const selected = (field: HTMLSelectElement) => field.selectedOptions[0]?.textContent || '';
 
@@ -85,6 +87,7 @@ const topics=portfolioTopics(locale);
         topicLink.textContent = topic.title;
         topicLink.href = topic.href;
       }
+      servicePrompt.textContent = topic?.prompt || defaultPrompt;
       topicHolder.hidden = !topic;
       section.querySelectorAll<HTMLElement>('[data-general]').forEach(el => el.hidden = service);
       section.querySelectorAll<HTMLElement>('[data-service-prompt]').forEach(el => el.hidden = !service);

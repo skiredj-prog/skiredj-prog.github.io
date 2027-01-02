@@ -1,6 +1,7 @@
 ---
 import '../styles/marketing-home.css';
 import OfferCards from './OfferCards.astro';
+import { missionsPage } from '../data/missions';
 import { url, type Locale } from '../data/site';
 
 interface Props { locale: Locale }
@@ -154,6 +155,7 @@ const t = fr ? {
     <div class="ml-wrap">
       <div class="ml-section-top"><span class="ml-kicker">{t.promise}</span><h2 id="ml-offerings-title">{t.solutions}</h2><p>{t.solutionsSub}</p></div>
       <OfferCards locale={locale} />
+      <p class="ml-assessment-link"><a href={url(missionsPage[locale].href)}>{fr ? 'Voir les cinq autres missions : atelier, conseil et essais' : 'See five more services: workshop, advisory and testing'} <span aria-hidden="true">→</span></a></p>
       <p class="ml-assessment-link">
         {fr ? 'Vous hésitez ? ' : 'Unsure where to start? '}
         <a href={pathway + '?start=1'}>{fr ? 'Faites l’auto-évaluation gratuite en cinq minutes' : 'Take the free five-minute self-assessment'} →</a>
