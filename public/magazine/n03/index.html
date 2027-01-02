@@ -28,15 +28,19 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fond);color:var(--encre);font:400 18px/1.62 var(--texte);overflow-wrap:break-word}
 a{color:var(--sarcelle);text-underline-offset:4px;text-decoration-thickness:1px}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--terre);outline-offset:3px;border-radius:4px}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.saut{position:absolute;left:-9999px;top:8px;z-index:9;background:var(--fond);color:var(--encre);padding:11px 18px;font-weight:700}
+.saut:focus{left:16px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{font-size:11.5pt}h2,h3,.rub{break-after:avoid}p{orphans:3;widows:3}tr,li,.encart p,.chiffres>div,.cartes>*{break-inside:avoid}nav{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
+<a class="saut" href="#contenu">Aller au contenu</a>
 <header>
 <div style="max-width:1240px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between">
 <a href="#haut" style="font:800 23px/1.3 var(--titre);letter-spacing:.14em;text-decoration:none">TENIR</a>
-<nav aria-label="Navigation" style="display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;font-weight:600">
+<nav aria-label="Navigation" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font-size:15px;font-weight:600">
 <a href="#parcours" style="color:var(--encre)">Le numéro</a>
 <span style="color:var(--doux);font-weight:400">Numéros précédents :</span>
 <a href="https://tenirlabs.cc/magazine/n02/" style="text-decoration:none">N° 02</a>
@@ -84,6 +88,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--terre);outline-off
 </div>
 </div>
 </header>
+<main id="contenu" tabindex="-1">
 
 <style>
 section{max-width:771px;margin:0 auto;padding:50px 16px 46px}
@@ -113,7 +118,7 @@ p{margin:0 0 20px}
 <style>
 .plan{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait)}
 .plan li{display:flex;gap:18px;padding:11px 0;border-bottom:1px solid var(--trait)}
-.plan span{color:var(--terre);font-weight:700;font-variant-numeric:tabular-nums}
+.plan span{color:var(--sarcelle);font-weight:700;font-variant-numeric:tabular-nums}
 .plan a{color:var(--encre);font-weight:600;text-decoration:none}
 .plan a:hover{text-decoration:underline}
 </style>
@@ -268,7 +273,7 @@ details p:last-child{margin:0}
 <style>
 .regles{margin:0 0 22px;padding-left:26px}
 .regles li{margin:0 0 12px;padding-left:5px}
-.regles li::marker{color:var(--terre);font-weight:700}
+.regles li::marker{color:var(--sarcelle);font-weight:700}
 </style>
 <section id="r07">
 <div class="filet"></div>
@@ -448,6 +453,7 @@ footer p{margin:0 0 10px}
 </div>
 </section>
 
+</main>
 <footer><div>
 <p><strong>TENIR N° 03</strong> · Édition web de janvier 2027, en français.</p>
 <p>Faits sourcés, scènes fictives signalées et propositions éditoriales distinguées. Une erreur signalée est corrigée en ligne, avec sa date.</p>
