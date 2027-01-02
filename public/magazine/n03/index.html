@@ -305,7 +305,9 @@ details p:last-child{margin:0}
 <tr><th scope="row">Scénarios d'origine</th><td data-t="Règlements effectués">29 sur 30</td><td data-t="Payé pour 21 058 € dus">19 928 €</td><td data-t="Doubles paiements">0</td></tr>
 <tr><th scope="row">Un scénario corrigé</th><td data-t="Règlements effectués">30 sur 30</td><td data-t="Payé pour 21 058 € dus">21 058 €</td><td data-t="Doubles paiements">0</td></tr>
 </tbody></table></div>
+<p class="src" style="color:var(--doux)">Montants payés, avant déduction d'un remboursement de 1 020 €.</p>
 <p>L'écart tient à un seul scénario. Deux échéances y étaient écrites à l'identique, et le prototype a refusé la seconde. Nous avons ensuite daté cette échéance et rejoué la série. Le 30 sur 30 vient donc d'un scénario modifié après le premier résultat.</p>
+<p>Le remboursement change aussi la lecture. Dans chaque série, un paiement de 1 020 € a ensuite été rendu en entier. Si l'on considère qu'il rouvre la dette, le résultat net est de 28 sur 30 et 18 908 € pour les scénarios d'origine, avec 2 150 € encore dus. Il est de 29 sur 30 et 20 038 € pour le scénario corrigé, avec 1 020 € encore dus. Quand un remboursement peut viser plusieurs dettes, l'outil de rapprochement n'en choisit plus une arbitrairement. Il signale un litige et donne les bornes du reste dû. Ses 25 essais réussissent.</p>
 <div class="encart">
 <h3 style="margin-top:0">Note de méthode</h3>
 <p>Les 18 histoires sont des scénarios écrits à la main, avec un fournisseur inventé. Ce ne sont pas des données de production.</p>
@@ -317,7 +319,7 @@ details p:last-child{margin:0}
 <li>une coupure pendant l'envoi, puis un redémarrage ;</li>
 <li>un contrôle indisponible, et un essai pour aller à la banque sans passer par lui.</li>
 </ul>
-<p>La reprise explicite et le retrait d'une règle en cours de service ont été éprouvés à part, hors des 18 histoires.</p>
+<p>La reprise explicite et le retrait d'une règle en cours de service ont été éprouvés à part, hors des 18 histoires. Ces essais ont révélé deux défauts : des envois partis sans décision de reprise valable, et une règle retirée qui pouvait redevenir active après un redémarrage. Ces deux défauts sont corrigés dans une version de laboratoire. Une revue faite par une IA recommande de clore ce cycle d'essais. Il manque encore une relecture humaine signée. Ni l'intégration ni la mise en production ne sont autorisées.</p>
 <p style="margin-bottom:8px"><strong>Ce que le banc ne simule pas</strong></p>
 <ul style="margin:0 0 18px;padding-left:20px">
 <li>les cinq paliers ci-dessus, qui restent une proposition ;</li>
