@@ -60,3 +60,9 @@ Points à connaître :
 - les illustrations photographiques sont générées par IA ; celle de la section « La membrane » contient du texte en anglais ;
 - la source IETF citée (brouillon `draft-ietf-httpapi-idempotency-key-header-07`, octobre 2025) est à revérifier avant toute réimpression ;
 - la page d’avis (`/magazine/avis/`) reste propre au N° 01 : le N° 02 n’y renvoie pas.
+
+## N° 03 — « La seconde chance » (janvier 2027)
+
+Édition web en français, servie telle quelle depuis `public/magazine/n03/index.html` sur `/magazine/n03/`. La page est autonome : texte, styles, couverture vectorielle et polices (`public/magazine/n03/fonts/`) y sont réunis. `partage.jpg` est l’image de partage (1200 × 630). Pas de PDF, ni d’édition anglaise ou arabe. L’accueil du magazine y renvoie depuis `src/components/magazine/Home.astro`.
+
+Points datés, à revérifier avant toute réimpression : bilan des peines alternatives (20 novembre 2026), calendrier du règlement (UE) 2026/1744.

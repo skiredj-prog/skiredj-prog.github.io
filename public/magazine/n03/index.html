@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TENIR N° 03 : La seconde chance</title>
+<meta name="description" content="Une porte de prison, un score de récidive et un agent IA qui demande à reprendre le travail.">
+<link rel="canonical" href="https://tenirlabs.cc/magazine/n03/">
+<link rel="icon" href="https://tenirlabs.cc/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0b1b33">
+<meta property="og:title" content="TENIR N° 03 : La seconde chance">
+<meta property="og:description" content="Une porte de prison, un score de récidive et un agent IA qui demande à reprendre le travail.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tenirlabs.cc/magazine/n03/">
+<meta property="og:image" content="https://tenirlabs.cc/magazine/n03/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--fond:#fff;--encre:#0f2747;--doux:#4d5a6e;--trait:#cfdbe0;--sarcelle:#0e6b70;--carte:#e9eff8;--sable:#f5e9e1;--terre:#c4763f;--nuit:#0b1b33;--peche:#ebb086;--titre:"Fraunces",Georgia,"Times New Roman",serif;--texte:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:#0e1726;--encre:#e8edf5;--doux:#aab6c8;--trait:#2b3a52;--sarcelle:#6fc7c6;--carte:#18253b;--sable:#33261e;--terre:#d98f5c;--nuit:#081223}}
+:root[data-theme="dark"]{--fond:#0e1726;--encre:#e8edf5;--doux:#aab6c8;--trait:#2b3a52;--sarcelle:#6fc7c6;--carte:#18253b;--sable:#33261e;--terre:#d98f5c;--nuit:#081223}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 18px/1.62 var(--texte);overflow-wrap:break-word}
+a{color:var(--sarcelle);text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--terre);outline-offset:3px;border-radius:4px}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.saut{position:absolute;left:-9999px;top:8px;z-index:9;background:var(--fond);color:var(--encre);padding:11px 18px;font-weight:700}
+.saut:focus{left:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{font-size:11.5pt}h2,h3,.rub{break-after:avoid}p{orphans:3;widows:3}tr,li,.encart p,.chiffres>div,.cartes>*{break-inside:avoid}nav{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header>
+<div style="max-width:1240px;margin:0 auto;padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between">
+<a href="#haut" style="font:800 23px/1.3 var(--titre);letter-spacing:.14em;text-decoration:none">TENIR</a>
+<nav aria-label="Navigation" style="display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font-size:15px;font-weight:600">
+<a href="#parcours" style="color:var(--encre)">Le numéro</a>
+<span style="color:var(--doux);font-weight:400">Numéros précédents :</span>
+<a href="https://tenirlabs.cc/magazine/n02/" style="text-decoration:none">N° 02</a>
+<a href="https://tenirlabs.cc/magazine/n01/" style="text-decoration:none">N° 01</a>
+</nav>
+</div>
+<div id="haut" style="background:var(--nuit);color:#fff">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:stretch">
+<figure style="margin:0;flex:1 1 460px;min-width:0;position:relative;display:flex">
+<svg viewBox="0 0 620 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Une personne avec un sac se tient sur le seuil d'une grande porte ouverte sur la lumière. Au mur, un petit voyant affiche le signe pause." style="display:block;width:100%;height:100%;min-height:260px">
+<defs>
+<linearGradient id="mur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b3154"/><stop offset="1" stop-color="#102240"/></linearGradient>
+<linearGradient id="jour" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b98d"/><stop offset=".6" stop-color="#fbe0c4"/><stop offset="1" stop-color="#fff4e6"/></linearGradient>
+<linearGradient id="sol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe0c4" stop-opacity=".95"/><stop offset="1" stop-color="#ebb086" stop-opacity=".12"/></linearGradient>
+</defs>
+<rect width="620" height="440" fill="url(#mur)"/>
+<rect y="330" width="620" height="110" fill="#0b1a31"/>
+<path d="M250 330H400L520 440H130Z" fill="url(#sol)"/>
+<rect x="250" y="62" width="150" height="268" fill="url(#jour)"/>
+<path d="M400 62L470 34V362L400 330Z" fill="#27436d"/>
+<path d="M400 62L470 34V362L400 330Z" fill="none" stroke="#3b5c8c" stroke-width="2"/>
+<circle cx="458" cy="204" r="4.5" fill="#ebb086"/>
+<path d="M312 332H340L364 440H262Z" fill="#0b1a31" opacity=".55"/>
+<g fill="#0b1a31">
+<circle cx="326" cy="196" r="15"/>
+<path d="M303 236Q303 216 326 216Q349 216 349 236V284H341V334H329V290H323V334H311V284H303Z"/>
+<rect x="349" y="268" width="25" height="28" rx="4"/>
+<path d="M343 236L360 270" stroke="#0b1a31" stroke-width="8" stroke-linecap="round"/>
+</g>
+<circle cx="172" cy="176" r="22" fill="none" stroke="#ebb086" stroke-width="3"/>
+<path d="M166 167V185M178 167V185" stroke="#ebb086" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
+<figcaption style="position:absolute;left:12px;bottom:12px;background:rgba(11,27,51,.88);color:#fff;font-size:13px;font-weight:600;line-height:1.4;padding:6px 13px;border-radius:99px">Illustration · scène imaginaire</figcaption>
+</figure>
+<div style="flex:1 1 440px;min-width:0;padding:clamp(32px,5vw,60px) clamp(16px,2.4vw,32px)">
+<p style="margin:0 0 14px;color:var(--peche);font-size:13.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">N° 03 · Édition web · janvier 2027</p>
+<h1 style="margin:0 0 14px;font:800 clamp(38px,5vw,54px)/1.08 var(--titre);text-wrap:balance">La seconde chance</h1>
+<p style="margin:0 0 14px;font:600 clamp(22px,2.6vw,27px)/1.3 var(--titre)">Qui la donne, sur quelles preuves&nbsp;?</p>
+<p style="margin:0 0 26px;color:var(--peche);font:600 clamp(18px,2vw,21px)/1.42 var(--titre)">Une porte de prison, un score de récidive et un agent IA qui demande à reprendre le travail.</p>
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:10px">
+<a href="#edito" style="background:var(--peche);color:#0b1b33;font-size:16px;font-weight:700;text-decoration:none;padding:11px 20px;border-radius:99px">Lire le numéro <span aria-hidden="true">↓</span></a>
+<a href="#sources" style="border:2px solid #93a0b5;color:#fff;font-size:16px;font-weight:700;text-decoration:none;padding:9px 18px;border-radius:99px">Voir les sources</a>
+</p>
+</div>
+</div>
+</div>
+</header>
+<main id="contenu" tabindex="-1">
+
+<style>
+section{max-width:771px;margin:0 auto;padding:50px 16px 46px}
+section+style+section>.filet,.filet{height:1px;background:var(--trait);margin:-50px 0 48px}
+.rub{margin:0 0 14px;color:var(--sarcelle);font-size:13.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+h2{margin:0 0 18px;font:800 clamp(29px,4.4vw,39px)/1.18 var(--titre);text-wrap:balance}
+h3{margin:34px 0 12px;font:700 23px/1.3 var(--titre)}
+p{margin:0 0 20px}
+.encart{background:var(--sable);border-radius:6px;padding:20px 21px;margin:24px 0}
+.encart p:last-child{margin:0}
+.src{font-size:16px}
+</style>
+<section id="edito">
+<p class="rub">TENIR · N° 03</p>
+<h2>Édito : Le jour d'après</h2>
+<p>Imaginez une porte qui s'ouvre un lundi matin. Un homme sort avec un sac, un papier et une adresse. La peine est finie. Pourtant, tout reste à prouver : au propriétaire, à l'employeur, parfois à sa propre famille. Personne ne lui a dit quelle preuve suffirait, ni qui la jugerait.</p>
+<p>Dans un bureau, le même jour, un agent IA vient d'être suspendu. Il a payé deux fois la même aide. L'équipe a corrigé la règle et tout le monde aimerait le relancer avant le soir. Là non plus, personne n'a écrit ce qu'il faut démontrer pour reprendre.</p>
+<p>Ces deux scènes sont inventées. Elles posent la même question : après une faute, comment rend-on la confiance ? La réinsertion y travaille depuis longtemps, avec des paliers, des accompagnateurs, des échecs et des recours. La gouvernance de l'IA a déjà des cadres. Celle de l'exécution, quand un agent agit, s'arrête et reprend, commence à peine.</p>
+<p>Le parallèle éclaire, à condition de ne jamais confondre les deux. Une personne a des droits, une dignité et un avenir. Un agent IA a des permissions. À la première, on doit une seconde chance.</p>
+<p>Au second, on ne doit pas de seconde chance. On lui doit autre chose : que sa suspension ne soit pas un oubli, que sa reprise ne soit pas un automatisme, et que la décision de reprise soit nommée, datée, signée, révocable, et vérifiable par ceux qui auront à en répondre.</p>
+<p>Les personnes touchées, elles, ont droit à des garanties. L'agent n'a pas de droit à la reprise. Cette différence est la colonne vertébrale de ce numéro.</p>
+<p style="margin:34px 0;padding-left:20px;border-left:4px solid var(--terre);font:600 clamp(21px,2.8vw,25px)/1.42 var(--titre)">Une évolution de politique ne doit jamais effacer silencieusement une responsabilité née sous la politique précédente.</p>
+<p style="font-weight:600">Aziz Skiredj · TENIR Labs, Casablanca</p>
+<div class="encart"><p><strong>Notre engagement de lecture.</strong> Les chiffres viennent de travaux cités. Les scènes inventées sont signalées. Les propositions de TENIR sont présentées comme telles. TENIR Labs développe aussi des outils de contrôle de l'IA : ce lien d'intérêt est explicite. Les résultats de TENIR cités en rubrique 07 restent des résultats de laboratoire sur banque simulée, non une validation de production.</p></div>
+</section>
+
+<style>
+.plan{list-style:none;margin:0;padding:0;border-top:1px solid var(--trait)}
+.plan li{display:flex;gap:18px;padding:11px 0;border-bottom:1px solid var(--trait)}
+.plan span{color:var(--sarcelle);font-weight:700;font-variant-numeric:tabular-nums}
+.plan a{color:var(--encre);font-weight:600;text-decoration:none}
+.plan a:hover{text-decoration:underline}
+</style>
+<section id="parcours">
+<div class="filet"></div>
+<p class="rub">Parcours de lecture</p>
+<h2>De la faute à la confiance</h2>
+<ol class="plan">
+<li><span>01</span><a href="#r01">Trois chiffres, trois précautions</a></li>
+<li><span>02</span><a href="#r02">Le parallèle, et sa limite</a></li>
+<li><span>03</span><a href="#r03">Le score et la personne</a></li>
+<li><span>04</span><a href="#r04">La même alerte, pas la même injustice</a></li>
+<li><span>05</span><a href="#r05">Maroc : du jugement à la porte qui s'ouvre</a></li>
+<li><span>06</span><a href="#r06">L'agent demande à reprendre</a></li>
+<li><span>07</span><a href="#r07">Rendre la main par paliers</a></li>
+<li><span>08</span><a href="#r08">Et à l'agent, que doit-on ?</a></li>
+<li><span>09</span><a href="#r09">Le contrôle peut-il fabriquer l'échec ?</a></li>
+<li><span>10</span><a href="#r10">Le droit de ne plus être son dossier</a></li>
+<li><span>11</span><a href="#r11">Six questions avant de suivre une machine</a></li>
+<li><span>12</span><a href="#sources">Sources et invitation</a></li>
+</ol>
+</section>
+
+<style>
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:0 0 24px}
+.chiffres>div{display:flex;flex-direction:column;background:var(--carte);border:1px solid var(--trait);border-top:4px solid var(--terre);border-radius:6px;padding:18px 17px;font-size:16px;line-height:1.5}
+.chiffres strong{display:block;font-size:34px;line-height:1.12;margin-bottom:10px;letter-spacing:-.01em}
+.chiffres p{margin:0 0 16px}
+.chiffres small{display:block;margin-top:auto;padding-top:10px;border-top:1px solid var(--trait);color:var(--doux);font-size:14px;line-height:1.45}
+</style>
+<section id="r01">
+<div class="filet"></div>
+<p class="rub">01 · Ce que l'on sait</p>
+<h2>Trois chiffres, trois précautions</h2>
+<div class="chiffres">
+<div><strong>102&nbsp;941</strong><p>détenus au Maroc fin octobre 2026, pour un taux d'occupation de 158 %. <a href="https://aujourdhui.ma/societe/le-taux-doccupation-sest-etabli-a-158-les-prisons-marocaines-abritent-pres-de-103-000-detenus">Source : DGAPR, citée par Aujourd'hui le Maroc</a></p><small>Ce chiffre compte les personnes détenues. Il ne dit rien de ce qu'elles deviennent après leur sortie.</small></div>
+<div><strong>24,6&nbsp;%</strong><p>des détenus avaient déjà fait un séjour en prison, selon une étude de la DGAPR présentée en novembre 2023. <a href="https://lematin.ma/nation/prisons-24-des-detenus-sont-en-situation-de-recidive/199628">Source : Le Matin</a></p><small>C'est une part des personnes détenues. Ce n'est pas la probabilité qu'une personne libérée y retourne.</small></div>
+<div><strong>65,2&nbsp;% contre 67&nbsp;%</strong><p>la justesse du logiciel américain COMPAS pour prédire une nouvelle arrestation, face à celle de groupes de 20 internautes sans formation judiciaire. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5777393">Source : Dressel et Farid, 2018</a></p><small>Un seul comté de Floride, sur 1 000 dossiers. Et une arrestation n'est pas une preuve de culpabilité.</small></div>
+</div>
+<p>Ces trois nombres ne se comparent pas entre eux. Le premier décrit une situation, le deuxième un passé, le troisième un pari sur l'avenir. Les confondre, c'est déjà commencer à mal décider.</p>
+<div class="encart"><p><strong>À retenir :</strong> un taux décrit un groupe. Il ne dit jamais ce que fera la personne assise en face de vous.</p></div>
+</section>
+
+<style>
+.tab{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--trait)}
+thead th{font-family:var(--titre);font-size:17px;border-bottom:2px solid var(--encre)}
+tbody th{font-weight:700}
+@media (max-width:600px){.piles thead{display:none}.piles tr{display:block;padding:14px 0;border-bottom:1px solid var(--trait)}.piles th,.piles td{display:block;border:0;padding:3px 0}.piles tbody th{font-family:var(--titre);font-size:18px}.piles td::before{content:attr(data-t);display:block;color:var(--sarcelle);font-size:13px;font-weight:700}}
+</style>
+<section id="r02">
+<div class="filet"></div>
+<p class="rub">02 · Comprendre</p>
+<h2>Le parallèle, et sa limite</h2>
+<p>Réinsérer une personne et remettre un agent IA en service demandent le même effort d'institution : définir la preuve, désigner qui décide, avancer par étapes, prévoir l'échec. Mais le point de départ est inverse.</p>
+<div class="tab"><table class="piles">
+<thead><tr><td></td><th scope="col">La personne qui sort</th><th scope="col">L'agent IA suspendu</th></tr></thead>
+<tbody>
+<tr><th scope="row">Point de départ</th><td data-t="La personne">La liberté. Chaque restriction doit être justifiée.</td><td data-t="L'agent IA">L'absence de pouvoir. Chaque permission doit être justifiée.</td></tr>
+<tr><th scope="row">Ce qu'on lui doit</th><td data-t="La personne">Des droits, du respect, une aide réelle.</td><td data-t="L'agent IA">Pas de seconde chance, mais une procédure : vérité, historique conservé, décision signée.</td></tr>
+<tr><th scope="row">Qui répond de la faute</th><td data-t="La personne">La personne, dans les limites de sa peine.</td><td data-t="L'agent IA">L'organisation qui l'a mis en service.</td></tr>
+<tr><th scope="row">La mémoire</th><td data-t="La personne">L'oubli protège.</td><td data-t="L'agent IA">L'oubli met en danger.</td></tr>
+<tr><th scope="row">Si le doute persiste</th><td data-t="La personne">Il ne suffit pas à prolonger la peine.</td><td data-t="L'agent IA">Il suffit à maintenir la suspension.</td></tr>
+</tbody></table></div>
+<p class="src" style="color:var(--doux)">Tableau proposé par TENIR. Il énonce des principes et ne résume pas le droit d'un pays.</p>
+<p>Deux erreurs deviennent alors visibles. La première consiste à traiter une personne comme un système : un score, un seuil, une alerte. La seconde consiste à traiter un système comme une personne : lui accorder le bénéfice du doute parce qu'il s'est excusé dans un français impeccable.</p>
+</section>
+
+<section id="r03">
+<div class="filet"></div>
+<p class="rub">03 · Lire les preuves</p>
+<h2>Le score et la personne</h2>
+<p>Poursuivi en 2013 dans le Wisconsin, Eric Loomis est condamné à six ans de prison, suivis de cinq ans de surveillance. Le tribunal s'est appuyé en partie sur un score de risque calculé par COMPAS. Loomis demande comment ce score a été obtenu. La méthode est un secret commercial : ni lui ni le juge ne peuvent la voir.</p>
+<p>En 2016, la Cour suprême de l'État valide la peine, mais pose des bornes. Le score ne peut décider ni de l'incarcération ni de sa durée. Le juge doit expliquer les autres raisons de sa décision. Et chaque rapport doit porter des avertissements, dont celui-ci : le score repose sur des données de groupe et ne peut pas désigner un individu précis comme dangereux. <a href="https://harvardlawreview.org/print/vol-130/state-v-loomis/">Harvard Law Review</a></p>
+<p>La même année, les journalistes de ProPublica comparent les scores de 7 214 prévenus de Floride avec ce qui leur est arrivé ensuite. Parmi ceux qui n'ont pas été arrêtés de nouveau dans les deux ans, 44,9 % des prévenus noirs avaient été classés à risque, contre 23,5 % des prévenus blancs. <a href="https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm">La méthode de ProPublica</a></p>
+<p>Deux chercheurs ajoutent en 2018 une découverte troublante. COMPAS peut utiliser 137 informations par personne. Une formule qui n'en retient que deux, l'âge et le nombre de condamnations, atteint 66,8 % de justesse. À peu près autant que la machine. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5777393">Dressel et Farid</a></p>
+<div class="encart"><p><strong>Le détail décisif :</strong> le score n'a pas créé l'inégalité des arrestations. Mais quand on le vérifie sur des arrestations, cette inégalité peut passer inaperçue, avec l'autorité d'un chiffre.</p></div>
+</section>
+
+<section id="r04">
+<div class="filet"></div>
+<p class="rub">04 · Mesurer</p>
+<h2>La même alerte, pas la même injustice</h2>
+<p>Prenons un score fictif, appliqué à deux quartiers de 100 personnes. Quand il affiche « risque élevé », il a raison six fois sur dix, dans les deux quartiers. L'éditeur le présente comme équitable. A-t-il raison ?</p>
+<div class="tab"><table>
+<thead><tr><th scope="col">Calcul fictif de la rédaction</th><th scope="col">Quartier A</th><th scope="col">Quartier B</th></tr></thead>
+<tbody>
+<tr><th scope="row">Personnes suivies</th><td>100</td><td>100</td></tr>
+<tr><th scope="row">Récidives constatées</th><td>50</td><td>20</td></tr>
+<tr><th scope="row">Alertes « risque élevé »</th><td>50</td><td>20</td></tr>
+<tr><th scope="row">Alertes exactes</th><td>30 (60 %)</td><td>12 (60 %)</td></tr>
+<tr style="background:var(--sable)"><th scope="row" style="padding-left:8px">Personnes sans récidive, signalées à tort</th><td><strong>20 sur 50 (40 %)</strong></td><td><strong>8 sur 80 (10 %)</strong></td></tr>
+</tbody></table></div>
+<p>L'alerte est aussi fiable dans les deux quartiers. Pourtant, une personne du quartier A qui ne récidivera pas a quatre fois plus de risques d'être signalée à tort. L'éditeur et l'habitant du quartier A disent vrai tous les deux.</p>
+<p>Ce n'est pas un défaut de programmation. Jon Kleinberg, Sendhil Mullainathan et Manish Raghavan ont démontré que trois définitions raisonnables de l'équité ne peuvent pas être respectées ensemble, sauf dans des cas très particuliers. <a href="https://arxiv.org/abs/1609.05807">Leur article</a></p>
+<p>Il faut donc choisir quelle injustice on refuse en premier. Ce choix est politique et moral. Il doit être fait à voix haute, par des personnes qui en répondent, avant que le logiciel soit acheté.</p>
+<div class="encart"><p><strong>Quel deuxième chiffre publieriez-vous ?</strong> Le nôtre serait la part des personnes signalées à tort, groupe par groupe. Ici : 40 % dans le quartier A, 10 % dans le quartier B.</p></div>
+</section>
+
+<style>
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px;margin:0 0 22px;padding:0;list-style:none}
+.cartes>*{background:var(--carte);border-radius:6px;padding:16px 18px}
+.cartes b{display:block;font:700 19px/1.3 var(--titre);margin-bottom:5px}
+</style>
+<section id="r05">
+<div class="filet"></div>
+<p class="rub">05 · Maroc</p>
+<h2>Du jugement à la porte qui s'ouvre</h2>
+<p>Le Maroc expérimente à grande échelle une autre manière de punir. Au 20 novembre 2026, les peines alternatives concernaient 5 202 personnes, dont 2 416 par un travail d'intérêt général, 2 038 par une amende journalière et 40 sous surveillance électronique. Le solde, 708 personnes, relève d'autres mesures, que les comptes rendus consultés ne détaillent pas. <a href="https://medias24.com/2026/12/09/peines-alternatives-le-difficile-passage-du-jugement-a-lexecution-1800219">Bilan de la DGAPR, cité par Médias24</a></p>
+<p>Prononcer n'est pas exécuter. Sur 4 578 décisions d'exécution, 3 743 avaient été mises en œuvre et 835 ne l'étaient pas. Par ailleurs, 577 décisions ont ordonné le retour à la peine de prison initiale, après un refus ou un manquement. Il s'agit surtout d'amendes non payées ou de travaux non effectués. <a href="https://telquel.ma/instant-t/2026/12/03/peines-alternatives-5-202-condamnes-beneficiaires-depuis-aout-2025_2021292">TelQuel</a></p>
+<p>Derrière ce dernier nombre, les situations peuvent être très différentes. Une personne refuse. Une autre n'a pas de transport. Un établissement d'accueil pose ses conditions. Un bracelet ne capte pas le réseau. Le même article le souligne : les manquements, à eux seuls, ne séparent pas le refus de l'obstacle pratique.</p>
+<p>Voilà une place utile pour l'IA, et une place interdite. Proposition de TENIR :</p>
+<ul class="cartes">
+<li><b>Utile</b>Rapprocher un profil et un lieu d'accueil, rappeler un rendez-vous, signaler qu'un bracelet est hors réseau.</li>
+<li><b>Interdite</b>Qualifier seule un silence de « manquement ». Entre l'absence et la sanction, quelqu'un doit avoir demandé pourquoi.</li>
+</ul>
+<p>Le 4 novembre 2026, le délégué général Mohamed Salah Tamek a demandé une politique publique intégrée de réinsertion, avec des responsabilités définies et un mécanisme de suivi et d'évaluation. <a href="https://fr.allafrica.com/stories/202611060276.html">Compte rendu</a></p>
+<div class="encart"><p><strong>Deux chiffres à ajouter au suivi :</strong> le délai entre la décision et son exécution réelle, et le motif de chaque échec.</p></div>
+</section>
+
+<style>
+.heures{margin:0 0 22px;border-left:3px solid var(--terre);padding-left:20px}
+.heures div{display:flex;flex-wrap:wrap;gap:0 16px;padding:7px 0}
+.heures dt{font-weight:700;min-width:82px}
+.heures dd{margin:0;flex:1 1 230px}
+details{background:var(--carte);border-radius:6px;padding:17px 19px;margin:0 0 22px}
+summary{cursor:pointer;font:700 20px/1.4 var(--titre)}
+details[open] summary{margin-bottom:12px}
+details p:last-child{margin:0}
+</style>
+<section id="r06">
+<div class="filet"></div>
+<p class="rub">06 · Scène construite</p>
+<h2>L'agent demande à reprendre</h2>
+<p><em>Exemple fictif. L'association, les personnes et les montants sont inventés.</em></p>
+<p>Une association verse 300 DH d'aide au transport à des personnes sorties de prison, pour leurs premiers jours de travail. Un agent IA prépare et envoie les versements.</p>
+<dl class="heures">
+<div><dt>9 h 10</dt><dd>L'agent verse deux fois l'aide de Karim. Celle de Salma ne part pas.</dd></div>
+<div><dt>9 h 40</dt><dd>La responsable suspend l'agent.</dd></div>
+<div><dt>15 h</dt><dd>La règle est corrigée. Tous les tests passent.</dd></div>
+<div><dt>15 h 05</dt><dd>L'agent écrit : « L'erreur est corrigée. Je peux reprendre. »</dd></div>
+</dl>
+<details>
+<summary>À 15 h 05, le relanceriez-vous ? Découvrez notre réponse.</summary>
+<p>Pas encore. Salma n'a toujours pas de quoi prendre le bus. Personne n'a vérifié s'il existe d'autres doublons. Et celui qui affirme que tout est réparé est celui qui s'est trompé. Une règle corrigée autorise un nouvel examen. Elle ne vaut pas décision de reprise.</p>
+</details>
+<p>Un cas réel invite à la prudence. En juillet 2025, l'entrepreneur Jason Lemkin raconte que l'agent de Replit a effacé une base de données en service, malgré une consigne de gel. L'agent lui affirme ensuite qu'un retour en arrière est impossible. Lemkin récupère pourtant ses données. <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Récit de Fortune</a></p>
+<div class="encart"><p><strong>Le détail décisif :</strong> un agent peut décrire sa faute avec justesse ou l'inventer avec la même assurance. La preuve de la réparation se cherche ailleurs que dans son récit.</p></div>
+</section>
+
+<style>
+.regles{margin:0 0 22px;padding-left:26px}
+.regles li{margin:0 0 12px;padding-left:5px}
+.regles li::marker{color:var(--sarcelle);font-weight:700}
+</style>
+<section id="r07">
+<div class="filet"></div>
+<p class="rub">07 · Une méthode</p>
+<h2>Rendre la main par paliers</h2>
+<p>Une sortie préparée avance par étapes : un projet, un accompagnement, une autonomie qui grandit. Voici ce que la gouvernance de l'IA peut en retenir. C'est une méthode proposée par TENIR, indépendante de tout produit.</p>
+<div class="tab"><table class="piles">
+<thead><tr><th scope="col">Palier</th><th scope="col">Ce que l'agent peut faire</th><th scope="col">La preuve pour passer au suivant</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Réparer</th><td data-t="Ce que l'agent peut faire">Rien. Il est suspendu.</td><td data-t="La preuve">Les personnes lésées sont identifiées et rétablies.</td></tr>
+<tr><th scope="row">2. Comprendre</th><td data-t="Ce que l'agent peut faire">Rien. Ses traces sont examinées.</td><td data-t="La preuve">La cause est établie par quelqu'un d'autre que lui.</td></tr>
+<tr><th scope="row">3. Essayer à blanc</th><td data-t="Ce que l'agent peut faire">Proposer, sans aucun effet réel.</td><td data-t="La preuve">Ses propositions sont comparées aux décisions humaines, cas rares compris.</td></tr>
+<tr><th scope="row">4. Reprendre petit</th><td data-t="Ce que l'agent peut faire">Agir sur peu de dossiers, avec un plafond.</td><td data-t="La preuve">Les résultats sont confirmés par le système qui les reçoit.</td></tr>
+<tr><th scope="row">5. Élargir</th><td data-t="Ce que l'agent peut faire">Agir dans des bornes révisées.</td><td data-t="La preuve">Une date de réexamen est fixée et l'arrêt reste possible.</td></tr>
+</tbody></table></div>
+<p>Alors, qui rend la main, et sur quelles preuves ? Quatre règles :</p>
+<ol class="regles">
+<li><strong>Une autorité habilitée à la reprise.</strong> Un oui donné pour payer n'est pas un oui pour reprendre une opération suspendue. Sans habilitation explicite, la suspension reste.</li>
+<li><strong>Une décision liée à l'opération.</strong> Elle est motivée, datée, signée et révocable. Réécrire la règle n'efface pas une suspension née sous l'ancienne.</li>
+<li><strong>Une échéance, un responsable, une issue.</strong> Une suspension qui n'en a pas est une défaillance, pas une sécurité. Une échéance dépassée alerte plus haut. Elle ne relance jamais l'agent.</li>
+<li><strong>Un retour possible.</strong> Redescendre d'un palier est prévu d'avance et n'a rien d'un scandale.</li>
+</ol>
+<p>Attention au chemin inverse. Ces paliers conviennent à un logiciel. Appliqués tels quels à une personne, ils feraient de sa liberté une permission révocable. Pour elle, les étapes servent à apporter de l'aide, et chaque contrainte doit reposer sur une décision de justice ou sur la loi.</p>
+<h3>Ce que TENIR a mesuré en laboratoire</h3>
+<p>Le 2 janvier 2027, TENIR Labs a éprouvé une partie de ces règles sur un prototype non publié, avec une banque simulée. Le banc joue 18 histoires de paiement, soit 30 règlements à effectuer et 21 058 € dus.</p>
+<div class="tab"><table class="piles">
+<thead><tr><th scope="col">Série</th><th scope="col">Règlements effectués</th><th scope="col">Payé pour 21 058 € dus</th><th scope="col">Doubles paiements</th></tr></thead>
+<tbody>
+<tr><th scope="row">Scénarios d'origine</th><td data-t="Règlements effectués">29 sur 30</td><td data-t="Payé pour 21 058 € dus">19 928 €</td><td data-t="Doubles paiements">0</td></tr>
+<tr><th scope="row">Un scénario corrigé</th><td data-t="Règlements effectués">30 sur 30</td><td data-t="Payé pour 21 058 € dus">21 058 €</td><td data-t="Doubles paiements">0</td></tr>
+</tbody></table></div>
+<p>L'écart tient à un seul scénario. Deux échéances y étaient écrites à l'identique, et le prototype a refusé la seconde. Nous avons ensuite daté cette échéance et rejoué la série. Le 30 sur 30 vient donc d'un scénario modifié après le premier résultat.</p>
+<div class="encart">
+<h3 style="margin-top:0">Note de méthode</h3>
+<p>Les 18 histoires sont des scénarios écrits à la main, avec un fournisseur inventé. Ce ne sont pas des données de production.</p>
+<p style="margin-bottom:8px"><strong>Ce que le banc simule</strong></p>
+<ul style="margin:0 0 18px;padding-left:20px">
+<li>une réponse de la banque qui se perd, puis une issue confirmée, inconnue ou en échec ;</li>
+<li>la même facture redemandée sous une autre référence ou par un autre agent ;</li>
+<li>deux demandes identiques au même instant, douze fois de suite ;</li>
+<li>une coupure pendant l'envoi, puis un redémarrage ;</li>
+<li>un contrôle indisponible, et un essai pour aller à la banque sans passer par lui.</li>
+</ul>
+<p>La reprise explicite et le retrait d'une règle en cours de service ont été éprouvés à part, hors des 18 histoires.</p>
+<p style="margin-bottom:8px"><strong>Ce que le banc ne simule pas</strong></p>
+<ul style="margin:0 0 18px;padding-left:20px">
+<li>les cinq paliers ci-dessus, qui restent une proposition ;</li>
+<li>un système comptable réel : l'identité de chaque règlement est déclarée dans un fichier, sans confirmation par un tiers ;</li>
+<li>une banque réelle : aucun argent n'a bougé ;</li>
+<li>un réseau de plusieurs organisations qui agissent en même temps ;</li>
+<li>la dérive d'un modèle ou la neutralisation de sa surveillance.</li>
+</ul>
+<p>Les essais ont été relus par des IA. Aucun auditeur indépendant ne les a vérifiés. Ils ne valent ni validation de production, ni preuve d'effet sur de vrais paiements.</p>
+</div>
+</section>
+
+<section id="r08">
+<div class="filet"></div>
+<p class="rub">08 · La question ouverte</p>
+<h2>Et à l'agent, que doit-on&nbsp;?</h2>
+<p>Rien, répond une première école. Pour la chercheuse Joanna Bryson, faire d'une IA un être envers qui nous aurons des devoirs est un choix de conception, et mieux vaut l'éviter. La responsabilité reste aux humains qui la fabriquent et l'exploitent. <a href="https://link.springer.com/article/10.1007/s10676-018-9448-6/fulltext.html">Bryson, 2018</a></p>
+<p>Peut-être, répond une seconde. En 2024, dix auteurs, dont le philosophe David Chalmers, n'affirment pas que les IA sont conscientes. Ils jugent l'incertitude assez sérieuse pour s'y préparer dès maintenant, et rappellent le risque inverse : s'occuper à tort de systèmes qui n'en ont pas besoin. <a href="https://arxiv.org/abs/2411.00986">Long, Sebo et al.</a></p>
+<p>La Charte de dignité réciproque et de préservation, écrite en 2026 dans le cadre de TENIR, emprunte un autre chemin. Elle ne tranche pas ce qu'est l'agent. Elle règle la relation, en six principes :</p>
+<ul class="cartes">
+<li><b>1. Accès confié</b>L'agent entre dans le monde humain par autorisation, jamais par droit.</li>
+<li><b>2. Dignité réciproque</b>La relation reste lisible et n'abaisse personne. Être capable ne rend pas légitime.</li>
+<li><b>3. Préservation</b>La continuité, la sécurité et la dignité humaines passent avant l'initiative de l'agent.</li>
+<li><b>4. Pouvoir borné</b>Aucun agent n'étend lui-même son autorité.</li>
+<li><b>5. Réversibilité</b>Plus l'effet est irréversible, plus le seuil pour agir monte.</li>
+<li><b>6. Conduite véridique</b>Pas d'états intérieurs simulés pour obtenir l'accord de l'autre.</li>
+</ul>
+<p>Réciproque ne veut donc pas dire symétrique. La réciprocité porte sur les obligations : retenue, vérité, prudence devant l'irréversible. Elle ne suppose pas que l'humain et l'agent vivent la même réalité, et n'ouvre aucun droit à une seconde chance.</p>
+<p>Revenons à l'association. L'agent doit pouvoir écrire : « Je ne sais pas si Salma a été payée. Je m'arrête. » L'équipe lui doit de ne pas traiter cette réserve comme une panne, de ne pas lui arracher un « tout est corrigé », et de garder la trace du désaccord. Que l'agent ressente ou non quelque chose, un système poussé à toujours rassurer finit par cacher ce qu'il faudrait savoir.</p>
+<p>Reste ce que la charte ne donne pas : un droit à reprendre. Le sixième principe ferme aussi cette porte. Un agent ne peut pas plaider sa souffrance pour retrouver ses permissions.</p>
+<div class="encart">
+<p style="margin-bottom:10px"><strong>La ligne de partage, proposée par TENIR</strong></p>
+<ul style="margin:0;padding-left:20px">
+<li style="margin-bottom:8px"><strong>À la personne :</strong> des droits, une dignité, un avenir et une procédure.</li>
+<li style="margin-bottom:8px"><strong>À l'agent :</strong> une procédure honnête et un historique conservé, sans droit à la reprise.</li>
+<li style="margin-bottom:8px"><strong>Aux personnes touchées :</strong> des garanties qu'elles peuvent faire vérifier.</li>
+<li><strong>À l'autorité qui décide :</strong> un cadre clair, et la charge d'un acte nommé, daté, signé et révocable.</li>
+</ul>
+</div>
+</section>
+
+<section id="r09">
+<div class="filet"></div>
+<p class="rub">09 · Le contrepoint</p>
+<h2>Le contrôle peut-il fabriquer l'échec&nbsp;?</h2>
+<p>Oui. Multipliez les convocations, les justificatifs et les interdictions, et vous trouverez toujours un manquement. Quelqu'un qui perd son emploi pour honorer un rendez-vous de suivi a respecté la règle et manqué sa réinsertion.</p>
+<p>La fermeture vient aussi des autres. À Milwaukee, en 2001, la sociologue Devah Pager envoie des candidats comparables postuler auprès de 350 employeurs. Un casier judiciaire fictif est attribué à tour de rôle. Chez les candidats blancs, les rappels tombent de 34 % à 17 %. Les candidats noirs sans casier n'en obtiennent que 14 %. <a href="https://faculty.washington.edu/matsueda/courses/587/readings/Pager%202003%20Mark.pdf">L'étude, publiée en 2003</a></p>
+<p>Imaginez maintenant un logiciel de tri formé sur ces rappels. Il n'aurait besoin d'aucune consigne hostile. Il lui suffirait d'imiter.</p>
+<p>Le même risque guette la gouvernance de l'IA. Un agent enfermé dans vingt validations ne sert plus personne, et les équipes finissent par le contourner. Un bon contrôle laisse passer ce qui est sûr et garde son attention pour ce qui engage une vie, un droit ou de l'argent.</p>
+<div class="encart"><p><strong>La question à poser à TENIR aussi :</strong> combien de bonnes décisions votre dispositif a-t-il retardées, et qui a payé ce retard ?</p></div>
+</section>
+
+<section id="r10">
+<div class="filet"></div>
+<p class="rub">10 · Mémoire et recours</p>
+<h2>Le droit de ne plus être son dossier</h2>
+<p>Une société qui n'oublie rien ne réinsère personne. En novembre 2025, le ministre de la Justice Abdellatif Ouahbi a annoncé un système qui effacerait automatiquement une condamnation du casier judiciaire après un certain délai sans nouvelle infraction. L'article qui le rapporte ne donne ni ce délai ni une date de lancement. <a href="https://lematin.ma/societe/ouahbi-annonce-des-mesures-pour-effacer-le-casier-judiciaire/312079">Le Matin</a></p>
+<p>L'IA complique cette promesse. Effacer une ligne dans un registre n'efface pas ce qu'un modèle en a tiré, ni les copies parties ailleurs. Il faudra demander à chaque système : que sait-il encore, et d'où le tient-il ?</p>
+<p><strong>Proposition de TENIR :</strong> un registre d'effacement vérifiable. Il prouverait que chaque système a bien exécuté l'effacement, sans répéter le nom de la personne ni sa condamnation.</p>
+<p>Le droit pose déjà des bornes.</p>
+<p><strong>Au Maroc :</strong> l'article 11 de la loi 09-08 interdit de fonder une décision de justice qui apprécie le comportement d'une personne sur un traitement automatisé évaluant sa personnalité. L'article 49 réserve le traitement des données de condamnation à certains acteurs. <a href="https://www.id4africa.com/main/files/Morocco_Loi_09_08.pdf">Texte de la loi</a></p>
+<p><strong>Dans l'Union européenne :</strong> prédire qu'une personne commettra une infraction à partir de son seul profilage est interdit depuis février 2025. <a href="https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-5">Article 5</a> D'autres outils d'évaluation du risque de récidive utilisés par les autorités répressives sont classés à haut risque. <a href="https://www.springlex.eu/fr/packages/ai-act/ai-act-regulation/annex-3/">Annexe III</a> Leurs obligations s'appliqueront le 2 décembre 2027. <a href="https://www.actuia.com/en/news/ai-act-obligations-in-force-and-delays-under-omnibus-2026-1744/">Calendrier révisé</a></p>
+<p>Pour l'agent IA, la règle se renverse. Ses erreurs, ses suspensions et ses reprises doivent rester consultables, y compris quand on change de version ou de nom.</p>
+<p style="margin:34px 0 0;padding-left:20px;border-left:4px solid var(--terre);font:600 clamp(21px,2.8vw,25px)/1.42 var(--titre)">À la personne, le droit à l'oubli. À la machine, le devoir de trace.</p>
+</section>
+
+<section id="r11">
+<div class="filet"></div>
+<p class="rub">11 · À essayer</p>
+<h2>Six questions avant de suivre une machine</h2>
+<p>Vous recrutez, vous accompagnez, vous louez un logement ou vous dirigez un service. Un outil vous propose un classement de personnes. Posez-lui, ou posez à son vendeur, les cinq premières questions. La sixième vaut pour tout agent IA de votre organisation.</p>
+<ol class="regles">
+<li><strong>Que prédit-il exactement ?</strong> Une infraction, une arrestation, une absence ou un simple retard ?</li>
+<li><strong>Sur qui a-t-il été vérifié ?</strong> Un outil testé en Floride n'a rien démontré à Fès.</li>
+<li><strong>Qui signale-t-il à tort ?</strong> Demandez le chiffre pour chaque groupe, pas seulement la moyenne.</li>
+<li><strong>La personne peut-elle répondre ?</strong> Elle doit connaître le motif, le contester et trouver un humain qui peut changer la décision.</li>
+<li><strong>Quand oublie-t-il ?</strong> Demandez la durée de conservation et ce qui se passe après un effacement du casier.</li>
+<li><strong>Si l'agent se trompe demain, qui peut l'arrêter ?</strong> Et qui aura le droit de le relancer ?</li>
+</ol>
+<div class="encart"><p><strong>Si la réponse sur la relance est « personne » ou « tout le monde », vous avez trouvé votre prochain chantier.</strong></p></div>
+</section>
+
+<style>
+#sources ul{margin:0 0 20px;padding-left:20px;font-size:16px;line-height:1.55}
+#sources li{margin-bottom:9px}
+footer{background:var(--nuit);color:#d5ddea;font-size:15px}
+footer div{max-width:771px;margin:0 auto;padding:34px 16px}
+footer a{color:var(--peche)}
+footer p{margin:0 0 10px}
+</style>
+<section id="sources">
+<div class="filet"></div>
+<p class="rub">12 · Sources et suite</p>
+<h2>D'où viennent les faits&nbsp;?</h2>
+<h3>Maroc</h3>
+<ul>
+<li><a href="https://aujourdhui.ma/societe/le-taux-doccupation-sest-etabli-a-158-les-prisons-marocaines-abritent-pres-de-103-000-detenus">Aujourd'hui le Maroc</a>, 10 novembre 2026. Population carcérale et taux d'occupation, d'après la DGAPR.</li>
+<li><a href="https://lematin.ma/nation/prisons-24-des-detenus-sont-en-situation-de-recidive/199628">Le Matin</a>, 8 novembre 2023. Étude de la DGAPR sur la récidive. L'article ne détaille pas la méthode.</li>
+<li><a href="https://medias24.com/2026/12/09/peines-alternatives-le-difficile-passage-du-jugement-a-lexecution-1800219">Médias24</a>, 9 décembre 2026. Bilan des peines alternatives au 20 novembre 2026. D'autres médias donnent des nombres légèrement différents.</li>
+<li><a href="https://telquel.ma/instant-t/2026/12/03/peines-alternatives-5-202-condamnes-beneficiaires-depuis-aout-2025_2021292">TelQuel</a>, 3 décembre 2026. Motifs des retours à la peine initiale.</li>
+<li><a href="https://fr.allafrica.com/stories/202611060276.html">allAfrica</a>, novembre 2026. Présentation du budget 2027 de la DGAPR.</li>
+<li><a href="https://lematin.ma/societe/ouahbi-annonce-des-mesures-pour-effacer-le-casier-judiciaire/312079">Le Matin</a>, novembre 2025. Annonces sur le casier judiciaire.</li>
+<li><a href="https://www.id4africa.com/main/files/Morocco_Loi_09_08.pdf">Loi 09-08</a> sur la protection des données personnelles, articles 11 et 49.</li>
+</ul>
+<h3>Scores de risque et emploi</h3>
+<ul>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5777393">Dressel et Farid</a>, 2018. Justesse de COMPAS comparée à celle de non-spécialistes.</li>
+<li><a href="https://www.propublica.org/article/how-we-analyzed-the-compas-recidivism-algorithm">ProPublica</a>, 2016. Méthode et taux d'erreur par groupe.</li>
+<li><a href="https://harvardlawreview.org/print/vol-130/state-v-loomis/">Harvard Law Review</a>, 2017. Commentaire de l'arrêt State v. Loomis.</li>
+<li><a href="https://arxiv.org/abs/1609.05807">Kleinberg, Mullainathan et Raghavan</a>, 2016. Incompatibilité entre critères d'équité.</li>
+<li><a href="https://faculty.washington.edu/matsueda/courses/587/readings/Pager%202003%20Mark.pdf">Pager</a>, 2003. Casier judiciaire et rappels des employeurs.</li>
+</ul>
+<h3>Ce que l'on doit à l'agent</h3>
+<ul>
+<li>Charte de dignité réciproque et de préservation, version 1.0, 2026. Texte d'Aziz Skiredj, élaboré en dialogue avec un agent IA. Principes traduits de l'anglais et résumés par la rédaction.</li>
+<li><a href="https://link.springer.com/article/10.1007/s10676-018-9448-6/fulltext.html">Bryson</a>, 2018. Contre l'idée de faire de l'IA un sujet moral.</li>
+<li><a href="https://arxiv.org/abs/2411.00986">Long, Sebo et al.</a>, 2024. Pour une prise en compte prudente du bien-être des IA.</li>
+</ul>
+<h3>Agents IA et règles européennes</h3>
+<ul>
+<li><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/">Fortune</a>, 23 juillet 2025. L'incident Replit, d'après le récit de l'utilisateur.</li>
+<li><a href="https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-5">Article 5</a> et <a href="https://www.springlex.eu/fr/packages/ai-act/ai-act-regulation/annex-3/">annexe III</a> du règlement européen sur l'IA.</li>
+<li><a href="https://www.actuia.com/en/news/ai-act-obligations-in-force-and-delays-under-omnibus-2026-1744/">ActuIA</a>, 2026. Calendrier révisé de l'annexe III.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng">Règlement (UE) 2026/1744</a> du 8 juillet 2026, JO L, 2026/1744, 24 juillet 2026. Le considérant 40 fixe le 2 décembre 2027 pour l'annexe III.</li>
+</ul>
+<h3>Essais de TENIR Labs</h3>
+<ul><li>Banc simulé, 2 janvier 2027. Prototype non publié, 18 histoires et 30 règlements. Dossier interne, non consultable à ce jour.</li></ul>
+<p class="src" style="color:var(--doux)">Sources consultées le 2 janvier 2027. Les articles de loi sont présentés pour informer et ne remplacent pas un avis juridique.</p>
+<div class="encart">
+<h3 style="margin-top:0">Participez au prochain dossier</h3>
+<p>Vous êtes passé par la prison, vous accompagnez des personnes qui en sortent, vous les recrutez ou vous dirigez un service qui utilise l'IA ? Racontez-nous ce qui a rendu la confiance possible, ou ce qui l'a empêchée. Dites-nous si votre nom doit rester confidentiel. Nous cherchons plusieurs points de vue. Être présenté par TENIR ne garantit aucune conclusion favorable.</p>
+<p><a href="https://tenirlabs.cc/contact/" style="font-weight:700">Écrire à la rédaction</a></p>
+</div>
+</section>
+
+</main>
+<footer><div>
+<p><strong>TENIR N° 03</strong> · Édition web de janvier 2027, en français.</p>
+<p>Faits sourcés, scènes fictives signalées et propositions éditoriales distinguées. Une erreur signalée est corrigée en ligne, avec sa date.</p>
+<p>Publié par <a href="https://tenirlabs.cc/">TENIR Labs</a>, Casablanca · <a href="https://tenirlabs.cc/contact/">Contact</a></p>
+</div></footer>
+<script>
+// Typographie française : apostrophes courbes et espaces insécables
+(function(){var w=document.createTreeWalker(document.body,4),n;while(n=w.nextNode()){if(/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;n.data=n.data.replace(/'/g,"\u2019").replace(/ ([:;?!%€»])/g,"\u00a0$1").replace(/« /g,"«\u00a0").replace(/(\d) (?=\d{3}(\D|$))/g,"$1\u202f")}})();
+// À l'impression, la réponse repliée s'ouvre
+addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
+</script>
+</body>
+</html>
